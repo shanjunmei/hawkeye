@@ -310,6 +310,35 @@
   overflow: auto;
 }
 
+/* 轻提示：替代 mailto 直接跳转（未装邮件客户端时会跳到空白页） */
+.he-toast {
+  --he-surface: var(--card, var(--panel, #161A21));
+  --he-ink: var(--text, var(--ink, #E9E6E0));
+  --he-line: var(--border, var(--line, #262C36));
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 9999;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid var(--he-line);
+  border-radius: 10px;
+  background: var(--he-surface);
+  color: var(--he-ink);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .30);
+  font-size: 13.5px;
+  line-height: 1.65;
+  font-family: inherit;
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.he-toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 @media (max-width: 720px) {
   .he-cta { padding: 40px 18px; }
   .he-cta-inner { grid-template-columns: 1fr; gap: 20px; }

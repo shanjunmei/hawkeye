@@ -25,10 +25,12 @@
       fNote: '补充说明（可选）',
       mSubmit: '生成申请',
       mCancel: '取消',
-      rHint: '把下面这段复制发给微信 ' + WECHAT + '，或点「用邮件发送」。',
+      rHint: '把下面这段复制发给微信 ' + WECHAT + '，或点「复制并发送邮件」发到 ' + MAIL + '。',
       rCopy: '复制',
       rCopied: '已复制',
-      rMail: '用邮件发送',
+      rMail: '复制并发送邮件',
+      mailToast: '申请内容已复制，收件人 ' + MAIL + '。打开你的邮箱粘贴发送即可。',
+      addrToast: '邮箱地址已复制：' + MAIL + '。打开邮箱粘贴即可，也可以点「申请试用」填表。',
       rNote: '我们会在 1 个工作日内回复，附安装包、部署清单和激活说明。激活需在运行机生成申请文件后发回签发。',
       reqName: '请填写称呼和联系方式'
     },
@@ -48,10 +50,12 @@
       fNote: 'Notes (optional)',
       mSubmit: 'Generate',
       mCancel: 'Cancel',
-      rHint: 'Send the block below to WeChat ' + WECHAT + ', or press “Send by email”.',
+      rHint: 'Send the block below to WeChat ' + WECHAT + ', or press “Copy & email” to send it to ' + MAIL + '.',
       rCopy: 'Copy',
       rCopied: 'Copied',
-      rMail: 'Send by email',
+      rMail: 'Copy & email',
+      mailToast: 'Request copied. Send it to ' + MAIL + ' from your mail app.',
+      addrToast: 'Address copied: ' + MAIL + '. Paste it into your mail app, or press “Request trial”.',
       rNote: 'We reply within one business day with the installer, deployment checklist and activation steps. Activation needs a request file generated on the target machine.',
       reqName: 'Please fill in your name and contact'
     }
@@ -147,6 +151,35 @@
     ta.select();
     try { document.execCommand('copy'); done(); } catch (e) { /* 交给用户手动选中 */ }
     document.body.removeChild(ta);
+  }
+
+  // mailto 依赖本机已注册的邮件应用，且长正文会超出系统命令行上限：
+  // 没有客户端时浏览器会跳到空白页，所以统一改成"复制到剪贴板 + 提示"。
+  function copySilent(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        if (done) done();
+      }, function () {
+        fallback(text, done);
+      });
+    } else {
+      fallback(text, done);
+    }
+  }
+
+  function toast(msg) {
+    var el = document.querySelector('.he-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'he-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('is-on');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function () { el.classList.remove('is-on'); }, 7000);
   }
 
   function initSelects() {
@@ -255,6 +288,20 @@
       if (e.target.closest('[data-he-copy]')) {
         var pre = document.getElementById('heResultText');
         if (pre) copy(pre.textContent, e.target.closest('[data-he-copy]'));
+        return;
+      }
+      if (e.target.closest('#heMail')) {
+        e.preventDefault();
+        var body = document.getElementById('heResultText');
+        copySilent(body ? body.textContent : '');
+        toast(TEXT[lang()].mailToast);
+        return;
+      }
+      var mailA = e.target.closest('a[href^="mailto:"]');
+      if (mailA) {
+        e.preventDefault();
+        copySilent(MAIL);
+        toast(TEXT[lang()].addrToast);
       }
     });
 
@@ -292,9 +339,9 @@
         var mail = document.getElementById('heMail');
         if (pre) pre.textContent = text;
         if (mail) {
+          // 只带主题，不拼正文：mailto 的 body 一长就会超出系统命令行上限，客户端可能直接起不来
           mail.href = 'mailto:' + MAIL +
-            '?subject=' + encodeURIComponent('Hawkeye 试用申请 - ' + name) +
-            '&body=' + encodeURIComponent(text);
+            '?subject=' + encodeURIComponent('Hawkeye 试用申请 - ' + name);
         }
         form.hidden = true;
         var hint = document.querySelector('.he-modal-box .he-modal-hint');
