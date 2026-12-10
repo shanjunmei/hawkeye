@@ -17,7 +17,7 @@
       cta: '申请试用',
       cta2: '直接发邮件',
       mTitle: '试用申请',
-      mHint: '填完点「生成申请」，会得到一段可直接发送的文本：复制给微信，或一键转成邮件。',
+      mHint: '填完点「生成申请」，会生成一段文本，复制给微信或转成邮件即可发送。',
       fName: '怎么称呼',
       fScene: '使用场景',
       fCh: '摄像头路数',
@@ -149,8 +149,97 @@
     document.body.removeChild(ta);
   }
 
+  function initSelects() {
+    document.querySelectorAll('[data-he-select]').forEach(function (root) {
+      if (root.getAttribute('data-ready')) return;
+      root.setAttribute('data-ready', '1');
+
+      var btn = root.querySelector('.he-select-btn');
+      var label = root.querySelector('.he-select-label');
+      var list = root.querySelector('.he-select-list');
+      var hidden = root.querySelector('input[type="hidden"]');
+      var opts = Array.prototype.slice.call(list.querySelectorAll('[role="option"]'));
+      var active = 0;
+
+      opts.forEach(function (o, i) { o.id = root.getAttribute('data-he-select') + '-opt-' + i; });
+      opts.forEach(function (o, i) {
+        if (o.getAttribute('aria-selected') === 'true') active = i;
+      });
+
+      function paint() {
+        opts.forEach(function (o, i) { o.classList.toggle('active', i === active); });
+        btn.setAttribute('aria-activedescendant', opts[active].id);
+        if (opts[active].scrollIntoView) opts[active].scrollIntoView({ block: 'nearest' });
+      }
+      function open() {
+        list.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        paint();
+      }
+      function close() {
+        list.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.removeAttribute('aria-activedescendant');
+      }
+      function choose(i) {
+        active = i;
+        opts.forEach(function (o, k) {
+          o.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        });
+        label.textContent = opts[i].textContent.replace('✓', '').trim();
+        hidden.value = opts[i].getAttribute('data-value') || opts[i].textContent.trim();
+        close();
+        btn.focus();
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (list.hidden) open(); else close();
+      });
+      list.addEventListener('click', function (e) {
+        var li = e.target.closest('[role="option"]');
+        if (li) choose(opts.indexOf(li));
+      });
+      btn.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k === 'ArrowDown' || k === 'ArrowUp') {
+          e.preventDefault();
+          if (list.hidden) { open(); return; }
+          active = k === 'ArrowDown'
+            ? Math.min(active + 1, opts.length - 1)
+            : Math.max(active - 1, 0);
+          paint();
+        } else if ((k === 'Enter' || k === ' ') && !list.hidden) {
+          e.preventDefault();
+          choose(active);
+        } else if (k === 'Escape' && !list.hidden) {
+          e.preventDefault();
+          e.stopPropagation();
+          close();
+        } else if (k === 'Tab') {
+          close();
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!root.contains(e.target)) close();
+      });
+    });
+  }
+
+  function errorNode(form) {
+    var el = form.querySelector('.he-error');
+    if (el) return el;
+    el = document.createElement('p');
+    el.className = 'he-error';
+    el.hidden = true;
+    var actions = form.querySelector('.he-modal-actions');
+    form.insertBefore(el, actions);
+    return el;
+  }
+
   function init() {
     applyText();
+    initSelects();
 
     document.addEventListener('click', function (e) {
       if (e.target.closest('[data-he-open]')) {
@@ -180,10 +269,23 @@
         var d = new FormData(form);
         var name = (d.get('name') || '').trim();
         var contact = (d.get('contact') || '').trim();
-        if (!name || !contact) {
-          alert(TEXT[lang()].reqName);
+        var err = errorNode(form);
+        var isEn = lang() === 'en';
+        if (!name) {
+          err.textContent = isEn ? 'Please tell us how to address you.' : '请先填个称呼，回访时好称呼你。';
+          err.hidden = false;
+          var n = form.querySelector('[name="name"]');
+          if (n) n.focus();
           return;
         }
+        if (!contact) {
+          err.textContent = isEn ? 'A WeChat ID or email is required — otherwise we cannot send the license.' : '留个微信或邮箱，否则授权发不过去。';
+          err.hidden = false;
+          var c = form.querySelector('[name="contact"]');
+          if (c) c.focus();
+          return;
+        }
+        err.hidden = true;
         var text = buildText(form);
         var pre = document.getElementById('heResultText');
         var res = document.getElementById('heResult');
