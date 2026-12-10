@@ -7,7 +7,12 @@
 <meta name="description" content="低延迟的自托管视频监控系统：WebRTC 实时预览、手机变摄像头、AI 检测与人脸识别、录像回放、GB28181 接入，单机到集群同一套架构，数据不出内网。">
 <style>
   :root {
-    --bg: #0C0E12;
+    --nav-bg: rgba(12, 14, 18, 0.72);
+    --ghost: rgba(255,255,255,.02);
+    --cell-a: #141a22; --cell-b: #0e1218; --cell-border: rgba(255,255,255,.04);
+    --frame: #0a0c10; --screen-a: #10151d; --screen-b: #0b0e13;
+    --push: rgba(22,26,33,.92); --lens: #1a2029; --lens-b: #262c36;
+    --shadow-lg: rgba(0,0,0,.4); --bg: #0C0E12;
     --bg-elev: #12151B;
     --card: #161A21;
     --border: #262C36;
@@ -38,7 +43,7 @@
   /* ---------- 导航 ---------- */
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(12, 14, 18, 0.72);
+    background: var(--nav-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
@@ -93,7 +98,7 @@
   }
   .btn-gold { background: var(--gold); color: #14110a; }
   .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(232,163,61,.28); }
-  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,.02); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--ghost); }
   .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
   .metrics {
@@ -110,7 +115,7 @@
   .demo-band { padding: 56px 0 8px; }
   .demo-frame {
     background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
-    padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.4);
+    padding: 14px; box-shadow: 0 24px 60px var(--shadow-lg);
   }
   .demo-top { display: flex; align-items: center; gap: 12px; padding: 2px 4px 12px; }
   .demo-title { font-size: 13px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
@@ -126,8 +131,8 @@
   .stage { display: grid; gap: 8px; aspect-ratio: 16 / 7.2; }
   .cell {
     position: relative; border-radius: 8px; overflow: hidden;
-    background: linear-gradient(135deg, #141a22, #0e1218);
-    border: 1px solid rgba(255,255,255,.04);
+    background: linear-gradient(135deg, var(--cell-a), var(--cell-b));
+    border: 1px solid var(--cell-border);
     display: flex; align-items: center; justify-content: center;
   }
   .cell .cam { position: absolute; left: 10px; bottom: 7px; font-size: 11px; color: rgba(255,255,255,.62); display: flex; align-items: center; gap: 6px; }
@@ -182,14 +187,14 @@
   .spot li svg { flex: none; margin-top: 3px; color: var(--green); }
   .phone-frame {
     justify-self: center; width: 250px; aspect-ratio: 9/18.6;
-    background: #0a0c10; border: 1px solid var(--border); border-radius: 30px;
-    padding: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.5); position: relative;
+    background: var(--frame); border: 1px solid var(--border); border-radius: 30px;
+    padding: 12px; box-shadow: 0 24px 60px var(--shadow-lg); position: relative;
   }
-  .phone-frame .screen { height: 100%; border-radius: 20px; overflow: hidden; background: linear-gradient(160deg, #10151d, #0b0e13); position: relative; }
-  .phone-frame .lens { position: absolute; top: 6px; right: 6px; width: 12px; height: 12px; border-radius: 50%; background: #1a2029; border: 2px solid #262c36; }
+  .phone-frame .screen { height: 100%; border-radius: 20px; overflow: hidden; background: linear-gradient(160deg, var(--screen-a), var(--screen-b)); position: relative; }
+  .phone-frame .lens { position: absolute; top: 6px; right: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--lens); border: 2px solid var(--lens-b); }
   .push-card {
     position: absolute; left: 12px; right: 12px; bottom: 18px;
-    background: rgba(22,26,33,.92); border: 1px solid var(--border); border-radius: 12px;
+    background: var(--push); border: 1px solid var(--border); border-radius: 12px;
     padding: 10px 12px; font-size: 11.5px; color: var(--text-2);
     backdrop-filter: blur(8px);
   }
@@ -240,6 +245,26 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .cell .scan, .hero-badge .dot, .demo-title .rec { animation: none; }
   }
+
+  /* ---------- 亮色主题 ---------- */
+  body[data-theme="light"] {
+    --bg: #F4F1EA; --bg-elev: #FBFAF6; --card: #FFFFFF; --border: #DDD6C6;
+    --text: #1E2430; --text-2: #6B675E;
+    --gold: #B97B1F; --gold-soft: rgba(185,123,31,.12);
+    --teal: #0F9488; --teal-soft: rgba(15,148,136,.10); --green: #2E7D5B;
+    --nav-bg: rgba(244,241,234,.88); --ghost: rgba(0,0,0,.03);
+    --cell-a: #F1EDE2; --cell-b: #E9E4D6; --cell-border: rgba(0,0,0,.06);
+    --frame: #101318; --screen-a: #141a22; --screen-b: #0e1218;
+    --push: rgba(255,255,255,.95); --lens: #2a3240; --lens-b: #3a4454;
+    --shadow-lg: rgba(30,36,48,.14);
+  }
+  .nav-ctl { display: flex; gap: 8px; margin-left: 10px; }
+  .ctl {
+    background: transparent; border: 1px solid var(--border); color: var(--text-2);
+    font-size: 12px; padding: 4px 12px; border-radius: 8px; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .ctl:hover { color: var(--text); border-color: var(--text-2); }
 </style>
 </head>
 <body>
@@ -251,11 +276,15 @@
       Hawkeye
     </a>
     <div class="nav-links">
-      <a href="#features">核心能力</a>
-      <a href="#phone">手机变摄像头</a>
-      <a href="#deploy">部署形态</a>
-      <a href="#security">安全与隐私</a>
-      <a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="#start" class="nav-cta">快速开始</a>
+      <a href="#features" data-i18n="nav-features">核心能力</a>
+      <a href="#phone" data-i18n="nav-phone">手机变摄像头</a>
+      <a href="#deploy" data-i18n="nav-deploy">部署形态</a>
+      <a href="#security" data-i18n="nav-security">安全与隐私</a>
+      <a href="promo/index.html" data-i18n="site-plans">按需选型</a><a href="pricing.html" data-i18n="site-pricing">明码定价</a><a href="#start" class="nav-cta" data-i18n="nav-start">快速开始</a>
+    </div>
+    <div class="nav-ctl">
+      <button class="ctl" id="langToggle" aria-label="切换语言">EN</button>
+      <button class="ctl" id="thToggle" aria-label="切换主题">🌗</button>
     </div>
   </div>
 </nav>
@@ -263,9 +292,9 @@
 <!-- ======================= HERO ======================= -->
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="hero-badge"><span class="dot"></span>自托管部署 · 数据不出内网 · 无云依赖</div>
-    <h1>自托管视频监控系统<br><span class="grad">NVR 与 AI，私有化部署就位</span></h1>
-    <p class="lead">流媒体引擎不转码直传，低 CPU 占用、自托管部署，数据不出内网。WebRTC 毫秒级预览、AI 检测与人脸识别、录像回放与事件告警，从家里几路摄像头到 100+ 路 4K 集群，同一套架构覆盖。</p>
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="hero-badge">自托管部署 · 数据不出内网 · 无云依赖</span></div>
+    <h1><span data-i18n="h1a">自托管视频监控系统</span><br><span class="grad" data-i18n="h1b">NVR 与 AI，私有化部署就位</span></h1>
+    <p class="lead" data-i18n="lead">流媒体引擎不转码直传，低 CPU 占用、自托管部署，数据不出内网。WebRTC 毫秒级预览、AI 检测与人脸识别、录像回放与事件告警，从家里几路摄像头到 100+ 路 4K 集群，同一套架构覆盖。</p>
     <div class="hero-actions">
       <a class="btn btn-gold" href="#start">快速开始
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -273,10 +302,10 @@
       <a class="btn btn-ghost" href="#features">了解能力</a>
     </div>
     <div class="metrics">
-      <div class="metric"><b>&lt; 500ms</b><span>WebRTC 实时预览目标延迟</span></div>
-      <div class="metric"><b>16 分屏</b><span>一主多副 + 等分网格自由切换</span></div>
-      <div class="metric"><b>25~50 路</b><span>单节点承载，节点可水平扩展</span></div>
-      <div class="metric"><b>0 依赖</b><span>客户端零云端依赖，直连你的服务器</span></div>
+      <div class="metric"><b>&lt; 500ms</b><span data-i18n="m1s">WebRTC 实时预览目标延迟</span></div>
+      <div class="metric"><b>16 分屏</b><span data-i18n="m2s">一主多副 + 等分网格自由切换</span></div>
+      <div class="metric"><b>25~50 路</b><span data-i18n="m3s">单节点承载，节点可水平扩展</span></div>
+      <div class="metric"><b>0 依赖</b><span data-i18n="m4s">客户端零云端依赖，直连你的服务器</span></div>
     </div>
   </div>
 </header>
@@ -285,11 +314,11 @@
 <div class="demo-band wrap reveal">
   <div class="demo-frame">
     <div class="demo-top">
-      <div class="demo-title"><span class="rec"></span>实时监控 · 多路预览</div>
+      <div class="demo-title"><span class="rec"></span><span data-i18n="demo-title">实时监控 · 多路预览</span></div>
       <div class="demo-switch" role="tablist" aria-label="分屏档位">
         <button data-g="1">1</button>
         <button data-g="4">4</button>
-        <button data-g="5" class="on">5 一主多副</button>
+        <button data-g="5" class="on">5 <span data-i18n="demo-master">一主多副</span></button>
         <button data-g="9">9</button>
         <button data-g="16">16</button>
       </div>
@@ -302,55 +331,55 @@
 <section id="features">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">核心能力</div>
-      <h2>一套系统，覆盖接入到告警的完整链路</h2>
-      <p>从摄像头接入、实时预览、智能检测到录像回放与告警推送，全部能力内置于同一套服务与客户端，无第三方云服务依赖。</p>
+      <div class="kicker" data-i18n="f-kicker">核心能力</div>
+      <h2 data-i18n="f-h2">一套系统，覆盖接入到告警的完整链路</h2>
+      <p data-i18n="f-p">从摄像头接入、实时预览、智能检测到录像回放与告警推送，全部能力内置于同一套服务与客户端，无第三方云服务依赖。</p>
     </div>
     <div class="feat-grid">
       <div class="feat reveal">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h3>&lt;500ms 实时预览</h3>
-        <p>WebRTC 直出（MJPEG 快照兜底），摄像头源不转码直传，CPU 占用低。</p>
+        <h3 data-i18n="f1t">&lt;500ms 实时预览</h3>
+        <p data-i18n="f1p">WebRTC 直出（MJPEG 快照兜底），摄像头源不转码直传，CPU 占用低。</p>
       </div>
       <div class="feat reveal">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
-        <h3>多路实时监控</h3>
-        <p>1/3/4/5/6/8/9/12/16 九档分屏；小路数一主多副（主画面 60%），沉浸式全屏观看。</p>
+        <h3 data-i18n="f2t">多路实时监控</h3>
+        <p data-i18n="f2p">1/3/4/5/6/8/9/12/16 九档分屏；小路数一主多副（主画面 60%），沉浸式全屏观看。</p>
       </div>
       <div class="feat reveal">
         <div class="ic teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-        <h3>手机变摄像头</h3>
-        <p>采集端 App 把手机/平板变成推流设备：WebRTC / RTMP / RTSP 三栈自适配，扫码导入凭据。</p>
+        <h3 data-i18n="f3t">手机变摄像头</h3>
+        <p data-i18n="f3p">采集端 App 把手机/平板变成推流设备：WebRTC / RTMP / RTSP 三栈自适配，扫码导入凭据。</p>
       </div>
       <div class="feat reveal">
         <div class="ic teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
-        <h3>AI 检测</h3>
-        <p>本地推理检测人形 / 车辆 / 宠物多类别，独立节拍与并发闸治理，无模型自动降级运动检测。</p>
+        <h3 data-i18n="f4t">AI 检测</h3>
+        <p data-i18n="f4p">本地推理检测人形 / 车辆 / 宠物多类别，独立节拍与并发闸治理，无模型自动降级运动检测。</p>
       </div>
       <div class="feat reveal">
         <div class="ic teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
-        <h3>人脸识别</h3>
-        <p>本地人脸特征识别，人脸库分组管理；布控告警 / 白名单忽略 / 全量记录按通道配置。</p>
+        <h3 data-i18n="f5t">人脸识别</h3>
+        <p data-i18n="f5p">本地人脸特征识别，人脸库分组管理；布控告警 / 白名单忽略 / 全量记录按通道配置。</p>
       </div>
       <div class="feat reveal">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <h3>录像与回放</h3>
-        <p>持续录像自动分片落盘，24h 时间轴可视化回放；事件详情按真实录像分段判定可回看窗口。</p>
+        <h3 data-i18n="f6t">录像与回放</h3>
+        <p data-i18n="f6p">持续录像自动分片落盘，24h 时间轴可视化回放；事件详情按真实录像分段判定可回看窗口。</p>
       </div>
       <div class="feat reveal">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
-        <h3>事件与告警</h3>
-        <p>未读事件墙 + 分类红点，Webhook 推送、布防时段过滤、设备离线看门狗自动生成事件。</p>
+        <h3 data-i18n="f7t">事件与告警</h3>
+        <p data-i18n="f7p">未读事件墙 + 分类红点，Webhook 推送、布防时段过滤、设备离线看门狗自动生成事件。</p>
       </div>
       <div class="feat reveal">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
-        <h3>多协议接入</h3>
-        <p>RTSP / ONVIF 扫描发现 / GB28181 国标（UDP 注册、目录、云台）/ 手机推流 / USB / 测试源。</p>
+        <h3 data-i18n="f8t">多协议接入</h3>
+        <p data-i18n="f8p">RTSP / ONVIF 扫描发现 / GB28181 国标（UDP 注册、目录、云台）/ 手机推流 / USB / 测试源。</p>
       </div>
       <div class="feat reveal">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg></div>
-        <h3>远程访问</h3>
-        <p>内置 WebRTC 打洞中继（UPnP / STUN / IPv6 / Tailscale 关键字自适配），公网播放自动转发、内网直连。</p>
+        <h3 data-i18n="f9t">远程访问</h3>
+        <p data-i18n="f9p">内置 WebRTC 打洞中继（UPnP / STUN / IPv6 / Tailscale 关键字自适配），公网播放自动转发、内网直连。</p>
       </div>
     </div>
   </div>
@@ -362,14 +391,14 @@
     <div class="spot">
       <div class="reveal">
         <div class="sec-head" style="margin-bottom: 0;">
-          <div class="kicker">差异化亮点</div>
-          <h2>旧手机别吃灰，<br>装上 App 就是一路摄像头</h2>
-          <p>专用采集端 App：调用手机相机硬件编码直推，推流栈按设备能力自适配。设备凭据 + 一次性推流密钥鉴权，服务端强制校验。</p>
+          <div class="kicker" data-i18n="p-kicker">差异化亮点</div>
+          <h2><span data-i18n="p-h2a">旧手机别吃灰，</span><br><span data-i18n="p-h2b">装上 App 就是一路摄像头</span></h2>
+          <p data-i18n="p-p">专用采集端 App：调用手机相机硬件编码直推，推流栈按设备能力自适配。设备凭据 + 一次性推流密钥鉴权，服务端强制校验。</p>
         </div>
         <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li1">WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li2">分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li3">凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发</span></li>
         </ul>
       </div>
       <div class="phone-frame reveal">
@@ -382,12 +411,12 @@
               <rect x="40" y="90" width="80" height="60" rx="4" stroke-dasharray="4 4"/>
               <circle cx="80" cy="120" r="14" fill="rgba(45,212,191,.14)"/>
             </g>
-            <text x="80" y="170" fill="#98948B" font-size="10" text-anchor="middle">目标检测 · 人形</text>
+            <text x="80" y="170" fill="#98948B" font-size="10" text-anchor="middle"><tspan data-i18n="phone-svg">目标检测 · 人形</tspan></text>
           </svg>
           <div class="push-card">
-            <b>Hawkeye 采集端</b>
-            推流中 · WebRTC <span class="st">● 720p 28fps</span><br>
-            编码器健康 240/240 · 帧率锁定
+            <b data-i18n="pc-title">Hawkeye 采集端</b>
+            <span data-i18n="pc-l1">推流中 · WebRTC</span> <span class="st">● 720p 28fps</span><br>
+            <span data-i18n="pc-l2">编码器健康 240/240 · 帧率锁定</span>
           </div>
         </div>
       </div>
@@ -399,21 +428,21 @@
 <section id="deploy">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">部署形态</div>
-      <h2>从单机到集群，按规模生长</h2>
-      <p>同一份代码四种角色，allinone 单进程开箱即用，规模化时控制面与工作节点分离水平扩展。</p>
+      <div class="kicker" data-i18n="d-kicker">部署形态</div>
+      <h2 data-i18n="d-h2">从单机到集群，按规模生长</h2>
+      <p data-i18n="d-p">同一份代码四种角色，allinone 单进程开箱即用，规模化时控制面与工作节点分离水平扩展。</p>
     </div>
     <div class="forms">
-      <div class="form-card reveal"><b>allinone</b><p>单进程默认形态，≤32 路演示 / 边缘场景，一键安装脚本 + Docker Compose。</p></div>
-      <div class="form-card reveal"><b>core + node</b><p>控制面 / 工作节点分离，单节点 25~50 路，100+ 路 4K 多机水平扩展。</p></div>
-      <div class="form-card reveal"><b>edge-push</b><p>边缘零转码推流 → 中心汇聚，跨网点位只走信令，节省上行带宽。</p></div>
-      <div class="form-card reveal"><b>relay</b><p>TLS 反代网关安全出公网，可选部署；远程播放经内置打洞中继自动转发。</p></div>
+      <div class="form-card reveal"><b>allinone</b><p data-i18n="d1p">单进程默认形态，≤32 路演示 / 边缘场景，一键安装脚本 + Docker Compose。</p></div>
+      <div class="form-card reveal"><b>core + node</b><p data-i18n="d2p">控制面 / 工作节点分离，单节点 25~50 路，100+ 路 4K 多机水平扩展。</p></div>
+      <div class="form-card reveal"><b>edge-push</b><p data-i18n="d3p">边缘零转码推流 → 中心汇聚，跨网点位只走信令，节省上行带宽。</p></div>
+      <div class="form-card reveal"><b>relay</b><p data-i18n="d4p">TLS 反代网关安全出公网，可选部署；远程播放经内置打洞中继自动转发。</p></div>
     </div>
     <div class="sec-box reveal" style="margin-top: 20px;">
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>一键安装</b>：依赖检查 → 构建 → 模型下载 → 配置生成 → systemd 单元</span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>容器化</b>：Dockerfile + docker-compose 开箱可用</span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>AI 可选</b>：无模型自动降级纯运动检测，主链路不阻断</span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>推理加速</b>：可选硬件加速与模型量化，CPU 典型 1.5~3 倍提速</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="d5b">一键安装</b><span data-i18n="d5p">：依赖检查 → 构建 → 模型下载 → 配置生成 → systemd 单元</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="d6b">容器化</b><span data-i18n="d6p">：Dockerfile + docker-compose 开箱可用</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="d7b">AI 可选</b><span data-i18n="d7p">：无模型自动降级纯运动检测，主链路不阻断</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="d8b">推理加速</b><span data-i18n="d8p">：可选硬件加速与模型量化，CPU 典型 1.5~3 倍提速</span></span></div>
     </div>
   </div>
 </section>
@@ -422,16 +451,16 @@
 <section id="security" style="padding-top: 24px;">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">安全与隐私</div>
-      <h2>数据不出内网，权限管到每一格画面</h2>
+      <div class="kicker" data-i18n="s-kicker">安全与隐私</div>
+      <h2 data-i18n="s-h2">数据不出内网，权限管到每一格画面</h2>
     </div>
     <div class="sec-box reveal">
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>RBAC 三角色</b>：admin / operator / viewer，通道级授权精细到单路</span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>凭据加密</b>：设备凭据 AES-256-GCM 加密存储，明文查看按权限审计</span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>登录防护</b>：失败限速锁定、令牌版本撤销（改密码即踢全端）</span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>越权校验</b>：事件快照 / 片段 / WS 事件按用户授权过滤</span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>存储加密</b>：App 令牌迁移系统级加密存储（Keystore / Keychain）</span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>零云依赖</b>：录像、事件、人脸特征全部留在你的服务器</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="s1b">RBAC 三角色</b><span data-i18n="s1p">：admin / operator / viewer，通道级授权精细到单路</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="s2b">凭据加密</b><span data-i18n="s2p">：设备凭据 AES-256-GCM 加密存储，明文查看按权限审计</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="s3b">登录防护</b><span data-i18n="s3p">：失败限速锁定、令牌版本撤销（改密码即踢全端）</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="s4b">越权校验</b><span data-i18n="s4p">：事件快照 / 片段 / WS 事件按用户授权过滤</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="s5b">存储加密</b><span data-i18n="s5p">：App 令牌迁移系统级加密存储（Keystore / Keychain）</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="s6b">零云依赖</b><span data-i18n="s6p">：录像、事件、人脸特征全部留在你的服务器</span></span></div>
     </div>
   </div>
 </section>
@@ -440,46 +469,47 @@
 <section style="padding-top: 24px;">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">客户端</div>
-      <h2>一套代码，装进口袋与桌面</h2>
-      <p>一套代码覆盖手机与桌面双端，中英双语 + 亮暗主题跟随系统；通用手势层贯穿直播与回放。</p>
+      <div class="kicker" data-i18n="c-kicker">客户端</div>
+      <h2 data-i18n="c-h2">一套代码，装进口袋与桌面</h2>
+      <p data-i18n="c-p">一套代码覆盖手机与桌面双端，中英双语 + 亮暗主题跟随系统；通用手势层贯穿直播与回放。</p>
     </div>
     <div class="forms">
-      <div class="form-card reveal"><b>Android / iOS</b><p>原生渲染、PWA 可安装，监控端与采集端双 App 分离。</p></div>
-      <div class="form-card reveal"><b>Windows / Linux 桌面</b><p>桌面端无路数硬限制，16 分屏满载观看。</p></div>
-      <div class="form-card reveal"><b>通用手势</b><p>左右滑切通道 / 切段、双击全屏、双指缩放 1.0~4.0，单击暂停。</p></div>
-      <div class="form-card reveal"><b>i18n / a11y</b><p>中英文案与无障碍标签全覆盖，主题跟随系统亮暗切换。</p></div>
+      <div class="form-card reveal"><b>Android / iOS</b><p data-i18n="c1p">原生渲染、PWA 可安装，监控端与采集端双 App 分离。</p></div>
+      <div class="form-card reveal"><b data-i18n="c2b">Windows / Linux 桌面</b><p data-i18n="c2p">桌面端无路数硬限制，16 分屏满载观看。</p></div>
+      <div class="form-card reveal"><b data-i18n="c3b">通用手势</b><p data-i18n="c3p">左右滑切通道 / 切段、双击全屏、双指缩放 1.0~4.0，单击暂停。</p></div>
+      <div class="form-card reveal"><b>i18n / a11y</b><p data-i18n="c4p">中英文案与无障碍标签全覆盖，主题跟随系统亮暗切换。</p></div>
     </div>
   </div>
 </section>
 
 <!-- ======================= CTA ======================= -->
 <div class="cta" id="start">
-  <h2>十分钟跑起来</h2>
-  <p>Linux 一键安装脚本或 Docker Compose；Windows 参考 allinone 快速启动。</p>
+  <h2 data-i18n="cta-h2">十分钟跑起来</h2>
+  <p data-i18n="cta-p">Linux 一键安装脚本或 Docker Compose；Windows 参考 allinone 快速启动。</p>
   <div class="row">
-    <span class="btn btn-gold" style="cursor: default;">Linux 一键安装脚本 / Docker Compose 开箱可用</span>
-    <a class="btn btn-ghost" href="#deploy">部署形态</a>
-    <a class="btn btn-ghost" href="#security">安全设计</a>
+    <span class="btn btn-gold" style="cursor: default;" data-i18n="cta-l1">Linux 一键安装脚本 / Docker Compose 开箱可用</span>
+    <a class="btn btn-ghost" href="#deploy" data-i18n="cta-l2">部署形态</a>
+    <a class="btn btn-ghost" href="#security" data-i18n="cta-l3">安全设计</a>
   </div>
 </div>
 
 <footer>
   <div class="wrap">
-    <div>Hawkeye · 自托管视频监控系统（NVR + AI）— 低延迟 · 数据不出内网</div>
-    <div>配套文档：架构说明 / API / 运维手册 / 成本对比（随产品交付提供）</div>
+    <div data-i18n="foot1">Hawkeye · 自托管视频监控系统（NVR + AI）— 低延迟 · 数据不出内网</div>
+    <div data-i18n="foot2">配套文档：架构说明 / API / 运维手册 / 成本对比（随产品交付提供）</div>
   </div>
 </footer>
 
 <script>
   // ---------- 分屏演示 ----------
+  let LANG = 'zh';
   const FEEDS = [
-    { n: '前门',   h: 28 }, { n: '后院',   h: 22 }, { n: '车库',   h: 24 },
-    { n: '客厅',   h: 20 }, { n: '仓库',   h: 26 }, { n: '车间',   h: 18 },
-    { n: '走廊',   h: 23 }, { n: '园区',   h: 27 }, { n: '停车场', h: 21 },
-    { n: '东侧门', h: 25 }, { n: '西侧门', h: 19 }, { n: '机房',   h: 22 },
-    { n: '大厅',   h: 26 }, { n: '餐厅',   h: 20 }, { n: '楼梯',   h: 24 },
-    { n: '天台',   h: 22 },
+    { n: '前门', e: 'Front door', h: 28 }, { n: '后院', e: 'Backyard', h: 22 }, { n: '车库', e: 'Garage', h: 24 },
+    { n: '客厅', e: 'Living room', h: 20 }, { n: '仓库', e: 'Warehouse', h: 26 }, { n: '车间', e: 'Workshop', h: 18 },
+    { n: '走廊', e: 'Hallway', h: 23 }, { n: '园区', e: 'Campus', h: 27 }, { n: '停车场', e: 'Parking', h: 21 },
+    { n: '东侧门', e: 'East gate', h: 25 }, { n: '西侧门', e: 'West gate', h: 19 }, { n: '机房', e: 'Server room', h: 22 },
+    { n: '大厅', e: 'Lobby', h: 26 }, { n: '餐厅', e: 'Dining', h: 20 }, { n: '楼梯', e: 'Stairs', h: 24 },
+    { n: '天台', e: 'Rooftop', h: 22 },
   ];
   const stage = document.getElementById('stage');
   // 布局规格：等分网格用 rows/cols；一主多副用 master（主占比）+ subs（副窗数）+ 方向
@@ -502,8 +532,8 @@
                 stroke="hsla(${hue + 30},50%,55%,.35)" stroke-width="1.2"/>
         </svg>
         <div class="scan"></div>
-        ${primary ? '<div class="tag">主画面</div>' : ''}
-        <div class="cam${feed.h < 20 ? ' off' : ''}"><i></i>${feed.n}</div>
+        ${primary ? `<div class="tag">${LANG === 'en' ? 'Main' : '主画面'}</div>` : ''}
+        <div class="cam${feed.h < 20 ? ' off' : ''}"><i></i>${LANG === 'en' && feed.e ? feed.e : feed.n}</div>
       </div>`;
   }
 
@@ -544,6 +574,221 @@
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  const I18N = { zh: {
+ "doc-title": "Hawkeye — 自托管视频监控系统（NVR + AI）",
+ "site-plans": "按需选型",
+ "site-pricing": "明码定价",
+ "nav-features": "核心能力",
+ "nav-phone": "手机变摄像头",
+ "nav-deploy": "部署形态",
+ "nav-security": "安全与隐私",
+ "nav-start": "快速开始",
+ "hero-badge": "自托管部署 · 数据不出内网 · 无云依赖",
+ "h1a": "自托管视频监控系统",
+ "h1b": "NVR 与 AI，私有化部署就位",
+ "lead": "流媒体引擎不转码直传，低 CPU 占用、自托管部署，数据不出内网。WebRTC 毫秒级预览、AI 检测与人脸识别、录像回放与事件告警，从家里几路摄像头到 100+ 路 4K 集群，同一套架构覆盖。",
+ "m1s": "WebRTC 实时预览目标延迟",
+ "m2s": "一主多副 + 等分网格自由切换",
+ "m3s": "单节点承载，节点可水平扩展",
+ "m4s": "客户端零云端依赖，直连你的服务器",
+ "demo-title": "实时监控 · 多路预览",
+ "demo-master": "一主多副",
+ "f-kicker": "核心能力",
+ "f-h2": "一套系统，覆盖接入到告警的完整链路",
+ "f-p": "从摄像头接入、实时预览、智能检测到录像回放与告警推送，全部能力内置于同一套服务与客户端，无第三方云服务依赖。",
+ "f1t": "&lt;500ms 实时预览",
+ "f1p": "WebRTC 直出（MJPEG 快照兜底），摄像头源不转码直传，CPU 占用低。",
+ "f2t": "多路实时监控",
+ "f2p": "1/3/4/5/6/8/9/12/16 九档分屏；小路数一主多副（主画面 60%），沉浸式全屏观看。",
+ "f3t": "手机变摄像头",
+ "f3p": "采集端 App 把手机/平板变成推流设备：WebRTC / RTMP / RTSP 三栈自适配，扫码导入凭据。",
+ "f4t": "AI 检测",
+ "f4p": "本地推理检测人形 / 车辆 / 宠物多类别，独立节拍与并发闸治理，无模型自动降级运动检测。",
+ "f5t": "人脸识别",
+ "f5p": "本地人脸特征识别，人脸库分组管理；布控告警 / 白名单忽略 / 全量记录按通道配置。",
+ "f6t": "录像与回放",
+ "f6p": "持续录像自动分片落盘，24h 时间轴可视化回放；事件详情按真实录像分段判定可回看窗口。",
+ "f7t": "事件与告警",
+ "f7p": "未读事件墙 + 分类红点，Webhook 推送、布防时段过滤、设备离线看门狗自动生成事件。",
+ "f8t": "多协议接入",
+ "f8p": "RTSP / ONVIF 扫描发现 / GB28181 国标（UDP 注册、目录、云台）/ 手机推流 / USB / 测试源。",
+ "f9t": "远程访问",
+ "f9p": "内置 WebRTC 打洞中继（UPnP / STUN / IPv6 / Tailscale 关键字自适配），公网播放自动转发、内网直连。",
+ "p-kicker": "差异化亮点",
+ "p-h2a": "旧手机别吃灰，",
+ "p-h2b": "装上 App 就是一路摄像头",
+ "p-p": "专用采集端 App：调用手机相机硬件编码直推，推流栈按设备能力自适配。设备凭据 + 一次性推流密钥鉴权，服务端强制校验。",
+ "phone-li1": "WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择",
+ "phone-li2": "分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐",
+ "phone-li3": "凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发",
+ "phone-svg": "目标检测 · 人形",
+ "pc-title": "Hawkeye 采集端",
+ "pc-l1": "推流中 · WebRTC",
+ "pc-l2": "编码器健康 240/240 · 帧率锁定",
+ "d-kicker": "部署形态",
+ "d-h2": "从单机到集群，按规模生长",
+ "d-p": "同一份代码四种角色，allinone 单进程开箱即用，规模化时控制面与工作节点分离水平扩展。",
+ "d1p": "单进程默认形态，≤32 路演示 / 边缘场景，一键安装脚本 + Docker Compose。",
+ "d2p": "控制面 / 工作节点分离，单节点 25~50 路，100+ 路 4K 多机水平扩展。",
+ "d3p": "边缘零转码推流 → 中心汇聚，跨网点位只走信令，节省上行带宽。",
+ "d4p": "TLS 反代网关安全出公网，可选部署；远程播放经内置打洞中继自动转发。",
+ "d5b": "一键安装",
+ "d5p": "：依赖检查 → 构建 → 模型下载 → 配置生成 → systemd 单元",
+ "d6b": "容器化",
+ "d6p": "：Dockerfile + docker-compose 开箱可用",
+ "d7b": "AI 可选",
+ "d7p": "：无模型自动降级纯运动检测，主链路不阻断",
+ "d8b": "推理加速",
+ "d8p": "：可选硬件加速与模型量化，CPU 典型 1.5~3 倍提速",
+ "s-kicker": "安全与隐私",
+ "s-h2": "数据不出内网，权限管到每一格画面",
+ "s1b": "RBAC 三角色",
+ "s1p": "：admin / operator / viewer，通道级授权精细到单路",
+ "s2b": "凭据加密",
+ "s2p": "：设备凭据 AES-256-GCM 加密存储，明文查看按权限审计",
+ "s3b": "登录防护",
+ "s3p": "：失败限速锁定、令牌版本撤销（改密码即踢全端）",
+ "s4b": "越权校验",
+ "s4p": "：事件快照 / 片段 / WS 事件按用户授权过滤",
+ "s5b": "存储加密",
+ "s5p": "：App 令牌迁移系统级加密存储（Keystore / Keychain）",
+ "s6b": "零云依赖",
+ "s6p": "：录像、事件、人脸特征全部留在你的服务器",
+ "c-kicker": "客户端",
+ "c-h2": "一套代码，装进口袋与桌面",
+ "c-p": "一套代码覆盖手机与桌面双端，中英双语 + 亮暗主题跟随系统；通用手势层贯穿直播与回放。",
+ "c1p": "原生渲染、PWA 可安装，监控端与采集端双 App 分离。",
+ "c2b": "Windows / Linux 桌面",
+ "c2p": "桌面端无路数硬限制，16 分屏满载观看。",
+ "c3b": "通用手势",
+ "c3p": "左右滑切通道 / 切段、双击全屏、双指缩放 1.0~4.0，单击暂停。",
+ "c4p": "中英文案与无障碍标签全覆盖，主题跟随系统亮暗切换。",
+ "cta-h2": "十分钟跑起来",
+ "cta-p": "Linux 一键安装脚本或 Docker Compose；Windows 参考 allinone 快速启动。",
+ "cta-l1": "Linux 一键安装脚本 / Docker Compose 开箱可用",
+ "cta-l2": "部署形态",
+ "cta-l3": "安全设计",
+ "foot1": "Hawkeye · 自托管视频监控系统（NVR + AI）— 低延迟 · 数据不出内网",
+ "foot2": "配套文档：架构说明 / API / 运维手册 / 成本对比（随产品交付提供）"
+}, en: {
+ "doc-title": "Hawkeye — Self-hosted video surveillance (NVR + AI)",
+ "nav-features": "Capabilities",
+ "nav-phone": "Phone as camera",
+ "nav-deploy": "Deployment",
+ "nav-security": "Security & privacy",
+ "nav-start": "Get started",
+ "hero-badge": "Self-hosted · data stays in your intranet · no cloud dependency",
+ "h1a": "Self-hosted video surveillance",
+ "h1b": "NVR + AI, deployed on your own terms",
+ "lead": "Streaming engine passes video through without transcoding — low CPU, self-hosted, data never leaves your intranet. Millisecond WebRTC preview, AI detection and face recognition, recording playback and alerting — one architecture from a few home cameras to 100+ channel 4K clusters.",
+ "m1s": "Target WebRTC preview latency",
+ "m2s": "Master + grid layouts, switch freely",
+ "m3s": "Channels per node, scale out horizontally",
+ "m4s": "Zero cloud dependency — clients connect straight to your server",
+ "demo-title": "Live monitoring · multi-view",
+ "demo-master": "1 master + 4",
+ "f-kicker": "Capabilities",
+ "f-h2": "One system, from camera intake to alerting",
+ "f-p": "Camera intake, live preview, intelligent detection, recording playback and alert push — all built into one server and client set, with no third-party cloud services.",
+ "f1t": "<500 ms live preview",
+ "f1p": "WebRTC direct output (MJPEG snapshot fallback); camera streams pass through untranscoded, low CPU usage.",
+ "f2t": "Multi-view live monitoring",
+ "f2p": "Nine grid layouts from 1 to 16; master-plus-sub layout for small counts (master at 60%), immersive fullscreen.",
+ "f3t": "Phone as camera",
+ "f3p": "The capture app turns phones/tablets into streaming devices: WebRTC / RTMP / RTSP auto-selected, credentials imported by QR scan.",
+ "f4t": "AI detection",
+ "f4p": "On-device inference for person / vehicle / pet classes, with independent pacing and concurrency gates; falls back to motion detection without models.",
+ "f5t": "Face recognition",
+ "f5p": "Local face-feature recognition with grouped face libraries; watchlist alerts / allowlist ignore / full logging configured per camera.",
+ "f6t": "Recording & playback",
+ "f6p": "Continuous recording auto-segments to disk; 24h visual timeline playback; event details map to real recording segments for review.",
+ "f7t": "Events & alerts",
+ "f7p": "Unread event wall with category badges, webhook push, armed-hours filtering, and watchdog events for offline devices.",
+ "f8t": "Multi-protocol intake",
+ "f8p": "RTSP / ONVIF discovery / GB28181 (UDP registration, catalog, PTZ) / phone streaming / USB / test sources.",
+ "f9t": "Remote access",
+ "f9p": "Built-in WebRTC hole-punching relay (UPnP / STUN / IPv6 / Tailscale keyword adaptation); public playback auto-relays, LAN connects direct.",
+ "p-kicker": "Standout",
+ "p-h2a": "Don't let old phones collect dust —",
+ "p-h2b": "install the app and it is a camera",
+ "p-p": "The dedicated capture app pushes from the phone camera with hardware encoding, auto-selecting the streaming stack. Device credentials plus one-time streaming keys, enforced server-side.",
+ "phone-li1": "WebRTC / RTMP / RTSP stacks, chosen automatically at startup by encoder health",
+ "phone-li2": "Resolution / framerate enumerated from real camera capabilities, unlocking full hardware encoding throughput",
+ "phone-li3": "Credential QR import, automatic reconnect with backoff, remote optical zoom / exposure control",
+ "phone-svg": "Detection · person",
+ "pc-title": "Hawkeye capture app",
+ "pc-l1": "Streaming · WebRTC",
+ "pc-l2": "Encoder health 240/240 · framerate locked",
+ "d-kicker": "Deployment",
+ "d-h2": "From one box to a cluster, growing with scale",
+ "d-p": "One codebase, four roles: allinone runs out of the box as a single process; at scale, control plane and worker nodes separate for horizontal growth.",
+ "d1p": "Single-process default for ≤32-channel demos / edge sites; one-line installer + Docker Compose.",
+ "d2p": "Control plane / workers separated; 25–50 channels per node, 100+ 4K channels across machines.",
+ "d3p": "Edge zero-transcode streaming → central aggregation; remote sites carry signaling only, saving upload bandwidth.",
+ "d4p": "TLS reverse-proxy gateway for safe public exposure, optional; remote playback relays via the built-in hole-punching relay.",
+ "d5b": "One-click install",
+ "d5p": ": dependency check → build → model download → config generation → systemd units",
+ "d6b": "Containerized",
+ "d6p": ": Dockerfile + docker-compose ready out of the box",
+ "d7b": "AI optional",
+ "d7p": ": falls back to pure motion detection without models; main pipeline unaffected",
+ "d8b": "Inference acceleration",
+ "d8p": ": optional hardware acceleration and model quantization, typically 1.5–3× CPU speedup",
+ "s-kicker": "Security & privacy",
+ "s-h2": "Data stays inside; permissions down to every tile",
+ "s1b": "RBAC, 3 roles",
+ "s1p": ": admin / operator / viewer, per-channel authorization down to a single camera",
+ "s2b": "Encrypted credentials",
+ "s2p": ": device credentials stored AES-256-GCM encrypted; plaintext viewing is permission-audited",
+ "s3b": "Login protection",
+ "s3p": ": failed-attempt lockout, token-version revocation (password change signs out everywhere)",
+ "s4b": "Authorization checks",
+ "s4p": ": event snapshots / clips / WS events filtered by per-user grants",
+ "s5b": "Storage encryption",
+ "s5p": ": app tokens migrated to system-level secure storage (Keystore / Keychain)",
+ "s6b": "Zero cloud dependency",
+ "s6p": ": recordings, events and face features all stay on your own server",
+ "c-kicker": "Clients",
+ "c-h2": "One codebase, in your pocket and on your desk",
+ "c-p": "One codebase covers phone and desktop, bilingual (EN/中文) with light/dark themes following the system; a shared gesture layer spans live view and playback.",
+ "c1p": "Native rendering, installable PWA; monitoring and capture apps are separate.",
+ "c2b": "Windows / Linux desktop",
+ "c2p": "No hard channel cap on desktop; 16-view monitoring at full load.",
+ "c3b": "Gestures",
+ "c3p": "Swipe to switch cameras / segments, double-tap fullscreen, pinch zoom 1.0–4.0, single-tap pause.",
+ "c4p": "Full bilingual copy and accessibility labels; theme follows system light/dark.",
+ "cta-h2": "Up and running in ten minutes",
+ "cta-p": "One-line installer on Linux or Docker Compose; on Windows see the allinone quick start.",
+ "cta-l1": "Linux one-line installer / Docker Compose, ready out of the box",
+ "cta-l2": "Deployment",
+ "cta-l3": "Security design",
+ "foot1": "Hawkeye · self-hosted video surveillance (NVR + AI) — low latency · data stays in your intranet",
+ "foot2": "Companion docs: architecture / API / operations / cost comparison (delivered with the product)",
+ "site-plans": "Plans by scenario",
+ "site-pricing": "Transparent pricing"
+} };
+
+  function applyLang(l) {
+    LANG = l;
+    document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const v = I18N[l][el.getAttribute('data-i18n')];
+      if (v != null) el.textContent = v;
+    });
+    document.title = I18N[l]['doc-title'];
+    localStorage.setItem('he-lang', l);
+    document.getElementById('langToggle').textContent = l === 'zh' ? 'EN' : '中';
+    render(5);
+  }
+  function applyTheme(t) {
+    document.body.setAttribute('data-theme', t);
+    localStorage.setItem('he-theme', t);
+    document.getElementById('thToggle').textContent = t === 'light' ? '🌙' : '☀️';
+  }
+  document.getElementById('langToggle').onclick = () => applyLang(LANG === 'zh' ? 'en' : 'zh');
+  document.getElementById('thToggle').onclick = () => applyTheme(document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  applyTheme(localStorage.getItem('he-theme') || 'dark');
+  applyLang(localStorage.getItem('he-lang') || 'zh');
 </script>
 </body>
 </html>
