@@ -15,22 +15,26 @@
       desc: '试用授权功能无限制。到期后媒体服务自动暂停，已有录像与配置不受影响，购买后原地恢复。个人版 ¥399 买断，不含硬件。',
       meta: '邮箱 ' + MAIL + ' · 微信 ' + WECHAT,
       cta: '申请试用',
-      cta2: '直接发邮件',
+      cta2: '复制邮箱',
       mTitle: '试用申请',
-      mHint: '填完点「生成申请」，会生成一段文本，复制给微信或转成邮件即可发送。',
+      mHint: '填完点「生成申请」，会生成一段文本：复制给微信 445052471，或复制后邮件发到 445052471@qq.com。',
       fName: '怎么称呼',
       fScene: '使用场景',
       fCh: '摄像头路数',
       fContact: '联系方式',
       fNote: '补充说明（可选）',
+      phName: '张工 / 王老板',
+      phContact: '微信号或邮箱',
+      phNote: '现有摄像头品牌、有没有服务器或 NAS、想解决什么问题',
+      fTip: '只用于回复这次申请，不进群发名单，也不会转给第三方。',
+      mClose: '关闭',
       mSubmit: '生成申请',
       mCancel: '取消',
-      rHint: '把下面这段复制发给微信 ' + WECHAT + '，或点「复制并发送邮件」发到 ' + MAIL + '。',
+      rHint: '把上面这段复制发给微信 ' + WECHAT + '；也可以直接邮件发到 ' + MAIL + '。',
       rCopy: '复制',
       rCopied: '已复制',
-      rMail: '复制并发送邮件',
-      mailToast: '申请内容已复制，收件人 ' + MAIL + '。打开你的邮箱粘贴发送即可。',
       addrToast: '邮箱地址已复制：' + MAIL + '。打开邮箱粘贴即可，也可以点「申请试用」填表。',
+      addrTry: '仍要打开邮件客户端',
       rNote: '我们会在 1 个工作日内回复，附安装包、部署清单和激活说明。激活需在运行机生成申请文件后发回签发。',
       reqName: '请填写称呼和联系方式'
     },
@@ -40,22 +44,26 @@
       desc: 'The trial license has no feature limits. When it ends, media services pause automatically; existing recordings and settings are untouched and restore in place after purchase. Personal license is a one-time ¥399, hardware excluded.',
       meta: 'Email ' + MAIL + ' · WeChat ' + WECHAT,
       cta: 'Request trial',
-      cta2: 'Email us',
+      cta2: 'Copy email',
       mTitle: 'Trial request',
-      mHint: 'Fill this in and press “Generate”. You get a ready-to-send block: copy it to WeChat, or turn it into an email draft.',
+      mHint: 'Fill this in and press Generate, then copy the result to WeChat 445052471 or email it to 445052471@qq.com.',
       fName: 'Your name',
       fScene: 'Scenario',
       fCh: 'Number of cameras',
       fContact: 'Contact',
       fNote: 'Notes (optional)',
+      phName: 'Jane / Mr. Wang',
+      phContact: 'WeChat ID or email',
+      phNote: 'Camera brands, any existing server or NAS, what you want to solve',
+      fTip: 'Used only to reply to this request — never added to a mailing list, never shared with third parties.',
+      mClose: 'Close',
       mSubmit: 'Generate',
       mCancel: 'Cancel',
-      rHint: 'Send the block below to WeChat ' + WECHAT + ', or press “Copy & email” to send it to ' + MAIL + '.',
+      rHint: 'Copy the block above to WeChat ' + WECHAT + ', or email it to ' + MAIL + '.',
       rCopy: 'Copy',
       rCopied: 'Copied',
-      rMail: 'Copy & email',
-      mailToast: 'Request copied. Send it to ' + MAIL + ' from your mail app.',
       addrToast: 'Address copied: ' + MAIL + '. Paste it into your mail app, or press “Request trial”.',
+      addrTry: 'Open mail app anyway',
       rNote: 'We reply within one business day with the installer, deployment checklist and activation steps. Activation needs a request file generated on the target machine.',
       reqName: 'Please fill in your name and contact'
     }
@@ -67,9 +75,29 @@
 
   function applyText() {
     var dict = TEXT[lang()];
+    var isEn = lang() === 'en';
     document.querySelectorAll('[data-he]').forEach(function (el) {
       var k = el.getAttribute('data-he');
       if (dict[k] != null) el.textContent = dict[k];
+    });
+    // 下拉选项：中文原文留在 data-zh，切到英文时替换文案
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (el.getAttribute('data-zh') == null) el.setAttribute('data-zh', el.textContent);
+      el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+    });
+    document.querySelectorAll('[data-he-ph]').forEach(function (el) {
+      var ph = dict[el.getAttribute('data-he-ph')];
+      if (ph) el.setAttribute('placeholder', ph);
+    });
+    document.querySelectorAll('[data-he-aria]').forEach(function (el) {
+      var k = el.getAttribute('data-he-aria');
+      if (dict[k]) el.setAttribute('aria-label', dict[k]);
+    });
+    // 选中项文案变了，按钮上显示的值也要跟着改
+    document.querySelectorAll('[data-he-select]').forEach(function (root) {
+      var on = root.querySelector('[role="option"][aria-selected="true"]');
+      var label = root.querySelector('.he-select-label');
+      if (on && label) label.textContent = on.textContent.trim();
     });
   }
 
@@ -167,19 +195,26 @@
     }
   }
 
-  function toast(msg) {
+  function toast(msg, actionText, onAction) {
     var el = document.querySelector('.he-toast');
     if (!el) {
       el = document.createElement('div');
       el.className = 'he-toast';
       el.setAttribute('role', 'status');
       el.setAttribute('aria-live', 'polite');
+      el.innerHTML = '<span class="he-toast-msg"></span>' +
+        '<button type="button" class="he-toast-act" hidden></button>';
       document.body.appendChild(el);
     }
-    el.textContent = msg;
+    el.querySelector('.he-toast-msg').textContent = msg;
+    var act = el.querySelector('.he-toast-act');
+    act.hidden = !actionText;
+    act.textContent = actionText || '';
+    act.onclick = onAction || null;
     el.classList.add('is-on');
     clearTimeout(el._timer);
-    el._timer = setTimeout(function () { el.classList.remove('is-on'); }, 7000);
+    el._timer = setTimeout(function () { el.classList.remove('is-on'); },
+      actionText ? 12000 : 7000);
   }
 
   function initSelects() {
@@ -290,18 +325,15 @@
         if (pre) copy(pre.textContent, e.target.closest('[data-he-copy]'));
         return;
       }
-      if (e.target.closest('#heMail')) {
-        e.preventDefault();
-        var body = document.getElementById('heResultText');
-        copySilent(body ? body.textContent : '');
-        toast(TEXT[lang()].mailToast);
-        return;
-      }
+      // 页面里所有 mailto 链接：先复制地址并提示，要不要真去唤起客户端由用户点第二下决定
       var mailA = e.target.closest('a[href^="mailto:"]');
       if (mailA) {
         e.preventDefault();
+        var dict = TEXT[lang()];
         copySilent(MAIL);
-        toast(TEXT[lang()].addrToast);
+        toast(dict.addrToast, dict.addrTry, function () {
+          location.href = mailA.getAttribute('href');
+        });
       }
     });
 
@@ -336,13 +368,7 @@
         var text = buildText(form);
         var pre = document.getElementById('heResultText');
         var res = document.getElementById('heResult');
-        var mail = document.getElementById('heMail');
         if (pre) pre.textContent = text;
-        if (mail) {
-          // 只带主题，不拼正文：mailto 的 body 一长就会超出系统命令行上限，客户端可能直接起不来
-          mail.href = 'mailto:' + MAIL +
-            '?subject=' + encodeURIComponent('Hawkeye 试用申请 - ' + name);
-        }
         form.hidden = true;
         var hint = document.querySelector('.he-modal-box .he-modal-hint');
         if (hint) hint.hidden = true;

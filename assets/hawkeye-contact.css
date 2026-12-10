@@ -315,6 +315,7 @@
   --he-surface: var(--card, var(--panel, #161A21));
   --he-ink: var(--text, var(--ink, #E9E6E0));
   --he-line: var(--border, var(--line, #262C36));
+  --he-accent: var(--gold, var(--brand, #E8A33D));
   position: fixed;
   left: 50%;
   bottom: 24px;
@@ -337,7 +338,24 @@
 .he-toast.is-on {
   opacity: 1;
   transform: translate(-50%, 0);
+  pointer-events: auto;
 }
+.he-toast-msg { display: block; }
+.he-toast-act {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--he-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.he-toast-act[hidden] { display: none; }
+.he-toast-act:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 720px) {
   .he-cta { padding: 40px 18px; }

@@ -398,24 +398,24 @@
 <div class="he-modal" id="heModal" hidden>
   <div class="he-modal-mask" data-he-close></div>
   <div class="he-modal-box" role="dialog" aria-modal="true" aria-labelledby="heModalTitle">
-    <button type="button" class="he-modal-x" data-he-close aria-label="关闭">×</button>
+    <button type="button" class="he-modal-x" data-he-close data-he-aria="mClose" aria-label="关闭">×</button>
     <h3 id="heModalTitle" data-he="mTitle">试用申请</h3>
     <p class="he-modal-hint" data-he="mHint">填完点「生成申请」，会生成一段文本，复制给微信或转成邮件即可发送。</p>
     <form id="heForm" novalidate>
-      <label class="he-field"><span data-he="fName">怎么称呼</span><input name="name" maxlength="30" required placeholder="张工 / 王老板"></label>
+      <label class="he-field"><span data-he="fName">怎么称呼</span><input name="name" maxlength="30" required data-he-ph="phName" placeholder="张工 / 王老板"></label>
       <div class="he-field"><span id="heSceneLabel" data-he="fScene">使用场景</span>
         <div class="he-select" data-he-select="scene">
           <button type="button" class="he-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="heSceneLabel">
             <span class="he-select-label">先了解，还没定</span><i class="he-select-caret" aria-hidden="true"></i>
           </button>
           <ul class="he-select-list" role="listbox" aria-labelledby="heSceneLabel" hidden>
-            <li role="option" data-value="先了解" aria-selected="true">先了解，还没定</li>
-            <li role="option" data-value="家庭多摄像头">家庭多摄像头</li>
-            <li role="option" data-value="NAS / 自托管">NAS / 自托管</li>
-            <li role="option" data-value="小微商户（单店）">小微商户（单店）</li>
-            <li role="option" data-value="连锁 / 企业（多店）">连锁 / 企业（多店）</li>
-            <li role="option" data-value="政企 / 机构">政企 / 机构</li>
-            <li role="option" data-value="渠道 / 集成商">渠道 / 集成商</li>
+            <li role="option" data-value="先了解" data-en="Just exploring" aria-selected="true">先了解，还没定</li>
+            <li role="option" data-value="家庭多摄像头" data-en="Home, several cameras">家庭多摄像头</li>
+            <li role="option" data-value="NAS / 自托管" data-en="NAS / self-hosted">NAS / 自托管</li>
+            <li role="option" data-value="小微商户（单店）" data-en="Small shop (one site)">小微商户（单店）</li>
+            <li role="option" data-value="连锁 / 企业（多店）" data-en="Chain / business (multi-site)">连锁 / 企业（多店）</li>
+            <li role="option" data-value="政企 / 机构" data-en="Government / institution">政企 / 机构</li>
+            <li role="option" data-value="渠道 / 集成商" data-en="Channel / integrator">渠道 / 集成商</li>
           </ul>
           <input type="hidden" name="scene" value="先了解">
         </div>
@@ -426,21 +426,21 @@
             <span class="he-select-label">还没有摄像头</span><i class="he-select-caret" aria-hidden="true"></i>
           </button>
           <ul class="he-select-list" role="listbox" aria-labelledby="heChLabel" hidden>
-            <li role="option" data-value="还没有摄像头" aria-selected="true">还没有摄像头</li>
-            <li role="option" data-value="1–4 路">1–4 路</li>
-            <li role="option" data-value="5–16 路">5–16 路</li>
-            <li role="option" data-value="17–64 路">17–64 路</li>
-            <li role="option" data-value="64 路以上">64 路以上</li>
+            <li role="option" data-value="还没有摄像头" data-en="No cameras yet" aria-selected="true">还没有摄像头</li>
+            <li role="option" data-value="1–4 路" data-en="1–4 channels">1–4 路</li>
+            <li role="option" data-value="5–16 路" data-en="5–16 channels">5–16 路</li>
+            <li role="option" data-value="17–64 路" data-en="17–64 channels">17–64 路</li>
+            <li role="option" data-value="64 路以上" data-en="64+ channels">64 路以上</li>
           </ul>
           <input type="hidden" name="channels" value="还没有摄像头">
         </div>
       </div>
       <div class="he-field"><label for="heContact" data-he="fContact">联系方式</label>
-        <input id="heContact" name="contact" maxlength="60" required autocomplete="off" placeholder="微信号或邮箱">
-        <em class="he-tip">只用于回复这次申请，不进群发名单，也不会转给第三方。</em>
+        <input id="heContact" name="contact" maxlength="60" required autocomplete="off" data-he-ph="phContact" placeholder="微信号或邮箱">
+        <em class="he-tip" data-he="fTip">只用于回复这次申请，不进群发名单，也不会转给第三方。</em>
       </div>
       <div class="he-field"><label for="heNote" data-he="fNote">补充说明（可选）</label>
-        <textarea id="heNote" name="note" rows="3" maxlength="300" placeholder="现有摄像头品牌、有没有服务器或 NAS、想解决什么问题"></textarea>
+        <textarea id="heNote" name="note" rows="3" maxlength="300" data-he-ph="phNote" placeholder="现有摄像头品牌、有没有服务器或 NAS、想解决什么问题"></textarea>
       </div>
       <div class="he-modal-actions">
         <button type="submit" class="he-btn he-btn-primary" data-he="mSubmit">生成申请</button>
@@ -452,7 +452,6 @@
       <pre id="heResultText"></pre>
       <div class="he-modal-actions">
         <button type="button" class="he-btn he-btn-primary" data-he-copy data-he="rCopy">复制</button>
-        <a class="he-btn he-btn-ghost" id="heMail" href="#" data-he="rMail">用邮件发送</a>
       </div>
       <p class="he-result-note" data-he="rNote">我们会在 1 个工作日内回复，附安装包、部署清单和激活说明。激活需在运行机生成申请文件后发回签发。</p>
     </div>
