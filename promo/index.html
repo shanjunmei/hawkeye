@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawkeye · 选择适合你的方案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='4' fill='%231F6F6B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F2F1EC' stroke-width='2.5'/%3E%3Cpath d='M16 6v5M16 21v5M6 16h5M21 16h5' stroke='%23F2F1EC' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
+<style>
+:root{--bg:#F2F1EC;--bg2:#E9E8E1;--panel:#FAFAF7;--ink:#16292B;--ink2:#4A5C5E;--line:#C8C9BF;--brand:#1F6F6B;--ok:#2E7D5B;--sh:0 1px 0 rgba(22,41,43,.06)}
+[data-theme="dark"]{--bg:#0F1416;--bg2:#141B1D;--panel:#182023;--ink:#E4E9E7;--ink2:#9FB0AE;--line:#2C3A3C;--brand:#3FA39B;--ok:#4FAE85;--sh:0 1px 0 rgba(0,0,0,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .25s,color .25s}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px}
+.logo svg{display:block}
+.controls{margin-left:auto;display:flex;gap:8px}
+.ctl{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer;font-family:inherit}
+.ctl:hover{border-color:var(--brand)}
+.hero{padding:70px 0 54px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand);text-transform:uppercase;margin-bottom:10px}
+h1{font-size:34px;font-weight:900;margin-bottom:12px}
+.sub{color:var(--ink2);font-size:16px;max-width:700px}
+.btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:700;font-size:15px}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.pri:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.sec{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:24px;font-weight:900;margin-bottom:6px}
+.lead{color:var(--ink2);font-size:14px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sh);display:block;color:var(--ink)}
+.card:hover{border-color:var(--brand);text-decoration:none}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p{font-size:13.5px;color:var(--ink2)}
+.card .go{display:inline-block;margin-top:10px;font-weight:700;font-size:13.5px;color:var(--brand)}
+.note{margin-top:18px;padding:10px 14px;background:var(--panel);border:1px dashed var(--line);border-radius:8px;color:var(--ink2);font-size:13px}
+footer{padding:42px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+footer .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:26px}.hero{padding:48px 0 36px}section{padding:36px 0}}
+.crumbs{margin-bottom:14px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.crumbs a{color:var(--brand)}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <span class="logo"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="var(--brand)"/><circle cx="16" cy="16" r="7" fill="none" stroke="#F2F1EC" stroke-width="2.5"/><path d="M16 6v5M16 21v5M6 16h5M21 16h5" stroke="#F2F1EC" stroke-width="2.5" stroke-linecap="round"/></svg><span data-i18n="logo">Hawkeye</span></span>
+  <a class="ctl" href="../index.html" data-i18n="nav-home">首页</a><a class="ctl" href="../Hawkeye_产品与服务定价.html" data-i18n="nav-pricing">定价</a><span class="controls"><button class="ctl" id="themeBtn" aria-label="切换主题">🌓</button><button class="ctl" id="langBtn" aria-label="切换语言">EN</button></span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i18n="nav-home">首页</a><span>›</span><a href="index.html" data-i18n="nav-plans">按需选型</a></div>
+  <span class="tag" data-i18n="tag">HAWKEYE · 自部署视频监控</span>
+  <h1 data-i18n="h1">录像留在自己手里，按你的处境选方案</h1>
+  <p class="sub" data-i18n="sub">一套装在你自己机器上的监控软件：摄像头接入、录像、远程观看、AI 告警全在本地完成。没有云存储月费，没有账号绑架，你的录像就是你的。</p>
+  <div class="btns">
+    <a class="btn pri" href="../Hawkeye_产品与服务定价.html" data-i18n="cta1">查看定价</a>
+    <a class="btn sec" href="#audiences" data-i18n="cta2">按情况选择 ↓</a>
+  </div>
+</div></section>
+
+<section id="audiences"><div class="wrap">
+  <h2 data-i18n="aud-h2">六种处境，六份方案</h2>
+  <p class="lead" data-i18n="aud-lead">按你现在的情况对号入座，每一份材料都对应明确的档位与部署建议。</p>
+  <div class="grid">
+    <a class="card" href="home.html"><h3 data-i18n="c1t">家庭多摄像头用户</h3><p data-i18n="c1d">受够了云存储年费和会员墙？把录像搬回家，一次买断永久使用。</p><span class="go" data-i18n="go">查看方案 →</span></a>
+    <a class="card" href="nas.html"><h3 data-i18n="c2t">NAS / 自托管玩家</h3><p data-i18n="c2d">标准协议直连、AI 不按路收费、开放 MP4 随时导出，还有多节点集群。</p><span class="go" data-i18n="go">查看方案 →</span></a>
+    <a class="card" href="shop.html"><h3 data-i18n="c3t">小微商户</h3><p data-i18n="c3d">收银、门口、后厨一台主机全管；30 天留存算给你看，手机随时远程看。</p><span class="go" data-i18n="go">查看方案 →</span></a>
+    <a class="card" href="business.html"><h3 data-i18n="c4t">连锁多店 / 企业</h3><p data-i18n="c4d">多品牌摄像头统一接入，多节点集群，带宽只走你自己的内网。</p><span class="go" data-i18n="go">查看方案 →</span></a>
+    <a class="card" href="gov.html"><h3 data-i18n="c5t">政企与机构采购</h3><p data-i18n="c5d">内网部署、数据不出内网、一次性买断可入账，维保与培训按需采购。</p><span class="go" data-i18n="go">查看方案 →</span></a>
+    <a class="card" href="partner.html"><h3 data-i18n="c6t">渠道与生态伙伴</h3><p data-i18n="c6d">NAS、硬盘、整机渠道与集成商：把软件授权装进你的套包。</p><span class="go" data-i18n="go">查看方案 →</span></a>
+  </div>
+  <p class="note" data-i18n="trial-note">所有方案均提供 30 天全功能试用：功能无限制，到期自动暂停媒体服务，已有录像与配置不受影响，购买后原地恢复。</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p data-i18n="f-txt">联系与试用申请：445052471@qq.com / 微信 445052471。接入方式：网络摄像头（ONVIF / RTSP / GB28181）或采集端 App（旧手机变摄像头）；服务端支持 Windows / Linux / NAS / 虚拟机。客户端覆盖 Android 7.0+ / iOS 15.0+ / Windows / 网页。</p>
+  <div class="links"><a href="../index.html" data-i18n="nav-home">首页</a><a href="../Hawkeye_产品与服务定价.html" data-i18n="f-pricing">产品与服务定价</a><a href="../Hawkeye_部署硬件要求.html" data-i18n="f-hw">部署硬件要求</a></div>
+</div></footer>
+
+<script>
+const I18N={
+zh:{logo:"Hawkeye",nav-plans:"按需选型",nav-home:"首页",nav-pricing:"定价",tag:"HAWKEYE · 自部署视频监控",h1:"录像留在自己手里，按你的处境选方案",sub:"一套装在你自己机器上的监控软件：摄像头接入、录像、远程观看、AI 告警全在本地完成。没有云存储月费，没有账号绑架，你的录像就是你的。",cta1:"查看定价",cta2:"按情况选择 ↓","aud-h2":"六种处境，六份方案","aud-lead":"按你现在的情况对号入座，每一份材料都对应明确的档位与部署建议。",c1t:"家庭多摄像头用户",c1d:"受够了云存储年费和会员墙？把录像搬回家，一次买断永久使用。",c2t:"NAS / 自托管玩家",c2d:"标准协议直连、AI 不按路收费、开放 MP4 随时导出，还有多节点集群。",c3t:"小微商户",c3d:"收银、门口、后厨一台主机全管；30 天留存算给你看，手机随时远程看。",c4t:"连锁多店 / 企业",c4d:"多品牌摄像头统一接入，多节点集群，带宽只走你自己的内网。",c5t:"政企与机构采购",c5d:"内网部署、数据不出内网、一次性买断可入账，维保与培训按需采购。",c6t:"渠道与生态伙伴",c6d:"NAS、硬盘、整机渠道与集成商：把软件授权装进你的套包。",go:"查看方案 →","trial-note":"所有方案均提供 30 天全功能试用：功能无限制，到期自动暂停媒体服务，已有录像与配置不受影响，购买后原地恢复。","f-txt":"联系与试用申请：445052471@qq.com / 微信 445052471。接入方式：网络摄像头（ONVIF / RTSP / GB28181）或采集端 App（旧手机变摄像头）；服务端支持 Windows / Linux / NAS / 虚拟机。客户端覆盖 Android 7.0+ / iOS 15.0+ / Windows / 网页。","f-pricing":"产品与服务定价","f-hw":"部署硬件要求"},
+en:{logo:"Hawkeye",nav-plans:"Plans",nav-home:"Home",nav-pricing:"Pricing",tag:"HAWKEYE · SELF-HOSTED VIDEO SURVEILLANCE",h1:"Keep your footage on your own hardware — pick the plan that fits you",sub:"Surveillance software that runs on your own machine: camera access, recording, remote viewing and AI alerts all stay local. No cloud storage fees, no account lock-in — your footage belongs to you.",cta1:"See pricing",cta2:"Choose by scenario ↓","aud-h2":"Six scenarios, six plans","aud-lead":"Match your current situation; each page maps to a clear license tier and deployment guide.",c1t:"Home users with multiple cameras",c1d:"Tired of annual cloud fees and paywalls? Move recordings home — one-time purchase, lifetime use.",c2t:"NAS / self-hosting enthusiasts",c2d:"Standard-protocol cameras, AI at no per-channel fee, open MP4 export, plus multi-node clustering.",c3t:"Small businesses",c3d:"One host for checkout, entrance and kitchen; 30-day retention with the math shown, remote viewing anywhere.",c4t:"Chains & companies",c4d:"Unify mixed-brand cameras, cluster across nodes, and keep all bandwidth on your own network.",c5t:"Government & institutions",c5d:"On-premise deployment, data stays inside your intranet, one-time buyout for procurement.",c6t:"Channels & partners",c6d:"NAS, drive and appliance resellers and integrators: bundle software licenses into your packages.",go:"View plan →","trial-note":"Every plan includes a 30-day full-feature trial: no feature limits. When it ends, media services pause automatically — recordings and settings are untouched and restore in place after purchase.","f-txt":"Contact & trial requests: 445052471@qq.com / WeChat 445052471. Ways in: IP cameras (ONVIF / RTSP / GB28181) or the capture app (turn an old phone into a camera); the server runs on Windows / Linux / NAS / VMs. Clients: Android 7.0+ / iOS 15.0+ / Windows / web.","f-pricing":"Pricing","f-hw":"Hardware requirements"}
+};
+const THEME_KEY="he-theme",LANG_KEY="he-lang";
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);localStorage.setItem(THEME_KEY,t)}
+function applyLang(l){document.documentElement.lang=l==="en"?"en":"zh-CN";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=I18N[l][el.getAttribute("data-i18n")];if(v!=null)el.textContent=v});localStorage.setItem(LANG_KEY,l);document.getElementById("langBtn").textContent=l==="zh"?"EN":"中"}
+document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+document.getElementById("langBtn").onclick=()=>applyLang(document.documentElement.lang==="en"?"zh":"en");
+applyTheme(localStorage.getItem(THEME_KEY)||"light");applyLang(localStorage.getItem(LANG_KEY)||"zh");
+</script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawkeye — 自托管视频监控系统（NVR + AI）</title>
+<meta name="description" content="低延迟的自托管视频监控系统：WebRTC 实时预览、手机变摄像头、AI 检测与人脸识别、录像回放、GB28181 接入，单机到集群同一套架构，数据不出内网。">
+<style>
+  :root {
+    --bg: #0C0E12;
+    --bg-elev: #12151B;
+    --card: #161A21;
+    --border: #262C36;
+    --text: #E9E6E0;
+    --text-2: #98948B;
+    --gold: #E8A33D;
+    --gold-soft: rgba(232, 163, 61, 0.14);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.12);
+    --green: #34D399;
+    --radius: 14px;
+    --maxw: 1120px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--gold); color: #111; }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 导航 ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(12, 14, 18, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
+    height: 60px; display: flex; align-items: center; gap: 28px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: 0.5px; }
+  .logo svg { color: var(--gold); }
+  .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--text-2); margin-left: auto; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--gold); color: #14110a; font-weight: 600; font-size: 14px;
+    padding: 7px 16px; border-radius: 9px; transition: transform .15s, box-shadow .15s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(232,163,61,.25); }
+  @media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 88px 0 40px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -20% auto; height: 130%;
+    background:
+      radial-gradient(600px 320px at 18% 10%, rgba(232,163,61,.10), transparent 65%),
+      radial-gradient(520px 300px at 85% 25%, rgba(45,212,191,.08), transparent 65%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--gold);
+    background: var(--gold-soft); border: 1px solid rgba(232,163,61,.3);
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 22px;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  .hero h1 {
+    font-size: clamp(34px, 5.4vw, 58px); line-height: 1.18; font-weight: 800;
+    letter-spacing: 0.5px; max-width: 760px;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(92deg, var(--gold) 10%, #f2c377 45%, var(--teal) 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.lead { color: var(--text-2); font-size: 17px; max-width: 640px; margin: 18px 0 30px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 10px; font-size: 15px; font-weight: 600;
+    transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn-gold { background: var(--gold); color: #14110a; }
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(232,163,61,.28); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,.02); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; margin-top: 46px;
+  }
+  .metric { background: var(--bg-elev); padding: 18px 22px; }
+  .metric b { display: block; font-size: 24px; font-weight: 800; color: var(--gold); letter-spacing: .5px; }
+  .metric span { font-size: 13px; color: var(--text-2); }
+  @media (max-width: 760px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- 分屏演示 ---------- */
+  .demo-band { padding: 56px 0 8px; }
+  .demo-frame {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  }
+  .demo-top { display: flex; align-items: center; gap: 12px; padding: 2px 4px 12px; }
+  .demo-title { font-size: 13px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+  .demo-title .rec { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: pulse 1.6s infinite; }
+  .demo-switch { margin-left: auto; display: flex; gap: 6px; }
+  .demo-switch button {
+    background: transparent; border: 1px solid var(--border); color: var(--text-2);
+    font-size: 12px; padding: 4px 12px; border-radius: 8px; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .demo-switch button:hover { color: var(--text); border-color: var(--text-2); }
+  .demo-switch button.on { background: var(--gold); border-color: var(--gold); color: #14110a; font-weight: 700; }
+  .stage { display: grid; gap: 8px; aspect-ratio: 16 / 7.2; }
+  .cell {
+    position: relative; border-radius: 8px; overflow: hidden;
+    background: linear-gradient(135deg, #141a22, #0e1218);
+    border: 1px solid rgba(255,255,255,.04);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cell .cam { position: absolute; left: 10px; bottom: 7px; font-size: 11px; color: rgba(255,255,255,.62); display: flex; align-items: center; gap: 6px; }
+  .cell .cam i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  .cell .cam.off i { background: #6b7280; }
+  .cell.primary { border: 1px solid rgba(232,163,61,.45); }
+  .cell .tag {
+    position: absolute; top: 8px; left: 8px; font-size: 10px;
+    color: var(--gold); background: rgba(232,163,61,.15);
+    border: 1px solid rgba(232,163,61,.35); padding: 1px 8px; border-radius: 999px;
+  }
+  .cell .scan {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(45,212,191,.05) 48%, transparent 52%);
+    background-size: 100% 220%;
+    animation: scan 4.5s linear infinite;
+  }
+  @keyframes scan { 0% { background-position: 0 -110%; } 100% { background-position: 0 110%; } }
+  .cell svg.wave { width: 46%; max-width: 220px; opacity: .8; }
+
+  /* ---------- 区块通用 ---------- */
+  section { padding: 72px 0; }
+  .sec-head { margin-bottom: 40px; }
+  .sec-head .kicker { font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
+  .sec-head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: .5px; }
+  .sec-head p { color: var(--text-2); margin-top: 10px; max-width: 680px; font-size: 15px; }
+
+  /* ---------- 特性网格 ---------- */
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 960px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .feat-grid { grid-template-columns: 1fr; } }
+  .feat {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; transition: transform .18s, border-color .18s, box-shadow .18s;
+  }
+  .feat:hover { transform: translateY(-3px); border-color: rgba(232,163,61,.45); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  .feat .ic {
+    width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    background: var(--gold-soft); color: var(--gold); margin-bottom: 14px;
+  }
+  .feat .ic.teal { background: var(--teal-soft); color: var(--teal); }
+  .feat h3 { font-size: 16px; font-weight: 700; margin-bottom: 7px; }
+  .feat p { font-size: 13.5px; color: var(--text-2); }
+
+  /* ---------- 亮点区 ---------- */
+  .spot { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+  @media (max-width: 860px) { .spot { grid-template-columns: 1fr; } }
+  .spot h2 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; margin-bottom: 14px; }
+  .spot p { color: var(--text-2); font-size: 15px; margin-bottom: 14px; }
+  .spot ul { list-style: none; margin-top: 18px; }
+  .spot li { display: flex; gap: 10px; font-size: 14px; padding: 7px 0; color: var(--text); }
+  .spot li svg { flex: none; margin-top: 3px; color: var(--green); }
+  .phone-frame {
+    justify-self: center; width: 250px; aspect-ratio: 9/18.6;
+    background: #0a0c10; border: 1px solid var(--border); border-radius: 30px;
+    padding: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.5); position: relative;
+  }
+  .phone-frame .screen { height: 100%; border-radius: 20px; overflow: hidden; background: linear-gradient(160deg, #10151d, #0b0e13); position: relative; }
+  .phone-frame .lens { position: absolute; top: 6px; right: 6px; width: 12px; height: 12px; border-radius: 50%; background: #1a2029; border: 2px solid #262c36; }
+  .push-card {
+    position: absolute; left: 12px; right: 12px; bottom: 18px;
+    background: rgba(22,26,33,.92); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; font-size: 11.5px; color: var(--text-2);
+    backdrop-filter: blur(8px);
+  }
+  .push-card b { display: block; color: var(--text); font-size: 12px; margin-bottom: 2px; }
+  .push-card .st { color: var(--green); }
+
+  /* ---------- 部署形态 ---------- */
+  .forms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 960px) { .forms { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .forms { grid-template-columns: 1fr; } }
+  .form-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .form-card b { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 8px; color: var(--gold); }
+  .form-card p { font-size: 13px; color: var(--text-2); }
+
+  /* ---------- 安全区 ---------- */
+  .sec-box {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+    padding: 34px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 40px;
+  }
+  @media (max-width: 760px) { .sec-box { grid-template-columns: 1fr; } }
+  .sec-box .item { display: flex; gap: 10px; font-size: 14px; padding: 7px 0; }
+  .sec-box .item svg { flex: none; margin-top: 3px; color: var(--green); }
+  .sec-box .item span b { color: var(--text); }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    text-align: center; padding: 80px 24px; border-top: 1px solid var(--border);
+    background:
+      radial-gradient(500px 240px at 50% 0%, rgba(232,163,61,.09), transparent 70%);
+  }
+  .cta h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin-bottom: 12px; }
+  .cta p { color: var(--text-2); margin-bottom: 28px; }
+  .cta .row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  code.inline {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px;
+    padding: 2px 8px; font-size: 13px; color: var(--teal); font-family: Consolas, monospace;
+  }
+
+  footer { border-top: 1px solid var(--border); padding: 30px 0; font-size: 13px; color: var(--text-2); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--text-2); }
+  footer a:hover { color: var(--gold); }
+
+  /* ---------- 滚动显现 ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .cell .scan, .hero-badge .dot, .demo-title .rec { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      Hawkeye
+    </a>
+    <div class="nav-links">
+      <a href="#features">核心能力</a>
+      <a href="#phone">手机变摄像头</a>
+      <a href="#deploy">部署形态</a>
+      <a href="#security">安全与隐私</a>
+      <a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="#start" class="nav-cta">快速开始</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-badge"><span class="dot"></span>自托管部署 · 数据不出内网 · 无云依赖</div>
+    <h1>自托管视频监控系统<br><span class="grad">NVR 与 AI，私有化部署就位</span></h1>
+    <p class="lead">流媒体引擎不转码直传，低 CPU 占用、自托管部署，数据不出内网。WebRTC 毫秒级预览、AI 检测与人脸识别、录像回放与事件告警，从家里几路摄像头到 100+ 路 4K 集群，同一套架构覆盖。</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#start">快速开始
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#features">了解能力</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>&lt; 500ms</b><span>WebRTC 实时预览目标延迟</span></div>
+      <div class="metric"><b>16 分屏</b><span>一主多副 + 等分网格自由切换</span></div>
+      <div class="metric"><b>25~50 路</b><span>单节点承载，节点可水平扩展</span></div>
+      <div class="metric"><b>0 依赖</b><span>客户端零云端依赖，直连你的服务器</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= 分屏演示 ======================= -->
+<div class="demo-band wrap reveal">
+  <div class="demo-frame">
+    <div class="demo-top">
+      <div class="demo-title"><span class="rec"></span>实时监控 · 多路预览</div>
+      <div class="demo-switch" role="tablist" aria-label="分屏档位">
+        <button data-g="1">1</button>
+        <button data-g="4">4</button>
+        <button data-g="5" class="on">5 一主多副</button>
+        <button data-g="9">9</button>
+        <button data-g="16">16</button>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- ======================= 核心能力 ======================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">核心能力</div>
+      <h2>一套系统，覆盖接入到告警的完整链路</h2>
+      <p>从摄像头接入、实时预览、智能检测到录像回放与告警推送，全部能力内置于同一套服务与客户端，无第三方云服务依赖。</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>&lt;500ms 实时预览</h3>
+        <p>WebRTC 直出（MJPEG 快照兜底），摄像头源不转码直传，CPU 占用低。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>多路实时监控</h3>
+        <p>1/3/4/5/6/8/9/12/16 九档分屏；小路数一主多副（主画面 60%），沉浸式全屏观看。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>手机变摄像头</h3>
+        <p>采集端 App 把手机/平板变成推流设备：WebRTC / RTMP / RTSP 三栈自适配，扫码导入凭据。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+        <h3>AI 检测</h3>
+        <p>本地推理检测人形 / 车辆 / 宠物多类别，独立节拍与并发闸治理，无模型自动降级运动检测。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <h3>人脸识别</h3>
+        <p>本地人脸特征识别，人脸库分组管理；布控告警 / 白名单忽略 / 全量记录按通道配置。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>录像与回放</h3>
+        <p>持续录像自动分片落盘，24h 时间轴可视化回放；事件详情按真实录像分段判定可回看窗口。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <h3>事件与告警</h3>
+        <p>未读事件墙 + 分类红点，Webhook 推送、布防时段过滤、设备离线看门狗自动生成事件。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>多协议接入</h3>
+        <p>RTSP / ONVIF 扫描发现 / GB28181 国标（UDP 注册、目录、云台）/ 手机推流 / USB / 测试源。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg></div>
+        <h3>远程访问</h3>
+        <p>内置 WebRTC 打洞中继（UPnP / STUN / IPv6 / Tailscale 关键字自适配），公网播放自动转发、内网直连。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 手机变摄像头 ======================= -->
+<section id="phone" style="padding-top: 24px;">
+  <div class="wrap">
+    <div class="spot">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom: 0;">
+          <div class="kicker">差异化亮点</div>
+          <h2>旧手机别吃灰，<br>装上 App 就是一路摄像头</h2>
+          <p>专用采集端 App：调用手机相机硬件编码直推，推流栈按设备能力自适配。设备凭据 + 一次性推流密钥鉴权，服务端强制校验。</p>
+        </div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发</li>
+        </ul>
+      </div>
+      <div class="phone-frame reveal">
+        <div class="screen">
+          <div class="lens"></div>
+          <svg viewBox="0 0 200 300" style="width:100%;height:100%;opacity:.9">
+            <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16202b"/><stop offset="1" stop-color="#0d1219"/></linearGradient></defs>
+            <rect width="200" height="300" fill="url(#pg)"/>
+            <g opacity=".5" stroke="#2DD4BF" fill="none" stroke-width="1">
+              <rect x="40" y="90" width="80" height="60" rx="4" stroke-dasharray="4 4"/>
+              <circle cx="80" cy="120" r="14" fill="rgba(45,212,191,.14)"/>
+            </g>
+            <text x="80" y="170" fill="#98948B" font-size="10" text-anchor="middle">目标检测 · 人形</text>
+          </svg>
+          <div class="push-card">
+            <b>Hawkeye 采集端</b>
+            推流中 · WebRTC <span class="st">● 720p 28fps</span><br>
+            编码器健康 240/240 · 帧率锁定
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 部署形态 ======================= -->
+<section id="deploy">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">部署形态</div>
+      <h2>从单机到集群，按规模生长</h2>
+      <p>同一份代码四种角色，allinone 单进程开箱即用，规模化时控制面与工作节点分离水平扩展。</p>
+    </div>
+    <div class="forms">
+      <div class="form-card reveal"><b>allinone</b><p>单进程默认形态，≤32 路演示 / 边缘场景，一键安装脚本 + Docker Compose。</p></div>
+      <div class="form-card reveal"><b>core + node</b><p>控制面 / 工作节点分离，单节点 25~50 路，100+ 路 4K 多机水平扩展。</p></div>
+      <div class="form-card reveal"><b>edge-push</b><p>边缘零转码推流 → 中心汇聚，跨网点位只走信令，节省上行带宽。</p></div>
+      <div class="form-card reveal"><b>relay</b><p>TLS 反代网关安全出公网，可选部署；远程播放经内置打洞中继自动转发。</p></div>
+    </div>
+    <div class="sec-box reveal" style="margin-top: 20px;">
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>一键安装</b>：依赖检查 → 构建 → 模型下载 → 配置生成 → systemd 单元</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>容器化</b>：Dockerfile + docker-compose 开箱可用</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>AI 可选</b>：无模型自动降级纯运动检测，主链路不阻断</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>推理加速</b>：可选硬件加速与模型量化，CPU 典型 1.5~3 倍提速</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 安全与隐私 ======================= -->
+<section id="security" style="padding-top: 24px;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">安全与隐私</div>
+      <h2>数据不出内网，权限管到每一格画面</h2>
+    </div>
+    <div class="sec-box reveal">
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>RBAC 三角色</b>：admin / operator / viewer，通道级授权精细到单路</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>凭据加密</b>：设备凭据 AES-256-GCM 加密存储，明文查看按权限审计</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>登录防护</b>：失败限速锁定、令牌版本撤销（改密码即踢全端）</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>越权校验</b>：事件快照 / 片段 / WS 事件按用户授权过滤</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>存储加密</b>：App 令牌迁移系统级加密存储（Keystore / Keychain）</span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>零云依赖</b>：录像、事件、人脸特征全部留在你的服务器</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 客户端 ======================= -->
+<section style="padding-top: 24px;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">客户端</div>
+      <h2>一套代码，装进口袋与桌面</h2>
+      <p>一套代码覆盖手机与桌面双端，中英双语 + 亮暗主题跟随系统；通用手势层贯穿直播与回放。</p>
+    </div>
+    <div class="forms">
+      <div class="form-card reveal"><b>Android / iOS</b><p>原生渲染、PWA 可安装，监控端与采集端双 App 分离。</p></div>
+      <div class="form-card reveal"><b>Windows / Linux 桌面</b><p>桌面端无路数硬限制，16 分屏满载观看。</p></div>
+      <div class="form-card reveal"><b>通用手势</b><p>左右滑切通道 / 切段、双击全屏、双指缩放 1.0~4.0，单击暂停。</p></div>
+      <div class="form-card reveal"><b>i18n / a11y</b><p>中英文案与无障碍标签全覆盖，主题跟随系统亮暗切换。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CTA ======================= -->
+<div class="cta" id="start">
+  <h2>十分钟跑起来</h2>
+  <p>Linux 一键安装脚本或 Docker Compose；Windows 参考 allinone 快速启动。</p>
+  <div class="row">
+    <span class="btn btn-gold" style="cursor: default;">Linux 一键安装脚本 / Docker Compose 开箱可用</span>
+    <a class="btn btn-ghost" href="#deploy">部署形态</a>
+    <a class="btn btn-ghost" href="#security">安全设计</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Hawkeye · 自托管视频监控系统（NVR + AI）— 低延迟 · 数据不出内网</div>
+    <div>配套文档：架构说明 / API / 运维手册 / 成本对比（随产品交付提供）</div>
+  </div>
+</footer>
+
+<script>
+  // ---------- 分屏演示 ----------
+  const FEEDS = [
+    { n: '前门',   h: 28 }, { n: '后院',   h: 22 }, { n: '车库',   h: 24 },
+    { n: '客厅',   h: 20 }, { n: '仓库',   h: 26 }, { n: '车间',   h: 18 },
+    { n: '走廊',   h: 23 }, { n: '园区',   h: 27 }, { n: '停车场', h: 21 },
+    { n: '东侧门', h: 25 }, { n: '西侧门', h: 19 }, { n: '机房',   h: 22 },
+    { n: '大厅',   h: 26 }, { n: '餐厅',   h: 20 }, { n: '楼梯',   h: 24 },
+    { n: '天台',   h: 22 },
+  ];
+  const stage = document.getElementById('stage');
+  // 布局规格：等分网格用 rows/cols；一主多副用 master（主占比）+ subs（副窗数）+ 方向
+  const LAYOUTS = {
+    1:  { grid: [1, 1] },
+    4:  { grid: [2, 2] },
+    5:  { master: { fr: '3fr', area: 'row' }, subs: 4, subCols: 2 },
+    9:  { grid: [3, 3] },
+    16: { grid: [4, 4] },
+  };
+
+  function cellHTML(feed, primary) {
+    const hue = 170 + (feed.n.length * 13) % 120;
+    return `
+      <div class="cell${primary ? ' primary' : ''}">
+        <svg class="wave" viewBox="0 0 120 46" fill="none">
+          <path d="M0 30 Q 10 ${30 - feed.h % 14} 20 30 T 40 30 T 60 30 T 80 30 T 100 30 T 120 30"
+                stroke="hsla(${hue},60%,60%,.55)" stroke-width="1.6"/>
+          <path d="M0 22 Q 14 ${22 - feed.h % 10} 28 22 T 56 22 T 84 22 T 112 22 T 140 22"
+                stroke="hsla(${hue + 30},50%,55%,.35)" stroke-width="1.2"/>
+        </svg>
+        <div class="scan"></div>
+        ${primary ? '<div class="tag">主画面</div>' : ''}
+        <div class="cam${feed.h < 20 ? ' off' : ''}"><i></i>${feed.n}</div>
+      </div>`;
+  }
+
+  function render(g) {
+    const L = LAYOUTS[g];
+    let html = '';
+    if (L.grid) {
+      const [rows, cols] = L.grid;
+      stage.style.display = 'grid';
+      stage.style.flexDirection = '';
+      stage.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      stage.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+      html = FEEDS.slice(0, rows * cols)
+        .map((f) => cellHTML(f, false)).join('');
+    } else {
+      const subs = L.subs;
+      // 主区 + 副区网格（上主下副，对应客户端竖屏主从形态）
+      stage.style.display = 'flex';
+      stage.style.flexDirection = 'column';
+      stage.style.gridTemplateColumns = 'none';
+      stage.style.gridTemplateRows = 'none';
+      stage.style.gap = '8px';
+      html = `<div style="flex:3;display:grid;gap:8px;">${cellHTML(FEEDS[0], true)}</div>
+              <div style="flex:2;display:grid;grid-template-columns:repeat(${L.subCols},1fr);grid-template-rows:repeat(${Math.ceil(subs / L.subCols)},1fr);gap:8px;">
+                ${FEEDS.slice(1, 1 + subs).map((f) => cellHTML(f, false)).join('')}
+              </div>`;
+    }
+    stage.innerHTML = html;
+    document.querySelectorAll('.demo-switch button').forEach((b) =>
+      b.classList.toggle('on', b.dataset.g === String(g)));
+  }
+  document.querySelectorAll('.demo-switch button').forEach((b) =>
+    b.addEventListener('click', () => render(Number(b.dataset.g))));
+  render(5);
+
+  // ---------- 滚动显现 ----------
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

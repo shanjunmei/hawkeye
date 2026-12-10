@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>Hawkeye 部署硬件要求</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt;
+       line-height: 1.62; color: #1c2733; margin: 0; }
+h1 { font-size: 20pt; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 2.5pt solid #2456a6; }
+.meta { color: #5b6b7c; font-size: 9pt; margin: 6pt 0 14pt; }
+h2 { font-size: 13.5pt; color: #2456a6; margin: 16pt 0 6pt; page-break-after: avoid;
+     border-left: 4pt solid #2456a6; padding-left: 8pt; }
+p { margin: 5pt 0; }
+blockquote { margin: 8pt 0; padding: 7pt 10pt; background: #f2f6fc; border-left: 3pt solid #2456a6;
+             color: #33465c; font-size: 9.5pt; border-radius: 3pt; }
+blockquote p { margin: 2pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside: auto; }
+th, td { border: 0.7pt solid #c4cdd8; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+th { background: #eef2f8; font-weight: 700; white-space: nowrap; }
+tr { page-break-inside: avoid; }
+ul, ol { margin: 5pt 0; padding-left: 20pt; }
+li { margin: 3pt 0; }
+pre { background: #f4f6f9; border: 0.7pt solid #d5dce4; border-radius: 4pt; padding: 8pt 10pt;
+      font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; margin: 7pt 0; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f0f3f7;
+       padding: 0.5pt 3pt; border-radius: 2pt; }
+pre code { background: none; padding: 0; }
+strong { color: #14202c; }
+hr { border: none; border-top: 0.7pt solid #d5dce4; margin: 12pt 0; }
+.footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.7pt solid #c4cdd8;
+          color: #7a8899; font-size: 8.5pt; text-align: center; }
+.site-nav{max-width:820px;margin:0 auto 16px;padding:10px 14px;border:1px solid #c4cdd8;border-radius:8px;background:#f2f6fc;font-size:9.5pt;display:flex;gap:16px;flex-wrap:wrap}.site-nav a{color:#2456a6;font-weight:600;text-decoration:none}</style></head><body><div class="site-nav"><a href="index.html">&larr; 返回主页</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a></div><h2>Hawkeye 部署硬件要求</h2>
+<blockquote><p><strong>对外发布版</strong> · v1.0 · 2026-12-10</p></blockquote>
+<hr>
+<h3>一、总则</h3>
+<ul><li>Hawkeye 为<strong>自部署软件</strong>：硬件由你自备，本文回答"跑好 Hawkeye 需要什么"。</li><li>Hawkeye 对视频流做接入、分发与落盘，<strong>不做实时转码</strong>——CPU 规格主要随<strong>折算标准路数</strong>和并发观看数走，存储容量随摄像头码率走。</li><li><strong>磁盘写入吞吐</strong>：写入带宽 ≈ 折算标准路数 × 2 Mbps ÷ 8（16 标准路 ≈ 4 MB/s，64 标准路 ≈ 16 MB/s，256 标准路 ≈ 64 MB/s）——中型档必须 RAID/专用存储的原因；回放与导出的并发读会进一步放大 IO。</li><li><strong>基准路（折算基准）</strong>：所有资源核算以 <strong>200W（1080p）H.265、主码流 2 Mbps</strong> 为 1 个"标准路"。分辨率与编码不同的摄像头按系数折算，档位规模一律按折算后的标准路数计：</li></ul>
+<table><thead><tr><th>摄像头</th><th>典型主码流</th><th>折算系数</th></tr></thead><tbody><tr><td>200W（1080p）H.265</td><td>2 Mbps</td><td><strong>1.0（基准）</strong></td></tr><tr><td>400W（2K）H.265</td><td>4 Mbps</td><td><strong>2.0</strong></td></tr><tr><td>800W（4K）H.265</td><td>6–8 Mbps</td><td><strong>3.0–4.0</strong></td></tr><tr><td>同分辨率 H.264</td><td>码率 ×2</td><td>系数 ×2</td></tr></tbody></table>
+<p><strong>折算示例</strong>：家用档 16 标准路 = 16 × 1080p，或 8 × 2K，或 4 × 4K；32 路 4K 按 96–128 标准路选档。2K、4K 的磁盘 IO、内存缓冲、观看带宽都按系数放大，<strong>资源要求不可能一样</strong>。</p>
+<hr>
+<h3>二、服务端规格（按部署规模）</h3>
+<table><thead><tr><th>档位</th><th>规模</th><th>CPU</th><th>内存</th><th>系统盘</th><th>录像存储</th><th>网络</th></tr></thead><tbody><tr><td>家用</td><td>≤ 16 标准路</td><td>4 核 x86（N100/J4125 级或普通桌面 4 核）</td><td>8 GB</td><td>64 GB SSD</td><td>按容量计算（第三节），1 块盘即可</td><td>千兆有线</td></tr><tr><td>小型</td><td>≤ 64 标准路</td><td>6–8 核</td><td>16 GB</td><td>128 GB SSD</td><td>2 盘起（建议 RAID1）</td><td>千兆有线</td></tr><tr><td>中型</td><td>≤ 256 标准路</td><td>16 核</td><td>32 GB</td><td>256 GB SSD</td><td>独立存储 / RAID5 起或专用存储设备</td><td>万兆或聚合千兆</td></tr><tr><td>集群</td><td>&gt; 256 标准路 / 多节点</td><td>按节点拆分（第七节）</td><td>按节点拆分</td><td>按节点拆分</td><td>存储与接入分离</td><td>节点间 ≥ 万兆</td></tr></tbody></table>
+<p>说明：</p>
+<ul><li>内存参考：基础约 0.5 GB + <strong>每标准路</strong>约 50–100 MB（按折算路数计），各档已含系统余量。</li><li>录像盘必须有线接入，不建议 USB 外接盒做主录像盘。</li><li>24×7 录像主机请使用 x86 设备或正规 NAS；ARM 开发板类设备不在支持范围。</li></ul>
+<hr>
+<h3>三、存储容量计算</h3>
+<p><strong>公式</strong>：</p>
+<pre>单日单路体积(GB) ≈ 主码流码率(Mbps) × 10.8
+总容量(GB) ≈ 单日单路 × 路数 × 保留天数 × 1.1（冗余）</pre>
+<p><strong>速查表（单路，连续录像）</strong>：</p>
+<table><thead><tr><th>摄像头规格</th><th>典型主码流</th><th>单日体积</th><th>30 天累计</th></tr></thead><tbody><tr><td>200W 像素 H.265</td><td>2 Mbps</td><td>≈ 21.6 GB</td><td>≈ 0.65 TB</td></tr><tr><td>400W 像素 H.265</td><td>4 Mbps</td><td>≈ 43.2 GB</td><td>≈ 1.3 TB</td></tr><tr><td>800W 像素（4K）H.265</td><td>6–8 Mbps</td><td>≈ 65–86 GB</td><td>≈ 1.9–2.6 TB</td></tr><tr><td>200W 像素 H.264</td><td>4 Mbps</td><td>≈ 43.2 GB</td><td>≈ 1.3 TB</td></tr></tbody></table>
+<blockquote><p>同分辨率下 H.265 码率约为 H.264 的一半，采购摄像头优先 H.265，存储成本直接减半。</p></blockquote>
+<p><strong>典型示例（连续录像 × 30 天保留 × 1.1 冗余）</strong>：</p>
+<table><thead><tr><th>部署</th><th>所需容量</th></tr></thead><tbody><tr><td>家庭 4 路 400W H.265</td><td>≈ 5.7 TB → 1 块 8 TB 盘</td></tr><tr><td>小店 8 路 400W H.265</td><td>≈ 11.4 TB → 2 × 12 TB</td></tr><tr><td>园区 64 路 400W H.265</td><td>≈ 91 TB → 专用存储 100 TB 级</td></tr><tr><td>园区 256 路 400W H.265</td><td>≈ 364 TB → 分级存储 / 多节点</td></tr></tbody></table>
+<p><strong>降容量手段</strong>（可选）：</p>
+<table><thead><tr><th>手段</th><th>降幅</th><th>代价</th></tr></thead><tbody><tr><td>事件录像（移动侦测触发）</td><td>通常降 70%–90%</td><td>无人时段无连续画面</td></tr><tr><td>降低主码流帧率/码率</td><td>线性下降</td><td>画质与流畅度下降</td></tr><tr><td>缩短保留天数</td><td>线性下降</td><td>可回溯窗口变短</td></tr></tbody></table>
+<hr>
+<h3>四、磁盘选型</h3>
+<ol><li><strong>必须 CMR（垂直磁记录）盘，禁止 SMR（叠瓦盘）</strong>——SMR 在持续覆写场景下会严重掉速。认准监控级或企业级盘。</li><li>选择 24×7 负载等级（NAS 盘及以上），不用桌面盘。</li><li>系统盘与录像盘物理分离；录像盘建议组建冗余（RAID1/RAID5）——<strong>单盘无冗余 = 盘坏即录像全丢</strong>。</li><li>预留 15% 以上空闲空间。</li><li>建议配 UPS：异常断电有文件系统损坏风险。</li></ol>
+<hr>
+<h3>五、网络与带宽</h3>
+<p><strong>上行带宽（远程观看的决定因素）</strong>：</p>
+<pre>所需上行(Mbps) ≈ 并发观看路数 × 观看码率 + 余量 20%</pre>
+<ul><li>子码流直播典型 0.5–1 Mbps/路，主码流回放 2–4 Mbps/路。</li><li>例：外网同时看 4 路直播（子码流）≈ 5 Mbps 上行，家庭宽带即可。</li></ul>
+<p><strong>局域网</strong>：千兆为底线；≥ 64 路建议对摄像头做 VLAN 隔离。摄像头全部有线接入，Wi-Fi 摄像头不承诺稳定性。</p>
+<p><strong>远程访问形态</strong>：P2P 直连优先；P2P 失败时走中继转发，中继能力上限为 <strong>32 个并发会话</strong>——中小部署够用，大型部署建议规划公网可达（端口映射/专线）。</p>
+<hr>
+<h3>六、摄像头接入要求</h3>
+<table><thead><tr><th>项目</th><th>要求</th></tr></thead><tbody><tr><td>协议</td><td>ONVIF 或 RTSP 任意其一；GB28181 支持（建议 TCP 传输）</td></tr><tr><td>编码</td><td>H.264 必备；H.265 强烈建议（存储减半）</td></tr><tr><td>双码流</td><td>必须支持：主码流（录像）+ 子码流（预览），现行主流摄像头默认支持</td></tr><tr><td>时间同步</td><td>摄像头 NTP 指向部署内时间源，避免回放时间错乱</td></tr><tr><td>数量</td><td>按折算系数计入档位：家用 ≤16 标准路（= 16×1080p 或 8×2K 或 4×4K），以此类推</td></tr></tbody></table>
+<p><strong>采购建议</strong>：同批采购同品牌/同固件批次；混合杂牌是排障成本的最大来源。</p>
+<hr>
+<h3>七、多节点集群部署</h3>
+<table><thead><tr><th>角色</th><th>职责</th><th>规格</th></tr></thead><tbody><tr><td>主控节点</td><td>接入管理、配置、调度、对外入口</td><td>中型档规格；只做管理不落盘时可降配</td></tr><tr><td>接入/录像节点</td><td>每节点 ≤ 64 路（建议值）</td><td>小型档规格，独立录像盘</td></tr><tr><td>存储节点（可选）</td><td>集中落盘</td><td>按第三节容量计算，万兆接入</td></tr></tbody></table>
+<ul><li>节点间带宽 ≥ 该节点录像写入带宽 + 观看转发带宽之和。</li><li>单节点故障只影响本节点所辖摄像头，不影响其他节点。</li></ul>
+<hr>
+<h3>八、操作系统与环境支持</h3>
+<table><thead><tr><th>环境</th><th>支持状态</th></tr></thead><tbody><tr><td>Windows 10/11（64 位）</td><td>支持</td></tr><tr><td>Windows Server 2016+</td><td>支持</td></tr><tr><td>Linux（主流发行版，Debian/Ubuntu 系优先）</td><td>支持</td></tr><tr><td>群晖/威联通 NAS（Docker 方式）</td><td>可用，验收标准同 Linux；具体型号请与我们确认</td></tr><tr><td>虚拟机（VMware/Hyper-V/Proxmox）</td><td>支持，磁盘直通或高性能虚拟盘</td></tr></tbody></table>
+<hr>
+<h3>八·补充：编解码组件要求</h3>
+<ul><li><strong>服务端不捆绑编解码器</strong>：如使用边缘采集，请自备 ffmpeg（LGPL 构建，未启用 x264 等 GPL 编码器），并保持零转码透传（<code>-c copy</code>）——这也是推荐部署形态。</li><li><strong>播放解码由终端完成</strong>：手机 App 使用系统硬件解码，Web 使用浏览器解码，无需额外安装编解码组件。</li></ul>
+<h3>九、客户端要求</h3>
+<table><thead><tr><th>端</th><th>最低要求</th></tr></thead><tbody><tr><td>Android App</td><td>Android 7.0+</td></tr><tr><td>iOS App</td><td>iOS 15.0+</td></tr><tr><td>Web 浏览器</td><td>Chrome / Edge 新近两个大版本；Safari 14+</td></tr><tr><td>多路监控</td><td>9 宫格以下子码流对手机无压力；16 宫格建议平板/PC</td></tr></tbody></table>
+<hr>
+<h3>十、部署前检查清单</h3>
+<ol><li>☐ 硬件规格达到对应档位（<strong>按折算标准路核算</strong>，分辨率高的摄像头占双倍/四倍名额）</li><li>☐ 录像盘为 CMR 盘且预留 ≥ 15% 空闲</li><li>☐ 存储容量按公式核算通过</li><li>☐ 上行带宽按并发观看路数核算通过</li><li>☐ 摄像头协议/双码流/H.265 逐台确认</li><li>☐ 摄像头 NTP 时间同步配置完成</li><li>☐ UPS 到位（建议项）</li><li>☐ 远程访问形态确认：P2P 直连 / 端口映射 / 中继</li><li>☐ 操作系统在上表支持范围内</li></ol>
+<hr>
+<h3>联系方式</h3>
+<p>邮件 445052471@qq.com / 微信 445052471</p><div class='footer'>Hawkeye 部署硬件要求 · 版本 v1.0 · 2026-12-10 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></body></html>

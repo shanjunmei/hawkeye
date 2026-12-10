@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawkeye · 家庭多摄像头方案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='4' fill='%231F6F6B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F2F1EC' stroke-width='2.5'/%3E%3Cpath d='M16 6v5M16 21v5M6 16h5M21 16h5' stroke='%23F2F1EC' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
+<style>
+:root{--bg:#F2F1EC;--bg2:#E9E8E1;--panel:#FAFAF7;--ink:#16292B;--ink2:#4A5C5E;--line:#C8C9BF;--brand:#1F6F6B;--ok:#2E7D5B;--sh:0 1px 0 rgba(22,41,43,.06)}
+[data-theme="dark"]{--bg:#0F1416;--bg2:#141B1D;--panel:#182023;--ink:#E4E9E7;--ink2:#9FB0AE;--line:#2C3A3C;--brand:#3FA39B;--ok:#4FAE85;--sh:0 1px 0 rgba(0,0,0,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .25s,color .25s}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px}
+.logo svg{display:block}
+.controls{margin-left:auto;display:flex;gap:8px}
+.ctl{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer;font-family:inherit}
+.ctl:hover{border-color:var(--brand)}
+.hero{padding:70px 0 54px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand);text-transform:uppercase;margin-bottom:10px}
+h1{font-size:34px;font-weight:900;margin-bottom:12px}
+.sub{color:var(--ink2);font-size:16px;max-width:700px}
+.btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:700;font-size:15px}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.pri:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.sec{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:24px;font-weight:900;margin-bottom:6px}
+.lead{color:var(--ink2);font-size:14px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sh)}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p{font-size:13.5px;color:var(--ink2)}
+.card ul{list-style:none;margin-top:8px}
+.card li{font-size:13.5px;padding:4px 0 4px 18px;position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.card.hl{border-color:var(--brand)}
+.p-big{font-size:30px;font-weight:900;margin:6px 0 2px}
+.p-big small{font-size:13px;font-weight:600;color:var(--ink2)}
+.note{margin-top:18px;padding:10px 14px;background:var(--panel);border:1px dashed var(--line);border-radius:8px;color:var(--ink2);font-size:13px}
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{padding:10px 12px;font-size:13.5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--bg2);font-weight:700}
+.tbl tr:last-child td{border-bottom:none}
+.faq{margin-top:26px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:10px;padding:0 18px}
+details summary{cursor:pointer;font-weight:600;font-size:15px;padding:13px 0}
+details p{color:var(--ink2);font-size:14px;padding-bottom:13px}
+footer{padding:42px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+footer .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:720px){.grid,.grid2{grid-template-columns:1fr}h1{font-size:26px}.hero{padding:48px 0 36px}section{padding:36px 0}}
+.crumbs{margin-bottom:14px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.crumbs a{color:var(--brand)}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html" style="color:var(--ink)"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="var(--brand)"/><circle cx="16" cy="16" r="7" fill="none" stroke="#F2F1EC" stroke-width="2.5"/><path d="M16 6v5M16 21v5M6 16h5M21 16h5" stroke="#F2F1EC" stroke-width="2.5" stroke-linecap="round"/></svg><span data-i18n="logo">Hawkeye</span></a>
+  <a class="ctl" href="index.html" data-i18n="nav-back">← 返回选型</a><a class="ctl" href="../index.html" data-i18n="nav-home">首页</a><a class="ctl" href="../Hawkeye_产品与服务定价.html" data-i18n="nav-pricing">定价</a><span class="controls"><button class="ctl" id="themeBtn" aria-label="切换主题">🌓</button><button class="ctl" id="langBtn" aria-label="切换语言">EN</button></span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i18n="nav-home">首页</a><span>›</span><a href="index.html" data-i18n="nav-plans">按需选型</a><span>›</span><span data-i18n="crumb-self">家庭方案</span></div>
+  <span class="tag" data-i18n="tag">家庭方案 · 2–8 路</span>
+  <h1 data-i18n="h1">今年起，"看家费"一分不交</h1>
+  <p class="sub" data-i18n="sub">摄像头云存储一台一年一两百，三台小一千，年年都交、不开会员还看不了回放。Hawkeye 把录像搬回你自己家里的机器：一次 ¥399 买断，永久使用，录像不出家门。</p>
+  <div class="btns">
+    <a class="btn pri" href="#price" data-i18n="cta1">¥399 买断，永久用</a>
+    <a class="btn sec" href="#deploy" data-i18n="cta2">我家能装吗？</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i18n="pain-h2">你现在可能正被这些事烦着</h2>
+  <div class="grid">
+    <div class="card"><h3 data-i18n="p1t">云存储年费年年交</h3><p data-i18n="p1d">一台摄像头一年 ¥100–400，两三台一年就是几百上千；只要摄像头还在服役，这笔钱就停不下来。</p></div>
+    <div class="card"><h3 data-i18n="p2t">回放要会员、还有广告</h3><p data-i18n="p2d">最需要看画面的时刻，先看开屏广告、再被"开通会员看历史录像"拦住。</p></div>
+    <div class="card"><h3 data-i18n="p3t">画面出门，心里没底</h3><p data-i18n="p3d">家里每个角落的录像都存在别人家的服务器上，看个自家画面还要先绕厂商的云。</p></div>
+    <div class="card"><h3 data-i18n="p4t">换机、停服就抓瞎</h3><p data-i18n="p4d">生态封闭的摄像头换一台手机/主机就难接；云服务一停，老摄像头直接变摆设。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i18n="sol-h2">Hawkeye 怎么解决</h2>
+  <div class="grid">
+    <div class="card hl"><h3 data-i18n="s1t">一次买断，永久使用</h3><p data-i18n="s1d">¥399 买断 ≤16 路、全功能，含 1 年更新与工单支持；之后续不续 ¥99/年 更新订阅完全自愿，不续也照常用。</p></div>
+    <div class="card"><h3 data-i18n="s2t">录像全在你家里</h3><p data-i18n="s2d">没有云存储、没有云转发、没有账号体系；开放 MP4 分段随时可导出，硬盘在你手里。</p></div>
+    <div class="card"><h3 data-i18n="s3t">全家都能用</h3><p data-i18n="s3d">Android / iOS / Windows / 网页全平台客户端，老人也会看；出门在外 P2P 直连，家用宽带就够。</p></div>
+    <div class="card"><h3 data-i18n="s4t">有用才提醒</h3><p data-i18n="s4d">人形/人脸检测 + 白名单告警全档位内置，大事才推送，不是风吹草动都响。</p></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2 data-i18n="price-h2">价格，就这么简单</h2>
+  <div class="grid">
+    <div class="card hl"><span class="edition" style="font-weight:700;color:var(--ink2);font-size:14px" data-i18n="pe1">个人版</span><div class="p-big">¥399 <small data-i18n="pe1u">买断 · 永久使用</small></div><p data-i18n="pe1d">≤16 路（16×1080p 或 8×2K 或 4×4K）、≤2 节点、全功能；含 1 年更新 + 工单支持（48 小时内响应）。首购 14 天无理由退款。</p></div>
+    <div class="card"><span class="edition" style="font-weight:700;color:var(--ink2);font-size:14px" data-i18n="pe2">更新订阅（可选）</span><div class="p-big">¥99 <small>/ 年</small></div><p data-i18n="pe2d">想继续拿新版本就续，不续无任何惩罚：当前版本永久可用，录像不受影响。</p></div>
+    <div class="card"><span class="edition" style="font-weight:700;color:var(--ink2);font-size:14px" data-i18n="pe3">个人无忧版（限量）</span><div class="p-big">¥699 <small>/ 年</small></div><p data-i18n="pe3d">不想动手？每年 3 次远程协助 + 大版本升级代操作 + 优先工单，每年限量发售。</p></div>
+  </div>
+</div></section>
+
+<section id="deploy"><div class="wrap">
+  <h2 data-i18n="dep-h2">我家能装吗？</h2>
+  <p class="lead" data-i18n="dep-lead">一台闲置电脑 + 你手头的硬盘，就能先跑起来。接入不设限：网络摄像头（ONVIF / RTSP / GB28181，安防品牌普遍支持）、装上采集端 App 的旧手机平板（扫码即接）都行。下面区分"先用"与"长期建议"两级，按需升级。</p>
+  <table class="tbl"><thead><tr><th data-i18n="t1">项目</th><th data-i18n="t2">先用 → 长期建议</th></tr></thead><tbody>
+    <tr><td data-i18n="t3">主机</td><td data-i18n="t3d">最低：一台闲置电脑（4 核 + 8 GB 内存）即可跑；长期 24×7 建议低功耗小主机（N100/J4125 级）</td></tr>
+    <tr><td data-i18n="t4">录像硬盘</td><td data-i18n="t4d">先用现有硬盘（容量决定留存天数：4 路 400W 存 30 天 ≈ 5.7 TB）；长期建议监控级 CMR 盘——SMR 叠瓦盘持续覆写会掉速，这是数据安全建议，不是运行门槛</td></tr>
+    <tr><td data-i18n="t5">网络</td><td data-i18n="t5d">建议千兆有线；Wi-Fi 摄像头也能用，稳定性视环境而定</td></tr>
+    <tr><td data-i18n="t6">平台</td><td data-i18n="t6d">Windows / Linux / NAS（Docker）/ 虚拟机；客户端 Android 7.0+ / iOS 15.0+ / 网页</td></tr>
+  </tbody></table>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i18n="faq-h2">常见问题</h2>
+  <div class="faq">
+    <details><summary data-i18n="q1">出门在外能看吗？</summary><p data-i18n="q1d">能。优先 P2P 直连，家用宽带上行即可；只有远程观看占上行，录像和检测都在家里本地完成。</p></details>
+    <details><summary data-i18n="q2">断网了还录吗？</summary><p data-i18n="q2d">录。录像、AI 检测、本地回放都不依赖外网；断网只影响"出门在外远程看"。</p></details>
+    <details><summary data-i18n="q3">接入方式有哪些？</summary><p data-i18n="q3d">网络摄像头按 ONVIF 或 RTSP 接入（安防品牌普遍开放），GB28181 也支持；旧手机、平板装上采集端 App，扫码就变成一路摄像头，不用另购设备。</p></details>
+    <details><summary data-i18n="q4">换电脑/重装系统怎么办？</summary><p data-i18n="q4d">授权绑安装机；重新生成申请文件发回重签即可，每年 3 次内免费，设备自然故障更换同样免费，数据不受影响。</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p data-i18n="f-txt">试用申请与咨询：445052471@qq.com / 微信 445052471。30 天全功能试用，到期自动暂停媒体服务，录像与配置不受影响，购买后原地恢复。</p>
+  <div class="links"><a href="index.html" data-i18n="f-back">返回方案总览</a><a href="../Hawkeye_产品与服务定价.html" data-i18n="f-pricing">完整定价</a><a href="../Hawkeye_部署硬件要求.html" data-i18n="f-hw">硬件要求</a></div>
+</div></footer>
+
+<script>
+const I18N={
+zh:{logo:"Hawkeye",nav-back:"← 返回选型",nav-plans:"按需选型",nav-home:"首页",nav-pricing:"定价",crumb-self:"家庭方案",tag:"家庭方案 · 2–8 路",h1:"今年起，\"看家费\"一分不交",sub:"摄像头云存储一台一年一两百，三台小一千，年年都交、不开会员还看不了回放。Hawkeye 把录像搬回你自己家里的机器：一次 ¥399 买断，永久使用，录像不出家门。",cta1:"¥399 买断，永久用",cta2:"我家能装吗？","pain-h2":"你现在可能正被这些事烦着",p1t:"云存储年费年年交",p1d:"一台摄像头一年 ¥100–400，两三台一年就是几百上千；只要摄像头还在服役，这笔钱就停不下来。",p2t:"回放要会员、还有广告",p2d:"最需要看画面的时刻，先看开屏广告、再被\"开通会员看历史录像\"拦住。",p3t:"画面出门，心里没底",p3d:"家里每个角落的录像都存在别人家的服务器上，看个自家画面还要先绕厂商的云。",p4t:"换机、停服就抓瞎",p4d:"生态封闭的摄像头换一台手机/主机就难接；云服务一停，老摄像头直接变摆设。","sol-h2":"Hawkeye 怎么解决",s1t:"一次买断，永久使用",s1d:"¥399 买断 ≤16 路、全功能，含 1 年更新与工单支持；之后续不续 ¥99/年 更新订阅完全自愿，不续也照常用。",s2t:"录像全在你家里",s2d:"没有云存储、没有云转发、没有账号体系；开放 MP4 分段随时可导出，硬盘在你手里。",s3t:"全家都能用",s3d:"Android / iOS / Windows / 网页全平台客户端，老人也会看；出门在外 P2P 直连，家用宽带就够。",s4t:"有用才提醒",s4d:"人形/人脸检测 + 白名单告警全档位内置，大事才推送，不是风吹草动都响。","price-h2":"价格，就这么简单",pe1:"个人版",pe1u:"买断 · 永久使用",pe1d:"≤16 路（16×1080p 或 8×2K 或 4×4K）、≤2 节点、全功能；含 1 年更新 + 工单支持（48 小时内响应）。首购 14 天无理由退款。",pe2:"更新订阅（可选）",pe2d:"想继续拿新版本就续，不续无任何惩罚：当前版本永久可用，录像不受影响。",pe3:"个人无忧版（限量）",pe3d:"不想动手？每年 3 次远程协助 + 大版本升级代操作 + 优先工单，每年限量发售。","dep-h2":"我家能装吗？","dep-lead":"一台闲置电脑 + 你手头的硬盘，就能先跑起来。接入不设限：网络摄像头（ONVIF / RTSP / GB28181，安防品牌普遍支持）、装上采集端 App 的旧手机平板（扫码即接）都行。下面区分\"先用\"与\"长期建议\"两级，按需升级。",t1:"项目",t2:"先用 → 长期建议",t3:"主机",t3d:"最低：一台闲置电脑（4 核 + 8 GB 内存）即可跑；长期 24×7 建议低功耗小主机（N100/J4125 级）",t4:"录像硬盘",t4d:"先用现有硬盘（容量决定留存天数：4 路 400W 存 30 天 ≈ 5.7 TB）；长期建议监控级 CMR 盘——SMR 叠瓦盘持续覆写会掉速，这是数据安全建议，不是运行门槛",t5:"网络",t5d:"建议千兆有线；Wi-Fi 摄像头也能用，稳定性视环境而定",t6:"平台",t6d:"Windows / Linux / NAS（Docker）/ 虚拟机；客户端 Android 7.0+ / iOS 15.0+ / 网页","faq-h2":"常见问题",q1:"出门在外能看吗？",q1d:"能。优先 P2P 直连，家用宽带上行即可；只有远程观看占上行，录像和检测都在家里本地完成。",q2:"断网了还录吗？",q2d:"录。录像、AI 检测、本地回放都不依赖外网；断网只影响\"出门在外远程看\"。",q3:"接入方式有哪些？",q3d:"网络摄像头按 ONVIF 或 RTSP 接入（安防品牌普遍开放），GB28181 也支持；旧手机、平板装上采集端 App，扫码就变成一路摄像头，不用另购设备。",q4:"换电脑/重装系统怎么办？",q4d:"授权绑安装机；重新生成申请文件发回重签即可，每年 3 次内免费，设备自然故障更换同样免费，数据不受影响。","f-txt":"试用申请与咨询：445052471@qq.com / 微信 445052471。30 天全功能试用，到期自动暂停媒体服务，录像与配置不受影响，购买后原地恢复。",f_back:"返回方案总览","f-back":"返回方案总览","f-pricing":"完整定价","f-hw":"硬件要求"},
+en:{logo:"Hawkeye",nav-back:"← Back to plans",nav-plans:"Plans",nav-home:"Home",nav-pricing:"Pricing",crumb-self:"Home",tag:"HOME · 2–8 CAMERAS",h1:"Stop paying the \"home-watching fee\" this year",sub:"Cloud storage runs ¥100–400 per camera per year — two or three cameras and it's hundreds annually, forever, with playback locked behind memberships. Hawkeye moves recordings back to a machine in your own home: ¥399 one-time, lifetime use, footage never leaves your house.",cta1:"¥399 one-time, lifetime",cta2:"Will it work at my home?","pain-h2":"What's probably bugging you now",p1t:"Annual cloud fees, every year",p1d:"¥100–400 per camera per year; two or three cameras mean hundreds every year as long as they keep running.",p2t:"Playback behind paywalls and ads",p2d:"The moment you need footage most, you first watch an ad, then hit \"buy membership to view history\".",p3t:"Your footage lives elsewhere",p3d:"Every corner of your home is recorded onto someone else's servers; even viewing it routes through the vendor's cloud.",p4t:"Fragile ecosystems",p4d:"Locked-ecosystem cameras become hard to reattach when you change devices; when a cloud service shuts down, the camera turns into a paperweight.","sol-h2":"How Hawkeye fixes it",s1t:"One-time purchase, lifetime use",s1d:"¥399 buys ≤16 channels, full features, with 1 year of updates and ticket support; the ¥99/year update subscription is purely optional.",s2t:"Recordings stay in your home",s2d:"No cloud storage, no cloud relay, no account system; open MP4 segments export anytime — the drive is in your hands.",s3t:"The whole family can use it",s3d:"Android / iOS / Windows / web clients that even grandparents can use; P2P direct connection works fine on home broadband.",s4t:"Alerts that matter",s4d:"Person/face detection with allowlist alerts included in every tier — push only what matters, not every gust of wind.","price-h2":"Simple pricing",pe1:"Personal",pe1u:"one-time · lifetime",pe1d:"≤16 channels (16×1080p, or 8×2K, or 4×4K), ≤2 nodes, full features; includes 1 year of updates and ticket support (48h response). 14-day money-back for first purchase.",pe2:"Update subscription (optional)",pe2d:"Renew to keep getting new versions; not renewing has no penalty — the current version keeps running forever and recordings are untouched.",pe3:"Personal care-free (limited)",pe3d:"Prefer hands-off? 3 remote-assist sessions per year + major-upgrade handling + priority tickets. Limited slots each year.","dep-h2":"Will it work at my home?","dep-lead":"An idle PC plus the drives you already have is enough to start. Access isn't limited either: IP cameras (ONVIF / RTSP / GB28181 — security brands generally support them) and old phones/tablets running the capture app (scan to connect) all work. The table separates \"use what you have\" from \"long-term suggestions\".",t1:"Item",t2:"Start with → long-term suggestion",t3:"Host",t3d:"Minimum: an idle PC (4 cores + 8 GB RAM) runs it; for 24×7 long-term use, a low-power mini PC (N100/J4125 class) is suggested",t4:"Recording drive",t4d:"Start with drives you already own (capacity sets retention: 4×400W cameras, 30 days ≈ 5.7 TB); long-term, surveillance-grade CMR drives are suggested — SMR drives slow down under constant overwrites. That's a data-safety suggestion, not a running requirement",t5:"Network",t5d:"Gigabit wired suggested; Wi-Fi cameras work too, with stability depending on conditions",t6:"Platforms",t6d:"Windows / Linux / NAS (Docker) / VMs; clients on Android 7.0+ / iOS 15.0+ / web","faq-h2":"FAQ",q1:"Can I watch while away?",q1d:"Yes. P2P direct connection first; home broadband upload is enough. Only remote viewing uses upload — recording and detection stay local.",q2:"Does it record offline?",q2d:"Yes. Recording, AI detection and local playback don't need the internet; being offline only affects remote viewing.",q3:"What are the ways to connect cameras?",q3d:"IP cameras connect via ONVIF or RTSP (security brands generally support them), and GB28181 is supported too; old phones and tablets running the capture app become cameras via a QR scan — no extra purchases needed.",q4:"What if I change PC or reinstall?",q4d:"The license binds to the install machine. Generate a new request file and send it back for re-issuance — free up to 3 times a year, and free for hardware failure. Data is unaffected.","f-txt":"Trial requests & questions: 445052471@qq.com / WeChat 445052471. 30-day full-feature trial; media services pause automatically at expiry — recordings and settings are untouched and restore after purchase.",f_back:"返回方案总览","f-back":"Back to all plans","f-pricing":"Full pricing","f-hw":"Hardware requirements"}
+};
+const THEME_KEY="he-theme",LANG_KEY="he-lang";
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);localStorage.setItem(THEME_KEY,t)}
+function applyLang(l){document.documentElement.lang=l==="en"?"en":"zh-CN";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=I18N[l][el.getAttribute("data-i18n")];if(v!=null)el.textContent=v});localStorage.setItem(LANG_KEY,l);document.getElementById("langBtn").textContent=l==="zh"?"EN":"中"}
+document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+document.getElementById("langBtn").onclick=()=>applyLang(document.documentElement.lang==="en"?"zh":"en");
+applyTheme(localStorage.getItem(THEME_KEY)||"light");applyLang(localStorage.getItem(LANG_KEY)||"zh");
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawkeye · 连锁多店与企业方案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='4' fill='%231F6F6B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F2F1EC' stroke-width='2.5'/%3E%3Cpath d='M16 6v5M16 21v5M6 16h5M21 16h5' stroke='%23F2F1EC' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
+<style>
+:root{--bg:#F2F1EC;--bg2:#E9E8E1;--panel:#FAFAF7;--ink:#16292B;--ink2:#4A5C5E;--line:#C8C9BF;--brand:#1F6F6B;--ok:#2E7D5B;--sh:0 1px 0 rgba(22,41,43,.06)}
+[data-theme="dark"]{--bg:#0F1416;--bg2:#141B1D;--panel:#182023;--ink:#E4E9E7;--ink2:#9FB0AE;--line:#2C3A3C;--brand:#3FA39B;--ok:#4FAE85;--sh:0 1px 0 rgba(0,0,0,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .25s,color .25s}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px}
+.logo svg{display:block}
+.controls{margin-left:auto;display:flex;gap:8px}
+.ctl{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer;font-family:inherit}
+.ctl:hover{border-color:var(--brand)}
+.hero{padding:70px 0 54px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand);text-transform:uppercase;margin-bottom:10px}
+h1{font-size:34px;font-weight:900;margin-bottom:12px}
+.sub{color:var(--ink2);font-size:16px;max-width:700px}
+.btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:700;font-size:15px}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.pri:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.sec{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:24px;font-weight:900;margin-bottom:6px}
+.lead{color:var(--ink2);font-size:14px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sh)}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p{font-size:13.5px;color:var(--ink2)}
+.card ul{list-style:none;margin-top:8px}
+.card li{font-size:13.5px;padding:4px 0 4px 18px;position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.card.hl{border-color:var(--brand)}
+.p-big{font-size:30px;font-weight:900;margin:6px 0 2px}
+.p-big small{font-size:13px;font-weight:600;color:var(--ink2)}
+.note{margin-top:18px;padding:10px 14px;background:var(--panel);border:1px dashed var(--line);border-radius:8px;color:var(--ink2);font-size:13px}
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{padding:10px 12px;font-size:13.5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--bg2);font-weight:700}
+.tbl tr:last-child td{border-bottom:none}
+.faq{margin-top:26px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:10px;padding:0 18px}
+details summary{cursor:pointer;font-weight:600;font-size:15px;padding:13px 0}
+details p{color:var(--ink2);font-size:14px;padding-bottom:13px}
+footer{padding:42px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+footer .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:26px}.hero{padding:48px 0 36px}section{padding:36px 0}}
+.crumbs{margin-bottom:14px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.crumbs a{color:var(--brand)}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html" style="color:var(--ink)"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="var(--brand)"/><circle cx="16" cy="16" r="7" fill="none" stroke="#F2F1EC" stroke-width="2.5"/><path d="M16 6v5M16 21v5M6 16h5M21 16h5" stroke="#F2F1EC" stroke-width="2.5" stroke-linecap="round"/></svg><span data-i18n="logo">Hawkeye</span></a>
+  <a class="ctl" href="index.html" data-i18n="nav-back">← 返回选型</a><a class="ctl" href="../index.html" data-i18n="nav-home">首页</a><a class="ctl" href="../Hawkeye_产品与服务定价.html" data-i18n="nav-pricing">定价</a><span class="controls"><button class="ctl" id="themeBtn" aria-label="切换主题">🌓</button><button class="ctl" id="langBtn" aria-label="切换语言">EN</button></span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i18n="nav-home">首页</a><span>›</span><a href="index.html" data-i18n="nav-plans">按需选型</a><span>›</span><span data-i18n="crumb-self">企业与连锁</span></div>
+  <span class="tag" data-i18n="tag">企业方案 · 16–256 路 · 多节点</span>
+  <h1 data-i18n="h1">所有点位、所有分店，一个运营中心看完</h1>
+  <p class="sub" data-i18n="sub">多品牌摄像头利旧统一接入，多节点集群按规模扩；视频只在你的内网流转，不交云回传月费。实施、巡检、优先支持按需加购，费用全部明码标价。</p>
+  <div class="btns">
+    <a class="btn pri" href="#price" data-i18n="cta1">企业档位与服务</a>
+    <a class="btn sec" href="#faq" data-i18n="cta2">常见问题</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i18n="pain-h2">企业监控的四个老大难</h2>
+  <div class="grid">
+    <div class="card"><h3 data-i18n="p1t">多品牌各管各的</h3><p data-i18n="p1d">不同年份、不同品牌的摄像头与录像机混着用，每套有自己的客户端，出事要挨个翻。</p></div>
+    <div class="card"><h3 data-i18n="p2t">分店各自为政</h3><p data-i18n="p2d">每家店一台录像机、一套账号，总部看不到全局；店长离职，账号密码跟着走。</p></div>
+    <div class="card"><h3 data-i18n="p3t">云方案的账单</h3><p data-i18n="p3d">视频回传上云按月按流量烧钱，路数越多烧得越狠；数据出内网还有合规评审压力。</p></div>
+    <div class="card"><h3 data-i18n="p4t">运维养不起</h3><p data-i18n="p4d">系统要升级、硬盘要换、录像完整性要查——没有专职 IT 的团队，这些问题最后都没人管。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i18n="sol-h2">Hawkeye 的企业答案</h2>
+  <div class="grid">
+    <div class="card hl"><h3 data-i18n="s1t">统一运营中心</h3><p data-i18n="s1d">Web 端集中管理全部节点与通道：直播、回放、事件、录像健康一屏掌握，分店权限分级下发。</p></div>
+    <div class="card"><h3 data-i18n="s2t">多节点集群</h3><p data-i18n="s2d">≤256 标准路 / ≤16 节点标准化扩容；接入与存储分离，单点故障不拖垮全局。</p></div>
+    <div class="card"><h3 data-i18n="s3t">带宽留在内网</h3><p data-i18n="s3d">接入、分发、落盘都在你自己的网络里完成；远程调阅走你规划的出口，没有第三方回传月费。</p></div>
+    <div class="card"><h3 data-i18n="s4t">利旧接入</h3><p data-i18n="s4d">ONVIF / RTSP / GB28181 全支持，现有摄像头与部分老 NVR 的流可统一收编，不强制换设备；门店闲置的手机平板装上采集端 App 也能补点位。</p></div>
+    <div class="card"><h3 data-i18n="s5t">合规举证</h3><p data-i18n="s5d">30 天标准留存、开放 MP4 分段 + 事件索引，取证导出直接是通用格式。</p></div>
+    <div class="card"><h3 data-i18n="s6t">AI 全档位统一</h3><p data-i18n="s6d">人形/人脸检测 + 白名单告警不按档位加价；人脸模型自备并确认授权（仅 Linux 交付）。</p></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2 data-i18n="price-h2">企业档位</h2>
+  <div class="grid">
+    <div class="card"><div class="p-big">¥3,999 <small data-i18n="pe1u">/ 年 · ≤64 标准路 · ≤4 节点</small></div><p data-i18n="pe1d">商用授权 + 订阅期内全部更新 + 工作日工单支持（下一工作日响应）。</p></div>
+    <div class="card hl"><div class="p-big">¥12,999 <small data-i18n="pe2u">/ 年 · ≤256 标准路 · ≤16 节点</small></div><p data-i18n="pe2d">中型园区与连锁多店；支持条款同上。</p></div>
+    <div class="card"><div class="p-big" data-i18n="pe3u">面议</div><p data-i18n="pe3d">不限路数多节点集群 + 定制支持方案。采购流程需一次性支出的，可转政企买断制（¥9,999 起）。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i18n="svc-h2">按需加购的服务</h2>
+  <table class="tbl"><thead><tr><th data-i18n="t1">服务</th><th data-i18n="t2">价格</th><th data-i18n="t3">内容</th></tr></thead><tbody>
+    <tr><td data-i18n="t4">部署实施</td><td data-i18n="t4d">¥3,000 / 人天 起</td><td data-i18n="t4e">容量规划、摄像头批量接入、网络打通、验收测试</td></tr>
+    <tr><td data-i18n="t5">优先支持</td><td data-i18n="t5d">¥9,000 / 年</td><td data-i18n="t5e">工作日电话直达、2 小时响应、重大故障当日恢复协助、季度健康巡检</td></tr>
+    <tr><td data-i18n="t6">年度巡检</td><td data-i18n="t6d">¥3,000 / 次</td><td data-i18n="t6e">存储、节点、版本、录像完整性全量体检 + 报告</td></tr>
+    <tr><td data-i18n="t7">运维培训</td><td data-i18n="t7d">¥3,000 / 场</td><td data-i18n="t7e">面向 IT 人员（2–3 小时，远程）</td></tr>
+    <tr><td data-i18n="t8">定制开发</td><td data-i18n="t8d">¥30,000 起</td><td data-i18n="t8e">功能定制、第三方系统对接；交付可运行版本，不含源码</td></tr>
+  </tbody></table>
+  <p class="note" data-i18n="svc-note">服务排期饱和时以档期预约为准，不承诺即约即做。</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 data-i18n="faq-h2">常见问题</h2>
+  <div class="faq">
+    <details><summary data-i18n="q1">现有摄像头和录像机怎么办？</summary><p data-i18n="q1d">支持 ONVIF 或 RTSP 的设备直接接入；老录像机的流也按 RTSP 收编进统一平台，按折算标准路计入档位，不强制一次性换新。</p></details>
+    <details><summary data-i18n="q2">多门店组网怎么规划？</summary><p data-i18n="q2d">每店一个节点接入本店摄像头，总部运营中心统一调阅；店间带宽只传子码流预览与事件，回放按需拉取。规划细节在部署实施服务里落地。</p></details>
+    <details><summary data-i18n="q3">数据真的不出内网吗？</summary><p data-i18n="q3d">是。接入、分发、落盘全部在内网完成；授权为离线验签，运行不依赖外部服务器。远程观看需你自行规划出口带宽。</p></details>
+    <details><summary data-i18n="q4">路数怎么折算？</summary><p data-i18n="q4d">200W/1080p H.265 2Mbps = 1 标准路；2K ×2.0、4K ×3.0–4.0、H.264 ×2。例如 32 路 4K 按 96–128 标准路选档。</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p data-i18n="f-txt">方案与报价咨询：445052471@qq.com / 微信 445052471。30 天全功能试用先行验证，再谈采购。</p>
+  <div class="links"><a href="index.html" data-i18n="f-back">返回方案总览</a><a href="../Hawkeye_产品与服务定价.html" data-i18n="f-pricing">完整定价</a><a href="../Hawkeye_部署硬件要求.html" data-i18n="f-hw">硬件要求</a></div>
+</div></footer>
+
+<script>
+const I18N={
+zh:{logo:"Hawkeye",nav-back:"← 返回选型",nav-plans:"按需选型",nav-home:"首页",nav-pricing:"定价",crumb-self:"企业与连锁",tag:"企业方案 · 16–256 路 · 多节点",h1:"所有点位、所有分店，一个运营中心看完",sub:"多品牌摄像头利旧统一接入，多节点集群按规模扩；视频只在你的内网流转，不交云回传月费。实施、巡检、优先支持按需加购，费用全部明码标价。",cta1:"企业档位与服务",cta2:"常见问题","pain-h2":"企业监控的四个老大难",p1t:"多品牌各管各的",p1d:"不同年份、不同品牌的摄像头与录像机混着用，每套有自己的客户端，出事要挨个翻。",p2t:"分店各自为政",p2d:"每家店一台录像机、一套账号，总部看不到全局；店长离职，账号密码跟着走。",p3t:"云方案的账单",p3d:"视频回传上云按月按流量烧钱，路数越多烧得越狠；数据出内网还有合规评审压力。",p4t:"运维养不起",p4d:"系统要升级、硬盘要换、录像完整性要查——没有专职 IT 的团队，这些问题最后都没人管。","sol-h2":"Hawkeye 的企业答案",s1t:"统一运营中心",s1d:"Web 端集中管理全部节点与通道：直播、回放、事件、录像健康一屏掌握，分店权限分级下发。",s2t:"多节点集群",s2d:"≤256 标准路 / ≤16 节点标准化扩容；接入与存储分离，单点故障不拖垮全局。",s3t:"带宽留在内网",s3d:"接入、分发、落盘都在你自己的网络里完成；远程调阅走你规划的出口，没有第三方回传月费。",s4t:"利旧接入",s4d:"ONVIF / RTSP / GB28181 全支持，现有摄像头与部分老 NVR 的流可统一收编，不强制换设备；门店闲置的手机平板装上采集端 App 也能补点位。",s5t:"合规举证",s5d:"30 天标准留存、开放 MP4 分段 + 事件索引，取证导出直接是通用格式。",s6t:"AI 全档位统一",s6d:"人形/人脸检测 + 白名单告警不按档位加价；人脸模型自备并确认授权（仅 Linux 交付）。","price-h2":"企业档位",pe1u:"/ 年 · ≤64 标准路 · ≤4 节点",pe1d:"商用授权 + 订阅期内全部更新 + 工作日工单支持（下一工作日响应）。",pe2u:"/ 年 · ≤256 标准路 · ≤16 节点",pe2d:"中型园区与连锁多店；支持条款同上。",pe3u:"面议",pe3d:"不限路数多节点集群 + 定制支持方案。采购流程需一次性支出的，可转政企买断制（¥9,999 起）。","svc-h2":"按需加购的服务",t1:"服务",t2:"价格",t3:"内容",t4:"部署实施",t4d:"¥3,000 / 人天 起",t4e:"容量规划、摄像头批量接入、网络打通、验收测试",t5:"优先支持",t5d:"¥9,000 / 年",t5e:"工作日电话直达、2 小时响应、重大故障当日恢复协助、季度健康巡检",t6:"年度巡检",t6d:"¥3,000 / 次",t6e:"存储、节点、版本、录像完整性全量体检 + 报告",t7:"运维培训",t7d:"¥3,000 / 场",t7e:"面向 IT 人员（2–3 小时，远程）",t8:"定制开发",t8d:"¥30,000 起",t8e:"功能定制、第三方系统对接；交付可运行版本，不含源码","svc-note":"服务排期饱和时以档期预约为准，不承诺即约即做。","faq-h2":"常见问题",q1:"现有摄像头和录像机怎么办？",q1d:"支持 ONVIF 或 RTSP 的设备直接接入；老录像机的流也按 RTSP 收编进统一平台，按折算标准路计入档位，不强制一次性换新。",q2:"多门店组网怎么规划？",q2d:"每店一个节点接入本店摄像头，总部运营中心统一调阅；店间带宽只传子码流预览与事件，回放按需拉取。规划细节在部署实施服务里落地。",q3:"数据真的不出内网吗？",q3d:"是。接入、分发、落盘全部在内网完成；授权为离线验签，运行不依赖外部服务器。远程观看需你自行规划出口带宽。",q4:"路数怎么折算？",q4d:"200W/1080p H.265 2Mbps = 1 标准路；2K ×2.0、4K ×3.0–4.0、H.264 ×2。例如 32 路 4K 按 96–128 标准路选档。","f-txt":"方案与报价咨询：445052471@qq.com / 微信 445052471。30 天全功能试用先行验证，再谈采购。","f-back":"返回方案总览","f-pricing":"完整定价","f-hw":"硬件要求"},
+en:{logo:"Hawkeye",nav-back:"← Back to plans",nav-plans:"Plans",nav-home:"Home",nav-pricing:"Pricing",crumb-self:"Business & chains",tag:"BUSINESS · 16–256 CH · MULTI-NODE",h1:"Every site, every store — one operations center",sub:"Reuse mixed-brand cameras under unified access, scale with multi-node clustering; video flows only inside your intranet with no cloud-relay monthly fees. Deployment, inspections and priority support are add-ons with published prices.",cta1:"Tiers & services",cta2:"FAQ","pain-h2":"Four chronic pains of enterprise surveillance",p1t:"Every brand does its own thing",p1d:"Cameras and recorders from different years and vendors, each with its own client — every incident means checking them one by one.",p2t:"Stores run their own silos",p2d:"One recorder and one account per store; headquarters sees no overall picture, and when a manager leaves, the passwords leave too.",p3t:"The cloud bill",p3d:"Relaying video to the cloud burns money monthly and grows with channel count; data leaving the intranet also draws compliance scrutiny.",p4t:"No one to operate it",p4d:"Upgrades, drive replacements, recording-integrity checks — without dedicated IT, none of these get done for long.","sol-h2":"The Hawkeye answer",s1t:"Unified operations center",s1d:"A web console manages all nodes and channels: live view, playback, events and recording health on one screen, with per-store permissions.",s2t:"Multi-node clustering",s2d:"Standard scaling to ≤256 channels / ≤16 nodes; access and storage separated so a single failure doesn't take down the system.",s3t:"Bandwidth stays in your intranet",s3d:"Access, distribution and recording all happen on your own network; remote review uses the egress you plan — no third-party relay fees.",s4t:"Reuse what you have",s4d:"ONVIF / RTSP / GB28181 fully supported; existing cameras and even streams from legacy recorders fold into the unified platform — no forced replacement. Idle store phones/tablets running the capture app can fill in extra viewpoints too.",s5t:"Compliance-grade evidence",s5d:"30-day standard retention, open MP4 segments and an event index; exported evidence is a universal format.",s6t:"AI in every tier",s6d:"Person/face detection with allowlist alerts costs no extra by tier; bring your own face model with a proper license (Linux delivery only).","price-h2":"Business tiers",pe1u:"/ year · ≤64 std ch · ≤4 nodes",pe1d:"Commercial license + all updates during subscription + weekday ticket support (next-business-day response).",pe2u:"/ year · ≤256 std ch · ≤16 nodes",pe2d:"Mid-size campuses and chain stores; same support terms.",pe3u:"Talk to us",pe3d:"Unlimited channels, multi-node clusters and custom support. Procurement requiring one-time payment can switch to the government/institution buyout (from ¥9,999).","svc-h2":"Optional services",t1:"Service",t2:"Price",t3:"Scope",t4:"Deployment",t4d:"from ¥3,000 / person-day",t4e:"Capacity planning, batch camera onboarding, network integration, acceptance testing",t5:"Priority support",t5d:"¥9,000 / year",t5e:"Direct phone line on weekdays, 2-hour response, same-day recovery assistance for major incidents, quarterly health checks",t6:"Annual inspection",t6d:"¥3,000 / visit",t6e:"Full audit of storage, nodes, versions and recording integrity + report",t7:"Ops training",t7d:"¥3,000 / session",t7e:"For your IT staff (2–3 hours, remote)",t8:"Custom development",t8d:"from ¥30,000",t8e:"Feature customization and third-party integrations; delivers a runnable build, no source code","svc-note":"When our schedule is full, bookings follow available slots — immediate scheduling is not promised.","faq-h2":"FAQ",q1:"What about our existing cameras and recorders?",q1d:"Devices supporting ONVIF or RTSP connect directly; streams from legacy recorders fold into the unified platform via RTSP and count toward your tier as converted standard channels — no forced one-time replacement.",q2:"How to plan a multi-store network?",q2d:"One node per store handles local cameras; the HQ console reviews everything. Store-to-HQ bandwidth carries sub-stream previews and events, with playback pulled on demand. Details land in the deployment service.",q3:"Does data really stay inside our intranet?",q3d:"Yes. Access, distribution and recording all happen on your network; licensing is offline-verified and the system doesn't depend on external servers. Plan your egress bandwidth for remote viewing.",q4:"How are channels converted?",q4d:"200W/1080p H.265 at 2 Mbps = 1 standard channel; 2K ×2.0, 4K ×3.0–4.0, H.264 ×2. For example, 32×4K cameras count as 96–128 standard channels.","f-txt":"Solution & quote inquiries: 445052471@qq.com / WeChat 445052471. Validate with the 30-day full-feature trial before procurement.","f-back":"Back to all plans","f-pricing":"Full pricing","f-hw":"Hardware requirements"}
+};
+const THEME_KEY="he-theme",LANG_KEY="he-lang";
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);localStorage.setItem(THEME_KEY,t)}
+function applyLang(l){document.documentElement.lang=l==="en"?"en":"zh-CN";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=I18N[l][el.getAttribute("data-i18n")];if(v!=null)el.textContent=v});localStorage.setItem(LANG_KEY,l);document.getElementById("langBtn").textContent=l==="zh"?"EN":"中"}
+document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+document.getElementById("langBtn").onclick=()=>applyLang(document.documentElement.lang==="en"?"zh":"en");
+applyTheme(localStorage.getItem(THEME_KEY)||"light");applyLang(localStorage.getItem(LANG_KEY)||"zh");
+</script>
+</body>
+</html>

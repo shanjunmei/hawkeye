@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawkeye 定价 · 明码实价</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='4' fill='%231F6F6B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F2F1EC' stroke-width='2.5'/%3E%3Cpath d='M16 6v5M16 21v5M6 16h5M21 16h5' stroke='%23F2F1EC' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
+<style>
+  :root {
+    --bg: #F2F1EC;
+    --bg-2: #E9E8E1;
+    --panel: #FAFAF7;
+    --ink: #16292B;
+    --ink-2: #4A5C5E;
+    --line: #C8C9BF;
+    --brand: #1F6F6B;
+    --brand-deep: #174F4D;
+    --signal: #C9702B;
+    --ok: #2E7D5B;
+    --shadow: 0 1px 0 rgba(22,41,43,.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0F1416;
+    --bg-2: #141B1D;
+    --panel: #182023;
+    --ink: #E4E9E7;
+    --ink-2: #9FB0AE;
+    --line: #2C3A3C;
+    --brand: #3FA39B;
+    --brand-deep: #2C7E77;
+    --signal: #E08A4B;
+    --ok: #4FAE85;
+    --shadow: 0 1px 0 rgba(0,0,0,.35);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.7; transition: background .25s, color .25s;
+  }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .muted { color: var(--ink-2); }
+
+  /* ===== 顶栏（与 landing 同款） ===== */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 16px; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
+  .logo svg { display: block; }
+  nav { display: flex; gap: 22px; margin-left: 8px; flex: 1; }
+  nav a { color: var(--ink-2); font-size: 14px; }
+  nav a:hover { color: var(--ink); }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  .ctl {
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer;
+    font-family: inherit; transition: border-color .15s;
+  }
+  .ctl:hover { border-color: var(--brand); }
+
+  /* ===== 通用区块 ===== */
+  section { padding: 64px 0; }
+  .tag {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em;
+    color: var(--brand); text-transform: uppercase; margin-bottom: 10px;
+  }
+  h2 { font-size: 30px; font-weight: 900; margin-bottom: 10px; }
+  .sub { color: var(--ink-2); font-size: 15px; max-width: 720px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .card.featured { border-color: var(--brand); }
+  .card .edition { font-weight: 700; color: var(--ink-2); font-size: 14px; }
+  .card .price { font-size: 40px; font-weight: 900; margin: 10px 0 2px; }
+  .card .price small { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .card .desc { color: var(--ink-2); font-size: 13px; margin-bottom: 14px; }
+  .card ul { list-style: none; margin-top: 8px; }
+  .card li { font-size: 13px; padding: 5px 0 5px 20px; position: relative; color: var(--ink); }
+  .card li::before {
+    content: ""; position: absolute; left: 2px; top: 12px; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--ok);
+  }
+  .ai-note {
+    margin-top: 16px; padding: 10px 14px; max-width: 760px;
+    background: var(--panel); border: 1px dashed var(--line); border-radius: 8px;
+    color: var(--ink-2); font-size: 13px;
+  }
+
+  /* ===== 流程步骤 ===== */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .step .no {
+    font-size: 12px; font-weight: 700; color: var(--brand);
+    border: 1px solid var(--brand); border-radius: 999px;
+    width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .step h3 { font-size: 15px; margin-bottom: 6px; }
+  .step p { font-size: 13px; color: var(--ink-2); }
+
+  /* ===== FAQ ===== */
+  .faq { max-width: 760px; margin-top: 34px; }
+  details {
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+    margin-bottom: 10px; padding: 0 18px;
+  }
+  details summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 14px 0; }
+  details p { color: var(--ink-2); font-size: 14px; padding-bottom: 14px; }
+
+  /* ===== 副表 / 白标 ===== */
+  .b2b {
+    margin-top: 40px; border: 1px dashed var(--line); border-radius: 12px;
+    background: color-mix(in srgb, var(--panel) 60%, transparent); padding: 24px 26px;
+  }
+  .b2b h3 { font-size: 18px; margin-bottom: 8px; }
+  .b2b p { font-size: 14px; color: var(--ink-2); max-width: 760px; }
+  .contact {
+    margin-top: 24px; display: inline-block; font-weight: 700;
+  }
+
+  /* ===== 免费演示提示条 ===== */
+  .demo-note {
+    margin-top: 20px; border: 1px solid var(--brand); border-radius: 10px;
+    background: color-mix(in srgb, var(--panel) 80%, var(--brand) 12%);
+    padding: 12px 16px; font-size: 14px; color: var(--ink);
+  }
+  .demo-note b { color: var(--brand); }
+
+  /* ===== 附加服务表 ===== */
+  .svc { margin-top: 40px; }
+  .svc table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 14px; }
+  .svc th, .svc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .svc th { color: var(--ink-2); font-size: 13px; font-weight: 600; }
+  .svc td.price { font-weight: 700; white-space: nowrap; color: var(--ink); }
+  .svc tr:hover td { background: color-mix(in srgb, var(--panel) 92%, var(--brand)); }
+  @media (max-width: 640px) { .svc table, .svc thead { display: block; } .svc tbody { display: block; } .svc tr { display: block; padding: 8px 0; } .svc td { display: block; border: none; padding: 2px 0; } .svc th { display: none; } }
+
+  /* ===== TCO 对比 ===== */
+  .tco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
+  .tco-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .tco-card.cloud { border-color: #A14E50; }
+  .tco-card.hawk { border-color: var(--brand); }
+  .tco-card h3 { font-size: 16px; margin-bottom: 10px; }
+  .tco-card .num { font-size: 26px; font-weight: 900; }
+  .tco-card.cloud .num { color: #A14E50; }
+  .tco-card.hawk .num { color: var(--brand); }
+  .tco-card ul { list-style: none; margin-top: 10px; }
+  .tco-card li { font-size: 13px; color: var(--ink-2); padding: 3px 0 3px 18px; position: relative; }
+  .tco-card li::before { content: "·"; position: absolute; left: 4px; font-weight: 900; }
+  .tco-foot { margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+  @media (max-width: 760px) { .tco-grid { grid-template-columns: 1fr; } }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 30px 0 40px; text-align: center;
+    color: var(--ink-2); font-size: 13px;
+  }
+
+  @media (max-width: 860px) {
+    .grid3 { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="4" fill="var(--brand)"/>
+        <circle cx="16" cy="16" r="7" fill="none" stroke="var(--bg)" stroke-width="2.5"/>
+        <path d="M16 6v5M16 21v5M6 16h5M21 16h5" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span data-brand>Hawkeye</span>
+    </a>
+    <nav>
+      <a href="#price" data-i18n="nav-price">明码价格</a>
+      <a href="#flow" data-i18n="nav-flow">激活流程</a>
+      <a href="#faq" data-i18n="nav-faq">常见问题</a>
+      <a href="index.html#deploy" data-i18n="nav-home">返回主页</a><a href="promo/index.html" data-i18n="nav-plans">按需选型</a>
+    </nav>
+    <div class="controls">
+      <button class="ctl" id="langToggle" title="语言：中文"><span id="langLabel">中</span></button>
+      <button class="ctl" id="thToggle" title="主题"><span id="thIcon"></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- 价格 -->
+<section id="price">
+  <div class="wrap">
+    <div class="tag" data-i18n="p-tag">Pricing</div>
+    <h2 data-i18n="p-title">明码实价 · 个人买断，企业订阅</h2>
+    <p class="sub" data-i18n="p-sub">个人版一次买断、永久使用；企业线按年订阅，授权 + 更新 + 支持包干。无月费套路、无隐藏费用。数据全部留在你的机器上。</p>
+    <div class="demo-note" data-i18n="demo-n">💡 <b>先体验再买：</b>30 天全功能试用授权——全功能无限制，到期停止服务，购买后原地恢复，录像数据不受影响。联系我们免费获取试用授权。</div>
+    <p class="ai-note" data-i18n="ai-note">AI 能力（人形/人脸识别 + 白名单/名单告警）全档位统一提供，不按档位分级收费——人脸识别模型需用户自备并确保其授权（仅 Linux 交付；模型缺失自动降级为纯运动检测）。</p>
+    <p class="ai-note" data-i18n="bound-note">📌 所有价格均为<b>软件授权与人力服务费用</b>：不含任何硬件设备（服务器/硬盘/摄像头由用户自备，部署规格见文档），<b>不含源码</b>——交付物为可运行软件 + 授权文件 + 文档。</p>
+    <p class="ai-note" data-i18n="client-note">📱 <b>全部档位均含全平台客户端</b>：监控端 App（Android / iOS / Windows / Linux / Web）+ 采集端 App（手机 / 平板变摄像头）+ Web 控制台，中英双语、亮暗主题，随版本持续更新。</p>
+    <div class="grid3">
+      <div class="card featured">
+        <div class="edition" data-i18n="p1-k">个人版 · Personal</div>
+        <div class="price">¥399 <small data-i18n="p1-u">买断 · 永久使用</small></div>
+        <div class="desc" data-i18n="p1-d">≤16 路通道 · ≤2 节点 · 家庭与进阶玩家</div>
+        <ul>
+          <li data-i18n="p1-a">本地录像 + 事件 + 移动侦测</li>
+          <li data-i18n="p1-b">WebRTC 低延迟直播（手机/PC）</li>
+          <li data-i18n="p1-c">含 1 年更新 + 工单支持（48h 响应）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="edition" data-i18n="p2-k">个人无忧版 · Personal Care</div>
+        <div class="price">¥699 <small data-i18n="p2-u">/ 年 · 限量发售</small></div>
+        <div class="desc" data-i18n="p2-d">不想自己动手的用户 · 需搭配个人版</div>
+        <ul>
+          <li data-i18n="p2-a">每年 3 次远程协助（部署/排障）</li>
+          <li data-i18n="p2-b">大版本升级代操作</li>
+          <li data-i18n="p2-c">优先工单，24 小时内响应</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="edition" data-i18n="p3-k">企业基础 · Business</div>
+        <div class="price">¥3,999 <small data-i18n="p3-u">/ 年</small></div>
+        <div class="desc" data-i18n="p3-d">≤64 路通道 · ≤4 节点 · 商用授权</div>
+        <ul>
+          <li data-i18n="p3-a">订阅期内全部更新</li>
+          <li data-i18n="p3-b">多角色权限 + 边缘采集/中心汇聚</li>
+          <li data-i18n="p3-c">工作日工单支持（下一工作日响应）</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 升级与附加服务（明码完整价目） -->
+    <div class="svc">
+      <div class="tag" data-i18n="sv-tag">Add-ons</div>
+      <h2 style="font-size:22px;" data-i18n="sv-title">续费与附加服务 · 明码完整价目</h2>
+      <p class="sub" data-i18n="sv-sub">以下为完整价目，无任何隐藏费用；均为人工签发，付款后 24h 内交付。</p>
+      <table>
+        <thead><tr>
+          <th data-i18n="sv-h1">项目</th><th data-i18n="sv-h2">价格</th><th data-i18n="sv-h3">说明</th>
+        </tr></thead>
+        <tbody>
+          <tr><td data-i18n="sv1-n">更新订阅（个人版可选续费）</td><td class="price" data-i18n="sv1-p">¥99/年</td><td data-i18n="sv1-d">继续获得全部更新 + 工单支持；不续无惩罚，当前版本永久可用</td></tr>
+          <tr><td data-i18n="sv2-n">优先支持（企业加购）</td><td class="price" data-i18n="sv2-p">¥9,000/年</td><td data-i18n="sv2-d">工作日电话直达、2 小时响应、季度健康巡检</td></tr>
+          <tr><td data-i18n="sv3-n">部署实施服务</td><td class="price" data-i18n="sv3-p">¥3,000/人天 起</td><td data-i18n="sv3-d">面向企业与渠道套包（容量规划/批量接入/验收）；个人线一律远程，走无忧服务包</td></tr>
+          <tr><td data-i18n="sv4-n">授权换绑（换机/重装）</td><td class="price" data-i18n="sv4-p">每年 3 次免费</td><td data-i18n="sv4-d">重新签发授权文件；硬件自然故障更换同样免费</td></tr>
+          <tr><td data-i18n="sv5-n">年度巡检（单独购买）</td><td class="price" data-i18n="sv5-p">¥3,000/次</td><td data-i18n="sv5-d">存储、节点、版本、录像完整性全量体检 + 报告</td></tr>
+          <tr><td data-i18n="sv6-n">运维培训</td><td class="price" data-i18n="sv6-p">¥3,000/场</td><td data-i18n="sv6-d">面向客户 IT 人员（2–3 小时，远程）</td></tr>
+          <tr><td data-i18n="sv7-n">定制开发</td><td class="price" data-i18n="sv7-p">¥30,000 起</td><td data-i18n="sv7-d">功能定制/第三方对接；交付可运行版本（不含源码）；低于 10 人天的需求引导至标准档位</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="b2b">
+      <h3 data-i18n="ext-t">企业标准 / 企业旗舰 / 买断制</h3>
+      <p data-i18n="ext-b">企业标准 ¥12,999/年（≤256 路 / ≤16 节点，中型园区与连锁）；企业旗舰（大型多节点集群）面议；
+        政企采购流程可选买断制授权（¥9,999 起）+ 年维保 20%。所有授权均为离线授权文件，无在线激活依赖。</p>
+    </div>
+    <div class="b2b">
+      <h3 data-i18n="b2b-t">渠道与 OEM 合作</h3>
+      <p data-i18n="b2b-b">NAS/硬盘/整机渠道商与硬件商、集成商：转介绍与分销合作模式，软件授权与人力服务分离计价，返点与项目报备规则透明；
+        OEM 贴牌一事一议。欢迎带着客群和渠道来谈。洽谈请邮件或微信联系。</p>
+      <a class="contact" href="mailto:445052471@qq.com" data-i18n="b2b-mail">445052471@qq.com</a>
+      <span class="contact" style="margin-left:14px;" data-i18n="b2b-wx">微信 445052471</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3 年持有成本对比 -->
+<section id="tco" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="tag" data-i18n="t-tag">TCO</div>
+    <h2 data-i18n="t-title">3 年持有成本，一次看清</h2>
+    <p class="sub" data-i18n="t-sub">按 4 路 2K 摄像头、每年 365 天运行估算；云订阅月费区间取常见市价（¥20–40/设备/月）。</p>
+    <div class="tco-grid">
+      <div class="tco-card cloud">
+        <h3 data-i18n="t-cloud-t">云订阅监控 · 3 年</h3>
+        <div class="num" data-i18n="t-cloud-n">¥720 – ¥1,440+</div>
+        <ul>
+          <li data-i18n="t-cloud-a">月费持续支出，3 年后仍要交</li>
+          <li data-i18n="t-cloud-b">录像存在服务商云端</li>
+          <li data-i18n="t-cloud-c">数据迁移/导出受限</li>
+        </ul>
+      </div>
+      <div class="tco-card hawk">
+        <h3 data-i18n="t-hawk-t">Hawkeye 买断 · 3 年</h3>
+        <div class="num" data-i18n="t-hawk-n">¥399 一次性</div>
+        <ul>
+          <li data-i18n="t-hawk-a">一次买断永久使用，不续费也不停</li>
+          <li data-i18n="t-hawk-b">录像全部存在你的机器上</li>
+          <li data-i18n="t-hawk-c">开放 MP4 + SQLite，随时导出</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tco-foot" data-i18n="t-foot">注：云方案含网络存储/多端查看等托管服务；Hawkeye 为自托管软件，适合有硬件、重视数据自有的用户。30 天全功能试用体验。</p>
+  </div>
+</section>
+
+<!-- 激活流程 -->
+<section id="flow" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="tag" data-i18n="f-tag">Activation</div>
+    <h2 data-i18n="f-title">激活流程 · 四步，全部离线</h2>
+    <p class="sub" data-i18n="f-sub">无需联网激活服务器：授权绑定本机、离线写入二进制，交付即可运行。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="no">1</div>
+        <h3 data-i18n="s1-t">付款下单</h3>
+        <p data-i18n="s1-b">选择档位，转账付款（明码实价，无平台抽成）。</p>
+      </div>
+      <div class="step">
+        <div class="no">2</div>
+        <h3 data-i18n="s2-t">生成申请文件</h3>
+        <p data-i18n="s2-b">在安装机上运行 hawkeye-activate request，把生成的 activation.req 发给我们。</p>
+      </div>
+      <div class="step">
+        <div class="no">3</div>
+        <h3 data-i18n="s3-t">签发并写入授权</h3>
+        <p data-i18n="s3-b">我们根据申请文件离线签发，并把授权写入二进制尾部，无需重编译。</p>
+      </div>
+      <div class="step">
+        <div class="no">4</div>
+        <h3 data-i18n="s4-t">交付运行</h3>
+        <p data-i18n="s4-b">交付已授权二进制，解压运行即可，无需任何授权配置。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 技术交流群 -->
+<section id="group" style="background: var(--bg-2); padding: 44px 0;">
+  <div class="wrap" style="text-align:center;">
+    <div class="tag" data-i18n="g-tag">Community</div>
+    <h2 data-i18n="g-title">加入技术交流群</h2>
+    <p class="sub" style="margin: 0 auto;" data-i18n="g-sub">QQ 群 257924005 · 版本更新、已知问题、补丁公告与技术互助都在群里发布。免费交流互助，深度支持按明码服务收费。</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="tag" data-i18n="q-tag">FAQ</div>
+    <h2 data-i18n="q-title">常见问题</h2>
+    <div class="faq">
+      <details>
+        <summary data-i18n="q1-t">是订阅制吗？以后会不会涨价/扣费？</summary>
+        <p data-i18n="q1-b">个人版不是——¥399 一次买断、永久使用，含 1 年更新与工单支持；之后想继续拿新版本可选 ¥99/年 更新订阅，不续也不影响已用功能。企业线为年费订阅（授权 + 更新 + 支持包干），政企采购另有买断制可选。价格明码公示，只赚明钱。</p>
+      </details>
+      <details>
+        <summary data-i18n="q2-t">以后路数不够了怎么办？</summary>
+        <p data-i18n="q2-b">个人版支持 ≤16 路 / ≤2 节点；超出即为企业场景，升级企业基础（≤64 路 / ≤4 节点）。个人版买断款按 50% 折抵企业版首年费用，数据与配置不受影响。</p>
+      </details>
+      <details>
+        <summary data-i18n="q3-t">换机器/换硬盘，授权会失效吗？</summary>
+        <p data-i18n="q3-b">授权绑定安装时的本机环境。换机、重装后重新生成申请文件发回即可重签，<b>每年 3 次内免费</b>；设备自然故障更换同样免费。数据不受影响，重签后恢复使用。</p>
+      </details>
+      <details>
+        <summary data-i18n="q4-t">录像和 AI 数据存在哪里？</summary>
+        <p data-i18n="q4-b">全部本地。录像为开放 MP4 分段、事件与索引存 SQLite，你拥有全部数据，随时可导出。</p>
+      </details>
+      <details>
+        <summary data-i18n="q5-t">有技术支持吗？</summary>
+        <p data-i18n="q5-b">文档 + 工单支持随授权附赠（个人版 48 小时内响应）。不想自己动手可加购个人无忧版（¥699/年，限量发售，含远程协助与升级代操作）；企业可加购优先支持（¥9,000/年，工作日 2 小时响应）。</p>
+      </details>
+      <details>
+        <summary data-i18n="q6-t">我是渠道/硬件商，合作怎么谈？</summary>
+        <p data-i18n="q6-b">欢迎 NAS/硬盘/整机渠道商、集成商洽谈转介绍与分销合作（佣金与返点规则透明，项目报备锁价）；OEM 贴牌一事一议。邮件 445052471@qq.com 或微信 445052471 联系。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" data-i18n="foot">Hawkeye · 轻量视频监控 · 明码实价，数据自有</div>
+</footer>
+
+<script>
+(function () {
+  // ---- 品牌面（白标/分区品牌）：部署者可在外层覆盖 window.HAWKEYE_BRAND ----
+  var BRAND = window.HAWKEYE_BRAND || { name: "Hawkeye", webTitle: "Hawkeye" };
+  var I18N = {
+    zh: {
+      "nav-price": "明码价格", "nav-flow": "激活流程", "nav-faq": "常见问题", "nav-home": "返回主页", "nav-plans": "按需选型",
+      "p-tag": "定价", "p-title": "明码实价 · 个人买断，企业订阅",
+      "p-sub": "个人版一次买断、永久使用；企业线按年订阅，授权 + 更新 + 支持包干。无月费套路、无隐藏费用。数据全部留在你的机器上。",
+      "demo-n": "💡 先体验再买：30 天全功能试用授权——全功能无限制，到期停止服务，购买后原地恢复，录像数据不受影响。联系我们免费获取试用授权。",
+      "ai-note": "AI 能力（人形/人脸识别 + 白名单/名单告警）全档位统一提供，不按档位分级收费——人脸识别模型需用户自备并确保其授权（仅 Linux 交付；模型缺失自动降级为纯运动检测）。",
+      "bound-note": "📌 所有价格均为软件授权与人力服务费用：不含任何硬件设备（服务器/硬盘/摄像头由用户自备），不含源码——交付物为可运行软件 + 授权文件 + 文档。",
+      "client-note": "📱 全部档位均含全平台客户端：监控端 App（Android / iOS / Windows / Linux / Web）+ 采集端 App（手机 / 平板变摄像头）+ Web 控制台，中英双语、亮暗主题，随版本持续更新。",
+      "p1-k": "个人版 · Personal", "p1-u": "买断 · 永久使用", "p1-d": "≤16 路通道 · ≤2 节点 · 家庭与进阶玩家",
+      "p1-a": "本地录像 + 事件 + 移动侦测", "p1-b": "WebRTC 低延迟直播（手机/PC）", "p1-c": "含 1 年更新 + 工单支持（48h 响应）",
+      "p2-k": "个人无忧版 · Personal Care", "p2-u": "/ 年 · 限量发售", "p2-d": "不想自己动手的用户 · 需搭配个人版",
+      "p2-a": "每年 3 次远程协助（部署/排障）", "p2-b": "大版本升级代操作", "p2-c": "优先工单，24 小时内响应",
+      "p3-k": "企业基础 · Business", "p3-u": "/ 年", "p3-d": "≤64 路通道 · ≤4 节点 · 商用授权",
+      "p3-a": "订阅期内全部更新", "p3-b": "多角色权限 + 边缘采集/中心汇聚", "p3-c": "工作日工单支持（下一工作日响应）",
+      "sv-tag": "附加服务", "sv-title": "续费与附加服务 · 明码完整价目", "sv-sub": "以下为完整价目，无任何隐藏费用；均为人工签发，付款后 24h 内交付。",
+      "sv-h1": "项目", "sv-h2": "价格", "sv-h3": "说明",
+      "sv1-n": "更新订阅（个人版可选续费）", "sv1-p": "¥99/年", "sv1-d": "继续获得全部更新 + 工单支持；不续无惩罚，当前版本永久可用",
+      "sv2-n": "优先支持（企业加购）", "sv2-p": "¥9,000/年", "sv2-d": "工作日电话直达、2 小时响应、季度健康巡检",
+      "sv3-n": "部署实施服务", "sv3-p": "¥3,000/人天 起", "sv3-d": "面向企业与渠道套包（容量规划/批量接入/验收）；个人线一律远程，走无忧服务包",
+      "sv4-n": "授权换绑（换机/重装）", "sv4-p": "每年 3 次免费", "sv4-d": "重新签发授权文件；硬件自然故障更换同样免费",
+      "sv5-n": "年度巡检（单独购买）", "sv5-p": "¥3,000/次", "sv5-d": "存储、节点、版本、录像完整性全量体检 + 报告",
+      "sv6-n": "运维培训", "sv6-p": "¥3,000/场", "sv6-d": "面向客户 IT 人员（2–3 小时，远程）",
+      "sv7-n": "定制开发", "sv7-p": "¥30,000 起", "sv7-d": "功能定制/第三方对接；交付可运行版本（不含源码）；低于 10 人天的需求引导至标准档位",
+      "ext-t": "企业标准 / 企业旗舰 / 买断制",
+      "ext-b": "企业标准 ¥12,999/年（≤256 路 / ≤16 节点，中型园区与连锁）；企业旗舰（大型多节点集群）面议；政企采购流程可选买断制授权（¥9,999 起）+ 年维保 20%。所有授权均为离线授权文件，无在线激活依赖。",
+      "b2b-t": "渠道与 OEM 合作",
+      "b2b-b": "NAS/硬盘/整机渠道商与硬件商、集成商：转介绍与分销合作模式，软件授权与人力服务分离计价，返点与项目报备规则透明；OEM 贴牌一事一议。欢迎带着客群和渠道来谈。洽谈请邮件或微信联系。",
+      "b2b-mail": "445052471@qq.com",
+      "b2b-wx": "微信 445052471",
+      "t-tag": "成本对比", "t-title": "3 年持有成本，一次看清",
+      "t-sub": "按 4 路 2K 摄像头、每年 365 天运行估算；云订阅月费区间取常见市价（¥20–40/设备/月）。",
+      "t-cloud-t": "云订阅监控 · 3 年", "t-cloud-n": "¥720 – ¥1,440+",
+      "t-cloud-a": "月费持续支出，3 年后仍要交", "t-cloud-b": "录像存在服务商云端", "t-cloud-c": "数据迁移/导出受限",
+      "t-hawk-t": "Hawkeye 买断 · 3 年", "t-hawk-n": "¥399 一次性",
+      "t-hawk-a": "一次买断永久使用，不续费也不停", "t-hawk-b": "录像全部存在你的机器上", "t-hawk-c": "开放 MP4 + SQLite，随时导出",
+      "t-foot": "注：云方案含网络存储/多端查看等托管服务；Hawkeye 为自托管软件，适合有硬件、重视数据自有的用户。30 天全功能试用体验。",
+      "f-tag": "激活", "f-title": "激活流程 · 四步，全部离线",
+      "f-sub": "无需联网激活服务器：授权绑定本机、离线写入二进制，交付即可运行。",
+      "s1-t": "付款下单", "s1-b": "选择档位，转账付款（明码实价，无平台抽成；收款方式联系获取，转账备注档位即可）。",
+      "s2-t": "生成申请文件", "s2-b": "在安装机上运行 hawkeye-activate request，把生成的 activation.req 发给我们。",
+      "s3-t": "签发并写入授权", "s3-b": "我们根据申请文件离线签发，并把授权写入二进制尾部，无需重编译（付款后 24h 内）。",
+      "s4-t": "交付运行", "s4-b": "交付已授权二进制，解压运行即可，无需任何授权配置。",
+      "q-tag": "FAQ", "q-title": "常见问题",
+      "g-tag": "Community", "g-title": "加入技术交流群",
+      "g-sub": "QQ 群 257924005：版本更新、已知问题、补丁公告与技术互助都在群里发布。免费交流互助，深度支持按明码服务收费。",
+      "q1-t": "是订阅制吗？以后会不会涨价/扣费？", "q1-b": "个人版不是——¥399 一次买断、永久使用，含 1 年更新与工单支持；之后想继续拿新版本可选 ¥99/年 更新订阅，不续也不影响已用功能。企业线为年费订阅（授权 + 更新 + 支持包干），政企采购另有买断制可选。价格明码公示，只赚明钱。",
+      "q2-t": "以后路数不够了怎么办？", "q2-b": "个人版支持 ≤16 路 / ≤2 节点；超出即为企业场景，升级企业基础（≤64 路 / ≤4 节点）。个人版买断款按 50% 折抵企业版首年费用，数据与配置不受影响。",
+      "q3-t": "换机器/换硬盘，授权会失效吗？", "q3-b": "授权绑定安装时的本机环境。换机、重装后重新生成申请文件发回即可重签，每年 3 次内免费；设备自然故障更换同样免费。数据不受影响，重签后恢复使用。",
+      "q4-t": "录像和 AI 数据存在哪里？", "q4-b": "全部本地。录像为开放 MP4 分段、事件与索引存 SQLite，你拥有全部数据，随时可导出。",
+      "q5-t": "有技术支持吗？", "q5-b": "文档 + 工单支持随授权附赠（个人版 48 小时内响应）。不想自己动手可加购个人无忧版（¥699/年，限量发售，含远程协助与升级代操作）；企业可加购优先支持（¥9,000/年，工作日 2 小时响应）。",
+      "q6-t": "我是渠道/硬件商，合作怎么谈？", "q6-b": "欢迎 NAS/硬盘/整机渠道商、集成商洽谈转介绍与分销合作（佣金与返点规则透明，项目报备锁价）；OEM 贴牌一事一议。邮件 445052471@qq.com 或微信 445052471 联系。",
+      "foot": "Hawkeye · 轻量视频监控 · 明码实价，数据自有"
+    },
+    en: {
+      "nav-price": "Pricing", "nav-flow": "Activation", "nav-faq": "FAQ", "nav-home": "Home", "nav-plans": "Plans",
+      "p-tag": "Pricing", "p-title": "Transparent pricing: buy once, or subscribe for business",
+      "p-sub": "Personal edition: buy once, use forever. Business editions: yearly subscription bundling license + updates + support. No hidden fees. All data stays on your machine.",
+      "demo-n": "💡 Try before you buy: a 30-day full-feature trial license — everything unlocked, service stops at expiry, purchases restore in place, recordings are untouched. Contact us for a free trial license.",
+      "ai-note": "AI (person/face recognition + allowlist/watchlist alerts) is included in all editions at no tier difference — face models must be self-provisioned with proper licenses (Linux delivery only; falls back to motion-only detection when models are missing).",
+      "bound-note": "📌 All prices cover software licensing and human services only: no hardware included (server/drives/cameras are user-provided) and no source code — deliverables are the running software + license file + documentation.",
+      "client-note": "📱 All editions include the full multi-platform clients: monitoring app (Android / iOS / Windows / Linux / Web) + capture app (turn phones/tablets into cameras) + web console — bilingual (zh/en), light/dark themes, updated with every release.",
+      "p1-k": "Personal", "p1-u": "one-time · use forever", "p1-d": "Up to 16 channels · 2 nodes · home & power users",
+      "p1-a": "Local recording + events + motion detection", "p1-b": "WebRTC low-latency live (mobile/PC)", "p1-c": "1 year of updates + ticket support (48h response) included",
+      "p2-k": "Personal Care", "p2-u": "/ year · limited slots", "p2-d": "For hands-off users · requires Personal edition",
+      "p2-a": "3 remote-assist sessions per year (setup/troubleshooting)", "p2-b": "Major-version upgrades done for you", "p2-c": "Priority tickets, 24h response",
+      "p3-k": "Business · Starter", "p3-u": "/ year", "p3-d": "Up to 64 channels · 4 nodes · commercial use",
+      "p3-a": "All updates during the subscription", "p3-b": "Multi-role access + edge capture/aggregation", "p3-c": "Weekday ticket support (next-business-day response)",
+      "sv-tag": "Add-ons", "sv-title": "Renewals & add-on services · full price list", "sv-sub": "Complete price list below, no hidden fees; manually issued, delivered within 24h of payment.",
+      "sv-h1": "Item", "sv-h2": "Price", "sv-h3": "Notes",
+      "sv1-n": "Update subscription (optional, Personal)", "sv1-p": "¥99/year", "sv1-d": "Keep getting all updates + ticket support; no penalty if you stop — the version you have keeps working forever",
+      "sv2-n": "Priority support (business add-on)", "sv2-p": "¥9,000/year", "sv2-d": "Direct phone line on weekdays, 2-hour response, quarterly health checks",
+      "sv3-n": "Deployment & implementation", "sv3-p": "from ¥3,000/day", "sv3-d": "For business lines and channel bundles (capacity planning / batch onboarding / acceptance); personal deployments are remote only, via Personal Care",
+      "sv4-n": "License re-issue (new machine/reinstall)", "sv4-p": "3 free per year", "sv4-d": "We re-sign the license file; natural hardware failure replacement is free too",
+      "sv5-n": "Annual health check (standalone)", "sv5-p": "¥3,000/visit", "sv5-d": "Full inspection of storage, nodes, versions and recording integrity + report",
+      "sv6-n": "Ops training", "sv6-p": "¥3,000/session", "sv6-d": "For customer IT staff (2–3 hours, remote)",
+      "sv7-n": "Custom development", "sv7-p": "from ¥30,000", "sv7-d": "Feature customization / third-party integration; delivers a running build (no source code); requests under 10 person-days are guided to standard editions",
+      "ext-t": "Business Standard / Flagship / Perpetual license",
+      "ext-b": "Business Standard ¥12,999/year (up to 256 channels / 16 nodes, mid-size sites and chains); Business Flagship (large multi-node clusters) quoted on demand; procurement processes that require one-time payment can choose perpetual licensing (from ¥9,999) + 20% annual maintenance. All licenses are offline signed files with no activation server dependency.",
+      "b2b-t": "Channel & OEM partnership",
+      "b2b-b": "NAS/drive/appliance resellers, hardware vendors and integrators: referral and distribution programs with transparent commission, rebate and deal-registration rules; software licensing and human services are priced separately. OEM/white-label quoted case by case. Email or WeChat to discuss.",
+      "b2b-mail": "445052471@qq.com",
+      "b2b-wx": "WeChat: 445052471",
+      "t-tag": "TCO", "t-title": "3-year cost of ownership at a glance",
+      "t-sub": "Estimated for 4× 2K cameras running 365 days/year; cloud subscription range uses common market rates (¥20–40/device/month).",
+      "t-cloud-t": "Cloud subscription · 3 years", "t-cloud-n": "¥720 – ¥1,440+",
+      "t-cloud-a": "Monthly fees forever — still paying after 3 years", "t-cloud-b": "Recordings stored on the vendor's cloud", "t-cloud-c": "Limited data export/migration",
+      "t-hawk-t": "Hawkeye one-time · 3 years", "t-hawk-n": "¥399 one-time",
+      "t-hawk-a": "Buy once, use forever — keeps working even without renewals", "t-hawk-b": "All recordings on your own machine", "t-hawk-c": "Open MP4 + SQLite, export anytime",
+      "t-foot": "Note: cloud plans include hosted storage and multi-device viewing; Hawkeye is self-hosted software for users with hardware who value data ownership. 30-day full-feature trial available.",
+      "f-tag": "Activation", "f-title": "Four offline steps",
+      "f-sub": "No activation server needed: the license is bound to this machine, written into the binary offline — ready to run on delivery.",
+      "s1-t": "Pay & order", "s1-b": "Pick a tier and transfer payment (transparent, no platform cut; payment method on request — note the tier for reconciliation).",
+      "s2-t": "Generate request file", "s2-b": "Run hawkeye-activate request on the target machine and send us the generated activation.req file.",
+      "s3-t": "License signed & embedded", "s3-b": "We sign from the request file and embed the license into the binary — no recompilation (within 24h of payment).",
+      "s4-t": "Delivered & running", "s4-b": "Receive the licensed binary and run it — no license configuration required.",
+      "q-tag": "FAQ", "q-title": "Frequently asked questions",
+      "g-tag": "Community", "g-title": "Join the community",
+      "g-sub": "QQ group 257924005: version updates, known issues, patch announcements and technical help are posted there. Free exchange and mutual help; deep support is billed at the published rates.",
+      "q1-t": "Is it a subscription? Will prices go up?", "q1-b": "Not for Personal — ¥399 buys a perpetual license with 1 year of updates and ticket support; continue getting new versions with the optional ¥99/year update subscription, and the version you have keeps working if you stop. Business editions are yearly subscriptions (license + updates + support bundled; media service pauses automatically at expiry — data untouched, resumes on renewal); procurement-driven buyers can choose perpetual licensing instead. Prices are public — transparent money only.",
+      "q2-t": "What if I need more channels later?", "q2-b": "Personal covers up to 16 channels / 2 nodes. Beyond that is business territory — upgrade to Business Starter (up to 64 channels / 4 nodes); 50% of your Personal payment counts toward the first business year. Data and config stay untouched.",
+      "q3-t": "Does the license break on new hardware?", "q3-b": "The license is bound to the machine environment at installation. After a machine change or reinstall, generate a new request file and send it back for re-issue — free up to 3 times a year; natural device failure replacement is free too. Your data is untouched and access resumes after re-issue.",
+      "q4-t": "Where do recordings and AI data live?", "q4-b": "All local. Recordings are open MP4 segments, events and indexes in SQLite. You own everything and can export anytime.",
+      "q5-t": "Is there technical support?", "q5-b": "Docs + ticket support are included (Personal: 48h response). Hands-off users can add Personal Care (¥699/year, limited slots, includes remote assist and done-for-you upgrades); businesses can add Priority Support (¥9,000/year, 2-hour response on weekdays).",
+      "q6-t": "I'm a reseller / hardware vendor. How do we partner?", "q6-b": "We welcome NAS/drive/appliance resellers and integrators for referral and distribution programs (transparent commission and rebates, deal registration with price protection); OEM/white-label is quoted case by case. Email 445052471@qq.com or WeChat 445052471.",
+      "foot": "Hawkeye · Lightweight video surveillance · Transparent pricing, your data stays yours"
+    }
+  };
+
+  // ---- 主题：单按钮循环 light → dark → system，localStorage 持久化（与主页共享键） ----
+  var themeKey = "hawkeye-theme";
+  var sysDark = window.matchMedia("(prefers-color-scheme: dark)");
+  var THEME_SEQ = ["light", "dark", "system"];
+  var THEME_LABEL = { light: "主题：亮色", dark: "主题：暗色", system: "主题：跟随系统" };
+  var THEME_ICONS = {
+    light: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>',
+    dark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+    system: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'
+  };
+  function resolveTheme(t) {
+    return t === "system" ? (sysDark.matches ? "dark" : "light") : t;
+  }
+  function applyTheme(t) {
+    document.body.setAttribute("data-theme", t);
+    document.documentElement.style.colorScheme = resolveTheme(t);
+    var icon = document.getElementById("thIcon");
+    if (icon) icon.innerHTML = THEME_ICONS[t] || "";
+    var btn = document.getElementById("thToggle");
+    if (btn) btn.title = THEME_LABEL[t] || "主题";
+  }
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(themeKey); } catch (e) {}
+  applyTheme(savedTheme || "system");
+  sysDark.addEventListener("change", function () {
+    var t = null;
+    try { t = localStorage.getItem(themeKey); } catch (e) {}
+    if (!t || t === "system") applyTheme("system");
+  });
+  document.getElementById("thToggle").addEventListener("click", function () {
+    var cur = document.body.getAttribute("data-theme");
+    var next = THEME_SEQ[(THEME_SEQ.indexOf(cur) + 1) % THEME_SEQ.length];
+    try { localStorage.setItem(themeKey, next); } catch (e) {}
+    applyTheme(next);
+  });
+
+  // ---- 语言：单按钮循环 zh ↔ en，localStorage 持久化（与主页共享键） ----
+  var langKey = "hawkeye-lang";
+  var LANG_SEQ = ["zh", "en"];
+  var LANG_LABEL = { zh: "中", en: "EN" };
+  var LANG_TITLE = { zh: "语言：中文", en: "Language: English" };
+  function applyLang(lang) {
+    var dict = I18N[lang] || I18N.zh;
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+    document.title = lang === "en"
+        ? BRAND.name + " Pricing · One-time, transparent"
+        : BRAND.name + " 定价 · 明码实价";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    // 品牌化：i18n 文案中的 Hawkeye 替换为部署者品牌
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      if (el.textContent.indexOf("Hawkeye") >= 0) {
+        el.textContent = el.textContent.split("Hawkeye").join(BRAND.name);
+      }
+    });
+    // 品牌化：logo 等 [data-brand] 元素
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      el.textContent = BRAND.name;
+    });
+    var lbl = document.getElementById("langLabel");
+    if (lbl) lbl.textContent = LANG_LABEL[lang] || "中";
+    var btn = document.getElementById("langToggle");
+    if (btn) btn.title = LANG_TITLE[lang] || "语言";
+  }
+  var savedLang = null;
+  try { savedLang = localStorage.getItem(langKey); } catch (e) {}
+  applyLang(savedLang || "zh");
+  document.getElementById("langToggle").addEventListener("click", function () {
+    var cur = document.documentElement.lang === "en" ? "en" : "zh";
+    var next = LANG_SEQ[(LANG_SEQ.indexOf(cur) + 1) % LANG_SEQ.length];
+    try { localStorage.setItem(langKey, next); } catch (e) {}
+    applyLang(next);
+  });
+})();
+</script>
+</body>
+</html>

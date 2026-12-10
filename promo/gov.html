@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawkeye · 政企与机构方案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='4' fill='%231F6F6B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F2F1EC' stroke-width='2.5'/%3E%3Cpath d='M16 6v5M16 21v5M6 16h5M21 16h5' stroke='%23F2F1EC' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
+<style>
+:root{--bg:#F2F1EC;--bg2:#E9E8E1;--panel:#FAFAF7;--ink:#16292B;--ink2:#4A5C5E;--line:#C8C9BF;--brand:#1F6F6B;--ok:#2E7D5B;--sh:0 1px 0 rgba(22,41,43,.06)}
+[data-theme="dark"]{--bg:#0F1416;--bg2:#141B1D;--panel:#182023;--ink:#E4E9E7;--ink2:#9FB0AE;--line:#2C3A3C;--brand:#3FA39B;--ok:#4FAE85;--sh:0 1px 0 rgba(0,0,0,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .25s,color .25s}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px}
+.logo svg{display:block}
+.controls{margin-left:auto;display:flex;gap:8px}
+.ctl{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer;font-family:inherit}
+.ctl:hover{border-color:var(--brand)}
+.hero{padding:70px 0 54px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand);text-transform:uppercase;margin-bottom:10px}
+h1{font-size:34px;font-weight:900;margin-bottom:12px}
+.sub{color:var(--ink2);font-size:16px;max-width:700px}
+.btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:700;font-size:15px}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.pri:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.sec{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:24px;font-weight:900;margin-bottom:6px}
+.lead{color:var(--ink2);font-size:14px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sh)}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p{font-size:13.5px;color:var(--ink2)}
+.card ul{list-style:none;margin-top:8px}
+.card li{font-size:13.5px;padding:4px 0 4px 18px;position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.card.hl{border-color:var(--brand)}
+.p-big{font-size:30px;font-weight:900;margin:6px 0 2px}
+.p-big small{font-size:13px;font-weight:600;color:var(--ink2)}
+.note{margin-top:18px;padding:10px 14px;background:var(--panel);border:1px dashed var(--line);border-radius:8px;color:var(--ink2);font-size:13px}
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{padding:10px 12px;font-size:13.5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--bg2);font-weight:700}
+.tbl tr:last-child td{border-bottom:none}
+.faq{margin-top:26px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:10px;padding:0 18px}
+details summary{cursor:pointer;font-weight:600;font-size:15px;padding:13px 0}
+details p{color:var(--ink2);font-size:14px;padding-bottom:13px}
+footer{padding:42px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+footer .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:26px}.hero{padding:48px 0 36px}section{padding:36px 0}}
+.crumbs{margin-bottom:14px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.crumbs a{color:var(--brand)}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html" style="color:var(--ink)"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4" fill="var(--brand)"/><circle cx="16" cy="16" r="7" fill="none" stroke="#F2F1EC" stroke-width="2.5"/><path d="M16 6v5M16 21v5M6 16h5M21 16h5" stroke="#F2F1EC" stroke-width="2.5" stroke-linecap="round"/></svg><span data-i18n="logo">Hawkeye</span></a>
+  <a class="ctl" href="index.html" data-i18n="nav-back">← 返回选型</a><a class="ctl" href="../index.html" data-i18n="nav-home">首页</a><a class="ctl" href="../Hawkeye_产品与服务定价.html" data-i18n="nav-pricing">定价</a><span class="controls"><button class="ctl" id="themeBtn" aria-label="切换主题">🌓</button><button class="ctl" id="langBtn" aria-label="切换语言">EN</button></span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="../index.html" data-i18n="nav-home">首页</a><span>›</span><a href="index.html" data-i18n="nav-plans">按需选型</a><span>›</span><span data-i18n="crumb-self">政企采购</span></div>
+  <span class="tag" data-i18n="tag">政企方案 · 内网部署 · 买断制</span>
+  <h1 data-i18n="h1">视频不出内网，采购一次付清</h1>
+  <p class="sub" data-i18n="sub">面向需要本地化部署与一次性支出的政企与机构：摄像头接入、录像、调阅全部在自有网络内完成，授权离线验签、运行不依赖任何外部服务器；买断制授权 + 按年维保，科目清晰、账面干净。</p>
+  <div class="btns">
+    <a class="btn pri" href="#buyout" data-i18n="cta1">买断与维保条款</a>
+    <a class="btn sec" href="#faq" data-i18n="cta2">常见问题</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i18n="key-h2">为什么适合政企场景</h2>
+  <div class="grid">
+    <div class="card hl"><h3 data-i18n="k1t">数据不出内网</h3><p data-i18n="k1d">接入、分发、落盘全部在内网完成；没有云存储、没有云转发、没有账号体系，视频不经过任何第三方。</p></div>
+    <div class="card"><h3 data-i18n="k2t">运行无外联</h3><p data-i18n="k2d">授权为离线验签：在部署机上生成申请文件 → 签发 → 交付已写入授权的二进制，解压即用；运行期间不依赖外部服务器。</p></div>
+    <div class="card"><h3 data-i18n="k3t">一次性买断可入账</h3><p data-i18n="k3d">授权费一次付清，后续维保按年采购；预算科目与审批流程都简单。</p></div>
+    <div class="card"><h3 data-i18n="k4t">利旧与扩容</h3><p data-i18n="k4d">ONVIF / RTSP / GB28181 接入现有设备；单机到多节点集群按折算标准路扩容，不换平台。</p></div>
+    <div class="card"><h3 data-i18n="k5t">可列采购清单</h3><p data-i18n="k5d">部署实施、运维培训、年度巡检、优先支持均可单独列入报价单，按需组合。</p></div>
+    <div class="card"><h3 data-i18n="k6t">证据可导出</h3><p data-i18n="k6d">开放 MP4 分段 + 事件索引；按时间/事件定位后直接导出通用格式，供取证与流转。</p></div>
+  </div>
+</div></section>
+
+<section id="buyout"><div class="wrap">
+  <h2 data-i18n="buy-h2">买断与维保条款</h2>
+  <div class="grid">
+    <div class="card hl"><div class="p-big">¥9,999 <small data-i18n="b1u">起 · 一次性买断</small></div><p data-i18n="b1d">含 1 年维保；规模与档位按部署的折算标准路核定，面议确认后报价。</p></div>
+    <div class="card"><div class="p-big" data-i18n="b2u">维保 20% / 年</div><p data-i18n="b2d">按授权费计；续维保获得当年更新与工单支持，不续则停留在最后版本、无工单支持，软件继续正常运行。</p></div>
+  </div>
+  <table class="tbl"><thead><tr><th data-i18n="t1">可单独采购项</th><th data-i18n="t2">价格</th><th data-i18n="t3">内容</th></tr></thead><tbody>
+    <tr><td data-i18n="t4">部署实施</td><td data-i18n="t4d">¥3,000 / 人天 起</td><td data-i18n="t4e">容量规划、设备批量接入、网络打通、验收测试</td></tr>
+    <tr><td data-i18n="t5">运维培训</td><td data-i18n="t5d">¥3,000 / 场</td><td data-i18n="t5e">面向 IT 人员（2–3 小时，远程）</td></tr>
+    <tr><td data-i18n="t6">年度巡检</td><td data-i18n="t6d">¥3,000 / 次</td><td data-i18n="t6e">存储、节点、版本、录像完整性全量体检 + 报告</td></tr>
+  </tbody></table>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i18n="faq-h2">常见问题</h2>
+  <div class="faq">
+    <details><summary data-i18n="q1">授权管理会依赖外部服务吗？</summary><p data-i18n="q1d">不会。授权离线验签：部署机生成申请文件发回，我们签发并交付已写入授权的二进制；运行全程不联网校验、不回传数据。</p></details>
+    <details><summary data-i18n="q2">多点位、多院区怎么报价？</summary><p data-i18n="q2d">按折算标准路核定档位（1080p H.265 2Mbps = 1 标准路），多节点集群支持接入与存储分离；联系我们将按点位清单出方案与报价。</p></details>
+    <details><summary data-i18n="q3">可以先试用再走采购吗？</summary><p data-i18n="q3d">可以。提供 30 天全功能试用，在试点环境验证接入、存储、调阅与告警后再启动采购流程。</p></details>
+    <details><summary data-i18n="q4">维保到期会停止服务吗？</summary><p data-i18n="q4d">不会。买断授权长期有效；不续维保只是停留在最后版本、无工单支持，已部署系统与录像数据不受影响。</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p data-i18n="f-txt">方案咨询与报备：445052471@qq.com / 微信 445052471。提供试点环境 30 天全功能试用。</p>
+  <div class="links"><a href="index.html" data-i18n="f-back">返回方案总览</a><a href="../Hawkeye_产品与服务定价.html" data-i18n="f-pricing">完整定价</a><a href="../Hawkeye_部署硬件要求.html" data-i18n="f-hw">硬件要求</a></div>
+</div></footer>
+
+<script>
+const I18N={
+zh:{logo:"Hawkeye",nav-back:"← 返回选型",nav-plans:"按需选型",nav-home:"首页",nav-pricing:"定价",crumb-self:"政企采购",tag:"政企方案 · 内网部署 · 买断制",h1:"视频不出内网，采购一次付清",sub:"面向需要本地化部署与一次性支出的政企与机构：摄像头接入、录像、调阅全部在自有网络内完成，授权离线验签、运行不依赖任何外部服务器；买断制授权 + 按年维保，科目清晰、账面干净。",cta1:"买断与维保条款",cta2:"常见问题","key-h2":"为什么适合政企场景",k1t:"数据不出内网",k1d:"接入、分发、落盘全部在内网完成；没有云存储、没有云转发、没有账号体系，视频不经过任何第三方。",k2t:"运行无外联",k2d:"授权为离线验签：在部署机上生成申请文件 → 签发 → 交付已写入授权的二进制，解压即用；运行期间不依赖外部服务器。",k3t:"一次性买断可入账",k3d:"授权费一次付清，后续维保按年采购；预算科目与审批流程都简单。",k4t:"利旧与扩容",k4d:"ONVIF / RTSP / GB28181 接入现有设备；单机到多节点集群按折算标准路扩容，不换平台。",k5t:"可列采购清单",k5d:"部署实施、运维培训、年度巡检、优先支持均可单独列入报价单，按需组合。",k6t:"证据可导出",k6d:"开放 MP4 分段 + 事件索引；按时间/事件定位后直接导出通用格式，供取证与流转。","buy-h2":"买断与维保条款",b1u:"起 · 一次性买断",b1d:"含 1 年维保；规模与档位按部署的折算标准路核定，面议确认后报价。",b2u:"维保 20% / 年",b2d:"按授权费计；续维保获得当年更新与工单支持，不续则停留在最后版本、无工单支持，软件继续正常运行。",t1:"可单独采购项",t2:"价格",t3:"内容",t4:"部署实施",t4d:"¥3,000 / 人天 起",t4e:"容量规划、设备批量接入、网络打通、验收测试",t5:"运维培训",t5d:"¥3,000 / 场",t5e:"面向 IT 人员（2–3 小时，远程）",t6:"年度巡检",t6d:"¥3,000 / 次",t6e:"存储、节点、版本、录像完整性全量体检 + 报告","faq-h2":"常见问题",q1:"授权管理会依赖外部服务吗？",q1d:"不会。授权离线验签：部署机生成申请文件发回，我们签发并交付已写入授权的二进制；运行全程不联网校验、不回传数据。",q2:"多点位、多院区怎么报价？",q2d:"按折算标准路核定档位（1080p H.265 2Mbps = 1 标准路），多节点集群支持接入与存储分离；联系我们将按点位清单出方案与报价。",q3:"可以先试用再走采购吗？",q3d:"可以。提供 30 天全功能试用，在试点环境验证接入、存储、调阅与告警后再启动采购流程。",q4:"维保到期会停止服务吗？",q4d:"不会。买断授权长期有效；不续维保只是停留在最后版本、无工单支持，已部署系统与录像数据不受影响。","f-txt":"方案咨询与报备：445052471@qq.com / 微信 445052471。提供试点环境 30 天全功能试用。","f-back":"返回方案总览","f-pricing":"完整定价","f-hw":"硬件要求"},
+en:{logo:"Hawkeye",nav-back:"← Back to plans",nav-plans:"Plans",nav-home:"Home",nav-pricing:"Pricing",crumb-self:"Government",tag:"GOV & INSTITUTIONS · ON-PREMISE · BUYOUT",h1:"Video never leaves your intranet; procurement pays once",sub:"For government and institutional buyers needing on-premise deployment and one-time expenditure: camera access, recording and review all run inside your own network; licenses verify offline and the system depends on no external server. Buyout license plus annual maintenance — clean budget lines.",cta1:"Buyout & maintenance terms",cta2:"FAQ","key-h2":"Why it fits institutional settings",k1t:"Data stays inside the intranet",k1d:"Access, distribution and recording happen entirely on your network; no cloud storage, no cloud relay, no account system — video never touches a third party.",k2t:"No phone-home operation",k2d:"Licenses verify offline: generate a request file on the deployment machine → we issue it → you receive a binary with the license written in. No external server during operation.",k3t:"One-time buyout for procurement",k3d:"License fee paid once; maintenance purchased annually. Clean budget items and simple approval flows.",k4t:"Reuse & scale",k4d:"ONVIF / RTSP / GB28181 onboarding of existing equipment; scale from one box to multi-node clusters in converted standard channels — no platform switch.",k5t:"Itemizable procurement",k5d:"Deployment, training, annual inspection and priority support can each appear on your quote sheet, combined as needed.",k6t:"Exportable evidence",k6d:"Open MP4 segments and an event index; locate by time or event and export universal formats for forensic use.","buy-h2":"Buyout & maintenance terms",b1u:"from · one-time buyout",b1d:"Includes 1 year of maintenance; scale and tier are confirmed by converted standard channels, quoted after consultation.",b2u:"Maintenance 20% / year",b2d:"Calculated on the license fee; renewal brings that year's updates and ticket support. Without renewal the software stays on its final version without ticket support — and keeps running normally.",t1:"Separately purchasable items",t2:"Price",t3:"Scope",t4:"Deployment",t4d:"from ¥3,000 / person-day",t4e:"Capacity planning, batch device onboarding, network integration, acceptance testing",t5:"Ops training",t5d:"¥3,000 / session",t5e:"For IT staff (2–3 hours, remote)",t6:"Annual inspection",t6d:"¥3,000 / visit",t6e:"Full audit of storage, nodes, versions and recording integrity + report","faq-h2":"FAQ",q1:"Does license management depend on external services?",q1d:"No. Licenses verify offline: the deployment machine generates a request file and sends it back; we issue and deliver a binary with the license embedded. No online verification, no data callbacks.",q2:"How are multi-site estates quoted?",q2d:"Tiers are set by converted standard channels (1080p H.265 at 2 Mbps = 1), with multi-node clusters separating access and storage. Send us your site inventory for a plan and quote.",q3:"Can we pilot before procurement?",q3d:"Yes. A 30-day full-feature trial lets you validate access, storage, review and alerts in a pilot environment before starting the procurement process.",q4:"Does service stop when maintenance expires?",q4d:"No. The buyout license is long-term valid; without maintenance renewal you simply stay on the final version without ticket support — deployed systems and recordings are unaffected.","f-txt":"Solution inquiries & project registration: 445052471@qq.com / WeChat 445052471. 30-day full-feature trial for pilot environments.","f-back":"Back to all plans","f-pricing":"Full pricing","f-hw":"Hardware requirements"}
+};
+const THEME_KEY="he-theme",LANG_KEY="he-lang";
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);localStorage.setItem(THEME_KEY,t)}
+function applyLang(l){document.documentElement.lang=l==="en"?"en":"zh-CN";document.querySelectorAll("[data-i18n]").forEach(el=>{const v=I18N[l][el.getAttribute("data-i18n")];if(v!=null)el.textContent=v});localStorage.setItem(LANG_KEY,l);document.getElementById("langBtn").textContent=l==="zh"?"EN":"中"}
+document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+document.getElementById("langBtn").onclick=()=>applyLang(document.documentElement.lang==="en"?"zh":"en");
+applyTheme(localStorage.getItem(THEME_KEY)||"light");applyLang(localStorage.getItem(LANG_KEY)||"zh");
+</script>
+</body>
+</html>
