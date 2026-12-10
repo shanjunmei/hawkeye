@@ -56,6 +56,7 @@ footer{padding:42px 0;border-top:1px solid var(--line);color:var(--ink2);font-si
 footer .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:26px}.hero{padding:48px 0 36px}section{padding:36px 0}}
 .crumbs{margin-bottom:14px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.crumbs a{color:var(--brand)}</style>
+<link rel="stylesheet" href="../assets/hawkeye-contact.css">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -125,6 +126,62 @@ footer .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<!-- Hawkeye 联系与试用申请（公共组件：样式 assets/hawkeye-contact.css，交互 assets/hawkeye-contact.js） -->
+<section class="he-cta" id="trial">
+  <div class="he-cta-inner">
+    <div class="he-cta-copy">
+      <p class="he-cta-eyebrow" data-he="eyebrow">30 天全功能试用</p>
+      <h2 data-he="title">先在你自己的机器上跑一遍，再决定买不买</h2>
+      <p class="he-cta-desc" data-he="desc">个人版 ¥399 买断，≤16 路，不含硬件。试用授权功能无限制；到期后媒体服务自动暂停，已有录像与配置不受影响，购买后原地恢复。</p>
+      <p class="he-cta-meta" data-he="meta">邮箱 445052471@qq.com · 微信 445052471</p>
+    </div>
+    <div class="he-cta-actions">
+      <button type="button" class="he-btn he-btn-primary" data-he-open data-he="cta">申请试用</button>
+      <a class="he-btn he-btn-ghost" href="mailto:445052471@qq.com?subject=Hawkeye%20%E8%AF%95%E7%94%A8%E7%94%B3%E8%AF%B7" data-he="cta2">直接发邮件</a>
+    </div>
+  </div>
+</section>
+<div class="he-modal" id="heModal" hidden>
+  <div class="he-modal-mask" data-he-close></div>
+  <div class="he-modal-box" role="dialog" aria-modal="true" aria-labelledby="heModalTitle">
+    <button type="button" class="he-modal-x" data-he-close aria-label="关闭">×</button>
+    <h3 id="heModalTitle" data-he="mTitle">试用申请</h3>
+    <p class="he-modal-hint" data-he="mHint">填完点「生成申请」，会得到一段可直接发送的文本：复制给微信，或一键转成邮件。</p>
+    <form id="heForm" novalidate>
+      <label class="he-field"><span data-he="fName">怎么称呼</span><input name="name" maxlength="30" required placeholder="张工 / 王老板"></label>
+      <label class="he-field"><span data-he="fScene">使用场景</span>
+        <select name="scene">
+          <option value="家庭多摄像头">家庭多摄像头</option>
+          <option value="NAS / 自托管">NAS / 自托管</option>
+          <option value="小微商户">小微商户</option>
+          <option value="连锁 / 企业">连锁 / 企业</option>
+          <option value="政企 / 机构">政企 / 机构</option>
+          <option value="渠道 / 集成商">渠道 / 集成商</option>
+        </select>
+      </label>
+      <label class="he-field"><span data-he="fCh">摄像头路数</span>
+        <select name="channels">
+          <option>1–4 路</option><option>5–16 路</option><option>17–64 路</option><option>64 路以上</option>
+        </select>
+      </label>
+      <label class="he-field"><span data-he="fContact">联系方式</span><input name="contact" maxlength="60" required placeholder="微信号或邮箱"></label>
+      <label class="he-field"><span data-he="fNote">补充说明（可选）</span><textarea name="note" rows="3" maxlength="300" placeholder="现有设备、是否已有服务器或 NAS、想要的功能"></textarea></label>
+      <div class="he-modal-actions">
+        <button type="submit" class="he-btn he-btn-primary" data-he="mSubmit">生成申请</button>
+        <button type="button" class="he-btn he-btn-ghost" data-he-close data-he="mCancel">取消</button>
+      </div>
+    </form>
+    <div class="he-result" id="heResult" hidden>
+      <p class="he-result-hint" data-he="rHint">把下面这段复制发给微信 445052471，或点「用邮件发送」。</p>
+      <pre id="heResultText"></pre>
+      <div class="he-modal-actions">
+        <button type="button" class="he-btn he-btn-primary" data-he-copy data-he="rCopy">复制</button>
+        <a class="he-btn he-btn-ghost" id="heMail" href="#" data-he="rMail">用邮件发送</a>
+      </div>
+      <p class="he-result-note" data-he="rNote">我们会在 1 个工作日内回复，附安装包、部署清单和激活说明。激活需在运行机生成申请文件后发回签发。</p>
+    </div>
+  </div>
+</div>
 <footer><div class="wrap">
   <p data-i18n="f-txt">试用申请与技术讨论：445052471@qq.com / 微信 445052471。30 天全功能试用，功能无限制。</p>
   <div class="links"><a href="index.html" data-i18n="f-back">返回方案总览</a><a href="../Hawkeye_产品与服务定价.html" data-i18n="f-pricing">完整定价</a><a href="../Hawkeye_部署硬件要求.html" data-i18n="f-hw">硬件要求</a></div>
@@ -142,5 +199,6 @@ document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElem
 document.getElementById("langBtn").onclick=()=>applyLang(document.documentElement.lang==="en"?"zh":"en");
 applyTheme(localStorage.getItem(THEME_KEY)||"light");applyLang(localStorage.getItem(LANG_KEY)||"zh");
 </script>
+<script src="../assets/hawkeye-contact.js" defer></script>
 </body>
 </html>
