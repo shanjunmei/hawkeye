@@ -50,7 +50,6 @@ footer{padding:42px 0;border-top:1px solid var(--line);color:var(--ink2);font-si
 footer .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:26px}.hero{padding:48px 0 36px}section{padding:36px 0}}
 .crumbs{margin-bottom:14px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.crumbs a{color:var(--brand)}</style>
-<link rel="stylesheet" href="../assets/hawkeye-contact.css">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -116,83 +115,6 @@ footer .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
   <p style="margin-top:14px;font-size:16px;font-weight:700">445052471@qq.com · 微信 445052471</p>
 </div></section>
 
-<!-- Hawkeye 联系与试用申请（公共组件：样式 assets/hawkeye-contact.css，交互 assets/hawkeye-contact.js） -->
-<section class="he-cta" id="trial">
-  <div class="he-cta-inner">
-    <div class="he-cta-copy">
-      <p class="he-cta-eyebrow" data-he="eyebrow">30 天全功能试用</p>
-      <h2 data-he="title">先在你自己的机器上跑一遍，再决定买不买</h2>
-      <p class="he-cta-desc" data-he="desc">个人版 ¥399 买断，≤16 路，不含硬件。试用授权功能无限制；到期后媒体服务自动暂停，已有录像与配置不受影响，购买后原地恢复。</p>
-      <p class="he-cta-meta" data-he="meta">邮箱 445052471@qq.com · 微信 445052471</p>
-    </div>
-    <div class="he-cta-actions">
-      <button type="button" class="he-btn he-btn-primary" data-he-open data-he="cta">申请试用</button>
-      <a class="he-btn he-btn-ghost" href="mailto:445052471@qq.com?subject=Hawkeye%20%E8%AF%95%E7%94%A8%E7%94%B3%E8%AF%B7" data-he="cta2">直接发邮件</a>
-    </div>
-  </div>
-</section>
-<div class="he-modal" id="heModal" hidden>
-  <div class="he-modal-mask" data-he-close></div>
-  <div class="he-modal-box" role="dialog" aria-modal="true" aria-labelledby="heModalTitle">
-    <button type="button" class="he-modal-x" data-he-close data-he-aria="mClose" aria-label="关闭">×</button>
-    <h3 id="heModalTitle" data-he="mTitle">试用申请</h3>
-    <p class="he-modal-hint" data-he="mHint">填完点「生成申请」，会生成一段文本，复制给微信或转成邮件即可发送。</p>
-    <form id="heForm" novalidate>
-      <label class="he-field"><span data-he="fName">怎么称呼</span><input name="name" maxlength="30" required data-he-ph="phName" placeholder="张工 / 王老板"></label>
-      <div class="he-field"><span id="heSceneLabel" data-he="fScene">使用场景</span>
-        <div class="he-select" data-he-select="scene">
-          <button type="button" class="he-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="heSceneLabel">
-            <span class="he-select-label">先了解，还没定</span><i class="he-select-caret" aria-hidden="true"></i>
-          </button>
-          <ul class="he-select-list" role="listbox" aria-labelledby="heSceneLabel" hidden>
-            <li role="option" data-value="先了解" data-en="Just exploring" aria-selected="true">先了解，还没定</li>
-            <li role="option" data-value="家庭多摄像头" data-en="Home, several cameras">家庭多摄像头</li>
-            <li role="option" data-value="NAS / 自托管" data-en="NAS / self-hosted">NAS / 自托管</li>
-            <li role="option" data-value="小微商户（单店）" data-en="Small shop (one site)">小微商户（单店）</li>
-            <li role="option" data-value="连锁 / 企业（多店）" data-en="Chain / business (multi-site)">连锁 / 企业（多店）</li>
-            <li role="option" data-value="政企 / 机构" data-en="Government / institution">政企 / 机构</li>
-            <li role="option" data-value="渠道 / 集成商" data-en="Channel / integrator">渠道 / 集成商</li>
-          </ul>
-          <input type="hidden" name="scene" value="先了解">
-        </div>
-      </div>
-      <div class="he-field"><span id="heChLabel" data-he="fCh">摄像头路数</span>
-        <div class="he-select" data-he-select="channels">
-          <button type="button" class="he-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="heChLabel">
-            <span class="he-select-label">还没有摄像头</span><i class="he-select-caret" aria-hidden="true"></i>
-          </button>
-          <ul class="he-select-list" role="listbox" aria-labelledby="heChLabel" hidden>
-            <li role="option" data-value="还没有摄像头" data-en="No cameras yet" aria-selected="true">还没有摄像头</li>
-            <li role="option" data-value="1–4 路" data-en="1–4 channels">1–4 路</li>
-            <li role="option" data-value="5–16 路" data-en="5–16 channels">5–16 路</li>
-            <li role="option" data-value="17–64 路" data-en="17–64 channels">17–64 路</li>
-            <li role="option" data-value="64 路以上" data-en="64+ channels">64 路以上</li>
-          </ul>
-          <input type="hidden" name="channels" value="还没有摄像头">
-        </div>
-      </div>
-      <div class="he-field"><label for="heContact" data-he="fContact">联系方式</label>
-        <input id="heContact" name="contact" maxlength="60" required autocomplete="off" data-he-ph="phContact" placeholder="微信号或邮箱">
-        <em class="he-tip" data-he="fTip">只用于回复这次申请，不进群发名单，也不会转给第三方。</em>
-      </div>
-      <div class="he-field"><label for="heNote" data-he="fNote">补充说明（可选）</label>
-        <textarea id="heNote" name="note" rows="3" maxlength="300" data-he-ph="phNote" placeholder="现有摄像头品牌、有没有服务器或 NAS、想解决什么问题"></textarea>
-      </div>
-      <div class="he-modal-actions">
-        <button type="submit" class="he-btn he-btn-primary" data-he="mSubmit">生成申请</button>
-        <button type="button" class="he-btn he-btn-ghost" data-he-close data-he="mCancel">取消</button>
-      </div>
-    </form>
-    <div class="he-result" id="heResult" hidden>
-      <p class="he-result-hint" data-he="rHint">把下面这段复制发给微信 445052471，或点「用邮件发送」。</p>
-      <pre id="heResultText"></pre>
-      <div class="he-modal-actions">
-        <button type="button" class="he-btn he-btn-primary" data-he-copy data-he="rCopy">复制</button>
-      </div>
-      <p class="he-result-note" data-he="rNote">我们会在 1 个工作日内回复，附安装包、部署清单和激活说明。激活需在运行机生成申请文件后发回签发。</p>
-    </div>
-  </div>
-</div>
 <footer><div class="wrap">
   <div class="links"><a href="index.html" data-i18n="f-back">返回方案总览</a><a href="../Hawkeye_产品与服务定价.html" data-i18n="f-pricing">完整定价</a></div>
 </div></footer>
@@ -209,6 +131,5 @@ document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElem
 document.getElementById("langBtn").onclick=()=>applyLang(document.documentElement.lang==="en"?"zh":"en");
 applyTheme(localStorage.getItem(THEME_KEY)||"light");applyLang(localStorage.getItem(LANG_KEY)||"zh");
 </script>
-<script src="../assets/hawkeye-contact.js" defer></script>
 </body>
 </html>

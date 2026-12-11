@@ -26,9 +26,8 @@ strong { color: #14202c; }
 hr { border: none; border-top: 0.7pt solid #d5dce4; margin: 12pt 0; }
 .footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.7pt solid #c4cdd8;
           color: #7a8899; font-size: 8.5pt; text-align: center; }
-.site-nav{max-width:820px;margin:0 auto 16px;padding:10px 14px;border:1px solid #c4cdd8;border-radius:8px;background:#f2f6fc;font-size:9.5pt;display:flex;gap:16px;flex-wrap:wrap}.site-nav a{color:#2456a6;font-weight:600;text-decoration:none}</style><link rel="stylesheet" href="assets/hawkeye-contact.css">
-</head><body><div class="site-nav"><a href="index.html">&larr; 返回主页</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a></div><h2>Hawkeye 部署硬件要求</h2>
-<blockquote><p><strong>对外发布版</strong> · v1.0 · 2026-12-10</p></blockquote>
+.site-nav{max-width:820px;margin:0 auto 16px;padding:10px 14px;border:1px solid #c4cdd8;border-radius:8px;background:#f2f6fc;font-size:9.5pt;display:flex;gap:16px;flex-wrap:wrap}.site-nav a{color:#2456a6;font-weight:600;text-decoration:none}</style></head><body><div class="site-nav"><a href="index.html">&larr; 返回主页</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a></div><h2>Hawkeye 部署硬件要求</h2>
+<blockquote><p><strong>对外发布版</strong> · v1.1 · 2026-12-11</p></blockquote>
 <hr>
 <h3>一、总则</h3>
 <ul><li>Hawkeye 为<strong>自部署软件</strong>：硬件由你自备，本文回答"跑好 Hawkeye 需要什么"。</li><li>Hawkeye 对视频流做接入、分发与落盘，<strong>不做实时转码</strong>——CPU 规格主要随<strong>折算标准路数</strong>和并发观看数走，存储容量随摄像头码率走。</li><li><strong>磁盘写入吞吐</strong>：写入带宽 ≈ 折算标准路数 × 2 Mbps ÷ 8（16 标准路 ≈ 4 MB/s，64 标准路 ≈ 16 MB/s，256 标准路 ≈ 64 MB/s）——中型档必须 RAID/专用存储的原因；回放与导出的并发读会进一步放大 IO。</li><li><strong>基准路（折算基准）</strong>：所有资源核算以 <strong>200W（1080p）H.265、主码流 2 Mbps</strong> 为 1 个"标准路"。分辨率与编码不同的摄像头按系数折算，档位规模一律按折算后的标准路数计：</li></ul>
@@ -38,7 +37,7 @@ hr { border: none; border-top: 0.7pt solid #d5dce4; margin: 12pt 0; }
 <h3>二、服务端规格（按部署规模）</h3>
 <table><thead><tr><th>档位</th><th>规模</th><th>CPU</th><th>内存</th><th>系统盘</th><th>录像存储</th><th>网络</th></tr></thead><tbody><tr><td>家用</td><td>≤ 16 标准路</td><td>4 核 x86（N100/J4125 级或普通桌面 4 核）</td><td>8 GB</td><td>64 GB SSD</td><td>按容量计算（第三节），1 块盘即可</td><td>千兆有线</td></tr><tr><td>小型</td><td>≤ 64 标准路</td><td>6–8 核</td><td>16 GB</td><td>128 GB SSD</td><td>2 盘起（建议 RAID1）</td><td>千兆有线</td></tr><tr><td>中型</td><td>≤ 256 标准路</td><td>16 核</td><td>32 GB</td><td>256 GB SSD</td><td>独立存储 / RAID5 起或专用存储设备</td><td>万兆或聚合千兆</td></tr><tr><td>集群</td><td>&gt; 256 标准路 / 多节点</td><td>按节点拆分（第七节）</td><td>按节点拆分</td><td>按节点拆分</td><td>存储与接入分离</td><td>节点间 ≥ 万兆</td></tr></tbody></table>
 <p>说明：</p>
-<ul><li>内存参考：基础约 0.5 GB + <strong>每标准路</strong>约 50–100 MB（按折算路数计），各档已含系统余量。</li><li>录像盘必须有线接入，不建议 USB 外接盒做主录像盘。</li><li>24×7 录像主机请使用 x86 设备或正规 NAS；ARM 开发板类设备不在支持范围。</li></ul>
+<ul><li>内存参考：基础约 0.5 GB + <strong>每标准路</strong>约 50–100 MB（按折算路数计），各档已含系统余量。档位配置按<strong>逐路实测增量外推</strong>校准（单路接入的 CPU/内存/写盘增量按 1/2/3 路递增实测后线性外推），非理论估算；实际部署请结合摄像头码率与并发观看数复核。</li><li><strong>磁盘满自动保护</strong>：软件内置水位机制——磁盘快满自动停止录像并产生告警、空间恢复后自动续录（配置水位线即可）；这是兜底措施，不能替代按第三节公式的容量规划。</li><li>录像盘必须有线接入，不建议 USB 外接盒做主录像盘。</li><li>24×7 录像主机请使用 x86 设备或正规 NAS；ARM 开发板类设备不在支持范围。</li></ul>
 <hr>
 <h3>三、存储容量计算</h3>
 <p><strong>公式</strong>：</p>
@@ -53,7 +52,7 @@ hr { border: none; border-top: 0.7pt solid #d5dce4; margin: 12pt 0; }
 <table><thead><tr><th>手段</th><th>降幅</th><th>代价</th></tr></thead><tbody><tr><td>事件录像（移动侦测触发）</td><td>通常降 70%–90%</td><td>无人时段无连续画面</td></tr><tr><td>降低主码流帧率/码率</td><td>线性下降</td><td>画质与流畅度下降</td></tr><tr><td>缩短保留天数</td><td>线性下降</td><td>可回溯窗口变短</td></tr></tbody></table>
 <hr>
 <h3>四、磁盘选型</h3>
-<ol><li><strong>必须 CMR（垂直磁记录）盘，禁止 SMR（叠瓦盘）</strong>——SMR 在持续覆写场景下会严重掉速。认准监控级或企业级盘。</li><li>选择 24×7 负载等级（NAS 盘及以上），不用桌面盘。</li><li>系统盘与录像盘物理分离；录像盘建议组建冗余（RAID1/RAID5）——<strong>单盘无冗余 = 盘坏即录像全丢</strong>。</li><li>预留 15% 以上空闲空间。</li><li>建议配 UPS：异常断电有文件系统损坏风险。</li></ol>
+<ol><li><strong>必须 CMR（垂直磁记录）盘，禁止 SMR（叠瓦盘）</strong>——SMR 在持续覆写场景下会严重掉速。认准监控级或企业级盘。</li><li>选择 24×7 负载等级（NAS 盘及以上），不用桌面盘。</li><li>系统盘与录像盘物理分离；录像盘建议组建冗余（RAID1/RAID5）——<strong>单盘无冗余 = 盘坏即录像全丢</strong>。</li><li>预留 15% 以上空闲空间。软件内置磁盘满水位保护（低于配置水位自动停录并告警、回升自动恢复），但它是兜底措施，<strong>不能替代容量规划</strong>——按第三节公式留足空间才是正解。</li><li>建议配 UPS：异常断电有文件系统损坏风险。</li></ol>
 <hr>
 <h3>五、网络与带宽</h3>
 <p><strong>上行带宽（远程观看的决定因素）</strong>：</p>
@@ -82,82 +81,4 @@ hr { border: none; border-top: 0.7pt solid #d5dce4; margin: 12pt 0; }
 <ol><li>☐ 硬件规格达到对应档位（<strong>按折算标准路核算</strong>，分辨率高的摄像头占双倍/四倍名额）</li><li>☐ 录像盘为 CMR 盘且预留 ≥ 15% 空闲</li><li>☐ 存储容量按公式核算通过</li><li>☐ 上行带宽按并发观看路数核算通过</li><li>☐ 摄像头协议/双码流/H.265 逐台确认</li><li>☐ 摄像头 NTP 时间同步配置完成</li><li>☐ UPS 到位（建议项）</li><li>☐ 远程访问形态确认：P2P 直连 / 端口映射 / 中继</li><li>☐ 操作系统在上表支持范围内</li></ol>
 <hr>
 <h3>联系方式</h3>
-<p>邮件 445052471@qq.com / 微信 445052471</p><!-- Hawkeye 联系与试用申请（公共组件：样式 assets/hawkeye-contact.css，交互 assets/hawkeye-contact.js） -->
-<section class="he-cta" id="trial">
-  <div class="he-cta-inner">
-    <div class="he-cta-copy">
-      <p class="he-cta-eyebrow" data-he="eyebrow">30 天全功能试用</p>
-      <h2 data-he="title">先在你自己的机器上跑一遍，再决定买不买</h2>
-      <p class="he-cta-desc" data-he="desc">个人版 ¥399 买断，≤16 路，不含硬件。试用授权功能无限制；到期后媒体服务自动暂停，已有录像与配置不受影响，购买后原地恢复。</p>
-      <p class="he-cta-meta" data-he="meta">邮箱 445052471@qq.com · 微信 445052471</p>
-    </div>
-    <div class="he-cta-actions">
-      <button type="button" class="he-btn he-btn-primary" data-he-open data-he="cta">申请试用</button>
-      <a class="he-btn he-btn-ghost" href="mailto:445052471@qq.com?subject=Hawkeye%20%E8%AF%95%E7%94%A8%E7%94%B3%E8%AF%B7" data-he="cta2">直接发邮件</a>
-    </div>
-  </div>
-</section>
-<div class="he-modal" id="heModal" hidden>
-  <div class="he-modal-mask" data-he-close></div>
-  <div class="he-modal-box" role="dialog" aria-modal="true" aria-labelledby="heModalTitle">
-    <button type="button" class="he-modal-x" data-he-close data-he-aria="mClose" aria-label="关闭">×</button>
-    <h3 id="heModalTitle" data-he="mTitle">试用申请</h3>
-    <p class="he-modal-hint" data-he="mHint">填完点「生成申请」，会生成一段文本，复制给微信或转成邮件即可发送。</p>
-    <form id="heForm" novalidate>
-      <label class="he-field"><span data-he="fName">怎么称呼</span><input name="name" maxlength="30" required data-he-ph="phName" placeholder="张工 / 王老板"></label>
-      <div class="he-field"><span id="heSceneLabel" data-he="fScene">使用场景</span>
-        <div class="he-select" data-he-select="scene">
-          <button type="button" class="he-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="heSceneLabel">
-            <span class="he-select-label">先了解，还没定</span><i class="he-select-caret" aria-hidden="true"></i>
-          </button>
-          <ul class="he-select-list" role="listbox" aria-labelledby="heSceneLabel" hidden>
-            <li role="option" data-value="先了解" data-en="Just exploring" aria-selected="true">先了解，还没定</li>
-            <li role="option" data-value="家庭多摄像头" data-en="Home, several cameras">家庭多摄像头</li>
-            <li role="option" data-value="NAS / 自托管" data-en="NAS / self-hosted">NAS / 自托管</li>
-            <li role="option" data-value="小微商户（单店）" data-en="Small shop (one site)">小微商户（单店）</li>
-            <li role="option" data-value="连锁 / 企业（多店）" data-en="Chain / business (multi-site)">连锁 / 企业（多店）</li>
-            <li role="option" data-value="政企 / 机构" data-en="Government / institution">政企 / 机构</li>
-            <li role="option" data-value="渠道 / 集成商" data-en="Channel / integrator">渠道 / 集成商</li>
-          </ul>
-          <input type="hidden" name="scene" value="先了解">
-        </div>
-      </div>
-      <div class="he-field"><span id="heChLabel" data-he="fCh">摄像头路数</span>
-        <div class="he-select" data-he-select="channels">
-          <button type="button" class="he-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="heChLabel">
-            <span class="he-select-label">还没有摄像头</span><i class="he-select-caret" aria-hidden="true"></i>
-          </button>
-          <ul class="he-select-list" role="listbox" aria-labelledby="heChLabel" hidden>
-            <li role="option" data-value="还没有摄像头" data-en="No cameras yet" aria-selected="true">还没有摄像头</li>
-            <li role="option" data-value="1–4 路" data-en="1–4 channels">1–4 路</li>
-            <li role="option" data-value="5–16 路" data-en="5–16 channels">5–16 路</li>
-            <li role="option" data-value="17–64 路" data-en="17–64 channels">17–64 路</li>
-            <li role="option" data-value="64 路以上" data-en="64+ channels">64 路以上</li>
-          </ul>
-          <input type="hidden" name="channels" value="还没有摄像头">
-        </div>
-      </div>
-      <div class="he-field"><label for="heContact" data-he="fContact">联系方式</label>
-        <input id="heContact" name="contact" maxlength="60" required autocomplete="off" data-he-ph="phContact" placeholder="微信号或邮箱">
-        <em class="he-tip" data-he="fTip">只用于回复这次申请，不进群发名单，也不会转给第三方。</em>
-      </div>
-      <div class="he-field"><label for="heNote" data-he="fNote">补充说明（可选）</label>
-        <textarea id="heNote" name="note" rows="3" maxlength="300" data-he-ph="phNote" placeholder="现有摄像头品牌、有没有服务器或 NAS、想解决什么问题"></textarea>
-      </div>
-      <div class="he-modal-actions">
-        <button type="submit" class="he-btn he-btn-primary" data-he="mSubmit">生成申请</button>
-        <button type="button" class="he-btn he-btn-ghost" data-he-close data-he="mCancel">取消</button>
-      </div>
-    </form>
-    <div class="he-result" id="heResult" hidden>
-      <p class="he-result-hint" data-he="rHint">把下面这段复制发给微信 445052471，或点「用邮件发送」。</p>
-      <pre id="heResultText"></pre>
-      <div class="he-modal-actions">
-        <button type="button" class="he-btn he-btn-primary" data-he-copy data-he="rCopy">复制</button>
-      </div>
-      <p class="he-result-note" data-he="rNote">我们会在 1 个工作日内回复，附安装包、部署清单和激活说明。激活需在运行机生成申请文件后发回签发。</p>
-    </div>
-  </div>
-</div>
-<div class='footer'>Hawkeye 部署硬件要求 · 版本 v1.0 · 2026-12-10 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div><script src="assets/hawkeye-contact.js" defer></script>
-</body></html>
+<p>邮件 445052471@qq.com / 微信 445052471</p><div class='footer'>Hawkeye 部署硬件要求 · 版本 v1.1 · 2026-12-11 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></body></html>
