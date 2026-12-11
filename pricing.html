@@ -4,198 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hawkeye 定价 · 明码实价</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='4' fill='%231F6F6B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F2F1EC' stroke-width='2.5'/%3E%3Cpath d='M16 6v5M16 21v5M6 16h5M21 16h5' stroke='%23F2F1EC' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E">
+<!-- 设计系统共享自 promo/style.css（主样式基准）；下方仅本页特有组件 -->
+<link rel="stylesheet" href="promo/style.css">
 <style>
-  :root {
-    --bg: #F2F1EC;
-    --bg-2: #E9E8E1;
-    --panel: #FAFAF7;
-    --ink: #16292B;
-    --ink-2: #4A5C5E;
-    --line: #C8C9BF;
-    --brand: #1F6F6B;
-    --brand-deep: #174F4D;
-    --signal: #C9702B;
-    --ok: #2E7D5B;
-    --shadow: 0 1px 0 rgba(22,41,43,.06);
-  }
-  [data-theme="dark"] {
-    --bg: #0F1416;
-    --bg-2: #141B1D;
-    --panel: #182023;
-    --ink: #E4E9E7;
-    --ink-2: #9FB0AE;
-    --line: #2C3A3C;
-    --brand: #3FA39B;
-    --brand-deep: #2C7E77;
-    --signal: #E08A4B;
-    --ok: #4FAE85;
-    --shadow: 0 1px 0 rgba(0,0,0,.35);
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-    background: var(--bg); color: var(--ink);
-    line-height: 1.7; transition: background .25s, color .25s;
-  }
-  a { color: var(--brand); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  .muted { color: var(--ink-2); }
-
-  /* ===== 顶栏（与 landing 同款） ===== */
-  header {
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .bar { display: flex; align-items: center; gap: 16px; height: 60px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
-  .logo svg { display: block; }
-  nav { display: flex; gap: 22px; margin-left: 8px; flex: 1; }
-  nav a { color: var(--ink-2); font-size: 14px; }
-  nav a:hover { color: var(--ink); }
-  .controls { display: flex; gap: 8px; align-items: center; }
-  .ctl {
-    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
-    border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer;
-    font-family: inherit; transition: border-color .15s;
-  }
-  .ctl:hover { border-color: var(--brand); }
-
-  /* ===== 通用区块 ===== */
-  section { padding: 64px 0; }
-  .tag {
-    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em;
-    color: var(--brand); text-transform: uppercase; margin-bottom: 10px;
-  }
-  h2 { font-size: 30px; font-weight: 900; margin-bottom: 10px; }
-  .sub { color: var(--ink-2); font-size: 15px; max-width: 720px; }
+  /* ---- 本页特有组件（通用设计系统见 promo/style.css） ---- */
+  .wrap { max-width: 1080px; }
+  .muted { color: var(--text-2); }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
-  .card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column;
-  }
-  .card.featured { border-color: var(--brand); }
-  .card .edition { font-weight: 700; color: var(--ink-2); font-size: 14px; }
-  .card .price { font-size: 40px; font-weight: 900; margin: 10px 0 2px; }
-  .card .price small { font-size: 14px; font-weight: 600; color: var(--ink-2); }
-  .card .desc { color: var(--ink-2); font-size: 13px; margin-bottom: 14px; }
-  .card ul { list-style: none; margin-top: 8px; }
-  .card li { font-size: 13px; padding: 5px 0 5px 20px; position: relative; color: var(--ink); }
-  .card li::before {
-    content: ""; position: absolute; left: 2px; top: 12px; width: 8px; height: 8px;
-    border-radius: 50%; background: var(--ok);
-  }
-  .ai-note {
-    margin-top: 16px; padding: 10px 14px; max-width: 760px;
-    background: var(--panel); border: 1px dashed var(--line); border-radius: 8px;
-    color: var(--ink-2); font-size: 13px;
-  }
+  .card.featured { border-color: rgba(232,163,61,.55); }
+  .card .price { font-size: 40px; font-weight: 800; color: var(--gold); margin: 10px 0 2px; }
+  .card .price small { font-size: 14px; font-weight: 600; color: var(--text-2); }
+  .card .desc { color: var(--text-2); font-size: 13px; margin-bottom: 14px; }
 
-  /* ===== 流程步骤 ===== */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
-  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .step { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
   .step .no {
-    font-size: 12px; font-weight: 700; color: var(--brand);
-    border: 1px solid var(--brand); border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: var(--gold);
+    border: 1px solid var(--gold); border-radius: 999px;
     width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
     margin-bottom: 10px;
   }
   .step h3 { font-size: 15px; margin-bottom: 6px; }
-  .step p { font-size: 13px; color: var(--ink-2); }
+  .step p { font-size: 13px; color: var(--text-2); }
 
-  /* ===== FAQ ===== */
-  .faq { max-width: 760px; margin-top: 34px; }
-  details {
-    border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
-    margin-bottom: 10px; padding: 0 18px;
-  }
-  details summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 14px 0; }
-  details p { color: var(--ink-2); font-size: 14px; padding-bottom: 14px; }
-
-  /* ===== 副表 / 白标 ===== */
-  .b2b {
-    margin-top: 40px; border: 1px dashed var(--line); border-radius: 12px;
-    background: color-mix(in srgb, var(--panel) 60%, transparent); padding: 24px 26px;
-  }
-  .b2b h3 { font-size: 18px; margin-bottom: 8px; }
-  .b2b p { font-size: 14px; color: var(--ink-2); max-width: 760px; }
-  .contact {
-    margin-top: 24px; display: inline-block; font-weight: 700;
-  }
-
-  /* ===== 免费演示提示条 ===== */
-  .demo-note {
-    margin-top: 20px; border: 1px solid var(--brand); border-radius: 10px;
-    background: color-mix(in srgb, var(--panel) 80%, var(--brand) 12%);
-    padding: 12px 16px; font-size: 14px; color: var(--ink);
-  }
-  .demo-note b { color: var(--brand); }
-
-  /* ===== 附加服务表 ===== */
   .svc { margin-top: 40px; }
   .svc table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 14px; }
-  .svc th, .svc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-  .svc th { color: var(--ink-2); font-size: 13px; font-weight: 600; }
-  .svc td.price { font-weight: 700; white-space: nowrap; color: var(--ink); }
-  .svc tr:hover td { background: color-mix(in srgb, var(--panel) 92%, var(--brand)); }
-  @media (max-width: 640px) { .svc table, .svc thead { display: block; } .svc tbody { display: block; } .svc tr { display: block; padding: 8px 0; } .svc td { display: block; border: none; padding: 2px 0; } .svc th { display: none; } }
+  .svc th, .svc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .svc th { color: var(--text-2); font-size: 13px; font-weight: 600; }
+  .svc td.price { font-weight: 700; white-space: nowrap; color: var(--gold); }
+  @media (max-width: 640px) { .svc table, .svc thead, .svc tbody, .svc tr { display: block; } .svc td { display: block; border: none; padding: 2px 0; } .svc th { display: none; } }
 
-  /* ===== TCO 对比 ===== */
   .tco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
-  .tco-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .tco-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
   .tco-card.cloud { border-color: #A14E50; }
-  .tco-card.hawk { border-color: var(--brand); }
+  .tco-card.hawk { border-color: rgba(232,163,61,.55); }
   .tco-card h3 { font-size: 16px; margin-bottom: 10px; }
-  .tco-card .num { font-size: 26px; font-weight: 900; }
-  .tco-card.cloud .num { color: #A14E50; }
-  .tco-card.hawk .num { color: var(--brand); }
+  .tco-card .num { font-size: 26px; font-weight: 800; }
+  .tco-card.cloud .num { color: #F87171; }
+  body[data-theme="light"] .tco-card.cloud .num { color: #B04A4A; }
+  .tco-card.hawk .num { color: var(--gold); }
   .tco-card ul { list-style: none; margin-top: 10px; }
-  .tco-card li { font-size: 13px; color: var(--ink-2); padding: 3px 0 3px 18px; position: relative; }
-  .tco-card li::before { content: "·"; position: absolute; left: 4px; font-weight: 900; }
-  .tco-foot { margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+  .tco-card li { font-size: 13px; color: var(--text-2); padding: 3px 0 3px 18px; position: relative; }
+  .tco-card li::before { content: "·"; position: absolute; left: 4px; font-weight: 900; color: var(--gold); }
+  .tco-foot { margin-top: 12px; font-size: 12px; color: var(--text-2); }
   @media (max-width: 760px) { .tco-grid { grid-template-columns: 1fr; } }
 
-  footer {
-    border-top: 1px solid var(--line); padding: 30px 0 40px; text-align: center;
-    color: var(--ink-2); font-size: 13px;
-  }
+  .b2b { margin-top: 40px; border: 1px dashed var(--border); border-radius: 12px; background: var(--bg-elev); padding: 24px 26px; }
+  .b2b h3 { font-size: 18px; margin-bottom: 8px; }
+  .b2b p { font-size: 14px; color: var(--text-2); max-width: 760px; }
+  .contact { margin-top: 24px; display: inline-block; font-weight: 700; color: var(--gold); }
 
-  @media (max-width: 860px) {
-    .grid3 { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    nav { display: none; }
-  }
+  .demo-note { margin-top: 20px; border: 1px solid rgba(232,163,61,.35); border-radius: 12px; background: var(--gold-soft); padding: 12px 16px; font-size: 14px; }
+  .demo-note b { color: var(--gold); }
+  .ai-note { margin-top: 16px; padding: 12px 16px; max-width: 760px; background: var(--bg-elev); border: 1px dashed var(--border); border-radius: 10px; color: var(--text-2); font-size: 13px; }
+  .ai-note b { color: var(--text); }
+
+  .faq { max-width: 760px; margin-top: 34px; }
+
+  footer { text-align: center; padding: 34px 0 40px; }
+
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="index.html">
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="4" fill="var(--brand)"/>
-        <circle cx="16" cy="16" r="7" fill="none" stroke="var(--bg)" stroke-width="2.5"/>
-        <path d="M16 6v5M16 21v5M6 16h5M21 16h5" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <span data-brand>Hawkeye</span>
-    </a>
-    <nav>
-      <a href="#price" data-i18n="nav-price">明码价格</a>
-      <a href="#flow" data-i18n="nav-flow">激活流程</a>
-      <a href="#faq" data-i18n="nav-faq">常见问题</a>
-      <a href="index.html#deploy" data-i18n="nav-home">返回主页</a><a href="promo/index.html" data-i18n="nav-plans">按需选型</a>
-    </nav>
-    <div class="controls">
-      <button class="ctl" id="langToggle" title="语言：中文"><span id="langLabel">中</span></button>
-      <button class="ctl" id="thToggle" title="主题"><span id="thIcon"></span></button>
-    </div>
+<nav><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span data-brand>Hawkeye</span>
+  </a>
+  <div class="nav-links">
+    <a href="#price" data-i18n="nav-price">明码价格</a>
+    <a href="#flow" data-i18n="nav-flow">激活流程</a>
+    <a href="#faq" data-i18n="nav-faq">常见问题</a>
+    <a href="index.html#deploy" data-i18n="nav-home">返回主页</a><a href="promo/index.html" data-i18n="nav-plans">按需选型</a>
   </div>
-</header>
+  <div class="nav-ctl">
+    <button class="ctl" id="langToggle" title="语言：中文"><span id="langLabel">中</span></button>
+    <button class="ctl" id="thToggle" title="主题"><span id="thIcon"></span></button>
+  </div>
+</div></nav>
 
 <!-- 价格 -->
 <section id="price">
@@ -496,44 +386,26 @@
     }
   };
 
-  // ---- 主题：单按钮循环 light → dark → system，localStorage 持久化（与主页共享键） ----
-  var themeKey = "hawkeye-theme";
-  var sysDark = window.matchMedia("(prefers-color-scheme: dark)");
-  var THEME_SEQ = ["light", "dark", "system"];
-  var THEME_LABEL = { light: "主题：亮色", dark: "主题：暗色", system: "主题：跟随系统" };
-  var THEME_ICONS = {
-    light: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>',
-    dark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-    system: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'
-  };
-  function resolveTheme(t) {
-    return t === "system" ? (sysDark.matches ? "dark" : "light") : t;
-  }
+  // ---- 主题：dark/light 两态，与主站共享 he-theme（默认暗色） ----
+  var themeKey = "he-theme";
   function applyTheme(t) {
     document.body.setAttribute("data-theme", t);
-    document.documentElement.style.colorScheme = resolveTheme(t);
     var icon = document.getElementById("thIcon");
-    if (icon) icon.innerHTML = THEME_ICONS[t] || "";
+    if (icon) icon.innerHTML = t === "light" ? "☀️" : "🌙";
     var btn = document.getElementById("thToggle");
-    if (btn) btn.title = THEME_LABEL[t] || "主题";
+    if (btn) btn.title = t === "light" ? "主题：亮色" : "主题：暗色";
   }
   var savedTheme = null;
   try { savedTheme = localStorage.getItem(themeKey); } catch (e) {}
-  applyTheme(savedTheme || "system");
-  sysDark.addEventListener("change", function () {
-    var t = null;
-    try { t = localStorage.getItem(themeKey); } catch (e) {}
-    if (!t || t === "system") applyTheme("system");
-  });
+  applyTheme(savedTheme === "light" ? "light" : "dark");
   document.getElementById("thToggle").addEventListener("click", function () {
-    var cur = document.body.getAttribute("data-theme");
-    var next = THEME_SEQ[(THEME_SEQ.indexOf(cur) + 1) % THEME_SEQ.length];
+    var next = document.body.getAttribute("data-theme") === "light" ? "dark" : "light";
     try { localStorage.setItem(themeKey, next); } catch (e) {}
     applyTheme(next);
   });
 
   // ---- 语言：单按钮循环 zh ↔ en，localStorage 持久化（与主页共享键） ----
-  var langKey = "hawkeye-lang";
+  var langKey = "he-lang";
   var LANG_SEQ = ["zh", "en"];
   var LANG_LABEL = { zh: "中", en: "EN" };
   var LANG_TITLE = { zh: "语言：中文", en: "Language: English" };
