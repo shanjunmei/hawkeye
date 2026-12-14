@@ -26,8 +26,8 @@ strong { color: #1E2430; }
 hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
 .footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.7pt solid #d8d2c4;
           color: #8a8375; font-size: 8.5pt; text-align: center; }
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E"><link rel="stylesheet" href="promo/style.css"><style>body{background:#0C0E12}.paper{max-width:860px;margin:24px auto 48px;background:#FBFAF6;color:#2a2620;border-radius:14px;padding:40px 48px;box-shadow:0 24px 60px rgba(0,0,0,.4)}@media(max-width:720px){.paper{margin:0;border-radius:0;padding:22px 18px}}</style></head><body><nav><div class="nav-inner"><a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署硬件要求_v1.1_2026-12-11.pdf">下载 PDF</a><a href="index.html">首页</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a class="nav-cta" href="mailto:445052471@qq.com">联系我们</a></div></div></nav><div class="paper"><h2>Hawkeye 部署硬件要求</h2>
-<blockquote><p><strong>对外发布版</strong> · v1.1 · 2026-12-11</p></blockquote>
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E"><link rel="stylesheet" href="promo/style.css"><style>body{background:#0C0E12}.paper{max-width:860px;margin:24px auto 48px;background:#FBFAF6;color:#2a2620;border-radius:14px;padding:40px 48px;box-shadow:0 24px 60px rgba(0,0,0,.4)}@media(max-width:720px){.paper{margin:0;border-radius:0;padding:22px 18px}}</style></head><body><nav><div class="nav-inner"><a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署硬件要求_v1.2_2026-12-14.pdf">下载 PDF</a><a href="index.html">首页</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a class="nav-cta" href="mailto:445052471@qq.com">联系我们</a></div></div></nav><div class="paper"><h2>Hawkeye 部署硬件要求</h2>
+<blockquote><p><strong>对外发布版</strong> · v1.2 · 2026-12-14</p></blockquote>
 <hr>
 <h3>一、总则</h3>
 <ul><li>Hawkeye 为<strong>自部署软件</strong>：硬件由你自备，本文回答"跑好 Hawkeye 需要什么"。</li><li>Hawkeye 对视频流做接入、分发与落盘，<strong>不做实时转码</strong>——CPU 规格主要随<strong>折算标准路数</strong>和并发观看数走，存储容量随摄像头码率走。</li><li><strong>磁盘写入吞吐</strong>：写入带宽 ≈ 折算标准路数 × 2 Mbps ÷ 8（16 标准路 ≈ 4 MB/s，64 标准路 ≈ 16 MB/s，256 标准路 ≈ 64 MB/s）——中型档必须 RAID/专用存储的原因；回放与导出的并发读会进一步放大 IO。</li><li><strong>基准路（折算基准）</strong>：所有资源核算以 <strong>200W（1080p）H.265、主码流 2 Mbps</strong> 为 1 个"标准路"。分辨率与编码不同的摄像头按系数折算，档位规模一律按折算后的标准路数计：</li></ul>
@@ -52,7 +52,7 @@ hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
 <table><thead><tr><th>手段</th><th>降幅</th><th>代价</th></tr></thead><tbody><tr><td>事件录像（移动侦测触发）</td><td>通常降 70%–90%</td><td>无人时段无连续画面</td></tr><tr><td>降低主码流帧率/码率</td><td>线性下降</td><td>画质与流畅度下降</td></tr><tr><td>缩短保留天数</td><td>线性下降</td><td>可回溯窗口变短</td></tr></tbody></table>
 <hr>
 <h3>四、磁盘选型</h3>
-<ol><li><strong>必须 CMR（垂直磁记录）盘，禁止 SMR（叠瓦盘）</strong>——SMR 在持续覆写场景下会严重掉速。认准监控级或企业级盘。</li><li>选择 24×7 负载等级（NAS 盘及以上），不用桌面盘。</li><li>系统盘与录像盘物理分离；录像盘建议组建冗余（RAID1/RAID5）——<strong>单盘无冗余 = 盘坏即录像全丢</strong>。</li><li>预留 15% 以上空闲空间。软件内置磁盘满水位保护（低于配置水位自动停录并告警、回升自动恢复），但它是兜底措施，<strong>不能替代容量规划</strong>——按第三节公式留足空间才是正解。</li><li>建议配 UPS：异常断电有文件系统损坏风险。</li></ol>
+<ol><li><strong>强烈建议 CMR（垂直磁记录）盘，不建议 SMR（叠瓦盘）</strong>——SMR 在持续覆写场景下会严重掉速，建议认准监控级或企业级盘。选用 SMR 盘或桌面盘的，掉速与由此带来的录像风险由客户自行承担；我们不核验、不担保客户硬盘型号。</li><li>选择 24×7 负载等级（NAS 盘及以上），不用桌面盘。</li><li>系统盘与录像盘物理分离；录像盘建议组建冗余（RAID1/RAID5）——<strong>单盘无冗余 = 盘坏即录像全丢</strong>。</li><li>预留 15% 以上空闲空间。软件内置磁盘满水位保护（低于配置水位自动停录并告警、回升自动恢复），但它是兜底措施，<strong>不能替代容量规划</strong>——按第三节公式留足空间才是正解。</li><li>建议配 UPS：异常断电有文件系统损坏风险。</li></ol>
 <hr>
 <h3>五、网络与带宽</h3>
 <p><strong>上行带宽（远程观看的决定因素）</strong>：</p>
@@ -78,7 +78,11 @@ hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
 <table><thead><tr><th>端</th><th>最低要求</th></tr></thead><tbody><tr><td>Android App</td><td>Android 7.0+</td></tr><tr><td>iOS App</td><td>iOS 15.0+</td></tr><tr><td>Web 浏览器</td><td>Chrome / Edge 新近两个大版本；Safari 14+</td></tr><tr><td>多路监控</td><td>9 宫格以下子码流对手机无压力；16 宫格建议平板/PC</td></tr></tbody></table>
 <hr>
 <h3>十、部署前检查清单</h3>
-<ol><li>☐ 硬件规格达到对应档位（<strong>按折算标准路核算</strong>，分辨率高的摄像头占双倍/四倍名额）</li><li>☐ 录像盘为 CMR 盘且预留 ≥ 15% 空闲</li><li>☐ 存储容量按公式核算通过</li><li>☐ 上行带宽按并发观看路数核算通过</li><li>☐ 摄像头协议/双码流/H.265 逐台确认</li><li>☐ 摄像头 NTP 时间同步配置完成</li><li>☐ UPS 到位（建议项）</li><li>☐ 远程访问形态确认：P2P 直连 / 端口映射 / 中继</li><li>☐ 操作系统在上表支持范围内</li></ol>
+<p>清单分两类：<strong>开工前提（须满足）</strong> 与 <strong>选型建议（知悉自担）</strong>。选型建议不构成我方核验或担保客户硬件合格的义务；硬件由客户自备，客户可自行决定并承担后果。完整责任划分见《部署验收标准》第二节。</p>
+<p><strong>开工前提（须满足）</strong></p>
+<ol><li>☐ 操作系统在上表支持范围内</li><li>☐ 摄像头协议 / 双码流 / H.265 逐台确认，网络可达</li><li>☐ 远程访问形态确认：P2P 直连 / 端口映射 / 中继</li></ol>
+<p><strong>选型建议（知悉自担，不作合格判定）</strong></p>
+<ol><li>☐ 硬件规格达到对应档位（按折算标准路核算，分辨率高的摄像头占双倍 / 四倍名额）</li><li>☐ 录像盘建议 CMR 盘并预留 ≥ 15% 空闲</li><li>☐ 存储容量按第三节公式核算，不足将缩短保留天数</li><li>☐ 上行带宽按并发观看路数核算，不足影响远程观看</li><li>☐ 建议配 UPS、系统盘与录像盘分离、录像盘组建 RAID</li><li>☐ 建议摄像头做 NTP 时间同步，未同步影响时间轴检索准确性</li></ol>
 <hr>
 <h3>联系方式</h3>
-<p>邮件 445052471@qq.com / 微信 445052471</p><div class='footer'>Hawkeye 部署硬件要求 · 版本 v1.1 · 2026-12-11 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div></body></html>
+<p>邮件 445052471@qq.com / 微信 445052471</p><div class='footer'>Hawkeye 部署硬件要求 · 版本 v1.2 · 2026-12-14 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div></body></html>

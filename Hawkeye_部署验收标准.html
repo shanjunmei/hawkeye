@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>Hawkeye · 部署验收标准</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt;
+       line-height: 1.62; color: #2a2620; margin: 0; }
+h1 { font-size: 20pt; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 2.5pt solid #B97B1F; }
+.meta { color: #6B675E; font-size: 9pt; margin: 6pt 0 14pt; }
+h2 { font-size: 13.5pt; color: #B97B1F; margin: 16pt 0 6pt; page-break-after: avoid;
+     border-left: 4pt solid #B97B1F; padding-left: 8pt; }
+p { margin: 5pt 0; }
+blockquote { margin: 8pt 0; padding: 7pt 10pt; background: #faf4ea; border-left: 3pt solid #B97B1F;
+             color: #5a4a33; font-size: 9.5pt; border-radius: 3pt; }
+blockquote p { margin: 2pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside: auto; }
+th, td { border: 0.7pt solid #d8d2c4; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+th { background: #f7f0e0; font-weight: 700; white-space: nowrap; }
+tr { page-break-inside: avoid; }
+ul, ol { margin: 5pt 0; padding-left: 20pt; }
+li { margin: 3pt 0; }
+pre { background: #f7f5f0; border: 0.7pt solid #d8d2c4; border-radius: 4pt; padding: 8pt 10pt;
+      font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; margin: 7pt 0; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f2efe8;
+       padding: 0.5pt 3pt; border-radius: 2pt; }
+pre code { background: none; padding: 0; }
+strong { color: #1E2430; }
+hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
+.footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.7pt solid #d8d2c4;
+          color: #8a8375; font-size: 8.5pt; text-align: center; }
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E"><link rel="stylesheet" href="promo/style.css"><style>body{background:#0C0E12}.paper{max-width:860px;margin:24px auto 48px;background:#FBFAF6;color:#2a2620;border-radius:14px;padding:40px 48px;box-shadow:0 24px 60px rgba(0,0,0,.4)}@media(max-width:720px){.paper{margin:0;border-radius:0;padding:22px 18px}}</style></head><body><nav><div class="nav-inner"><a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署验收标准_v1.2_2026-12-14.pdf">下载 PDF</a><a href="index.html">首页</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a class="nav-cta" href="mailto:445052471@qq.com">联系我们</a></div></div></nav><div class="paper"><h2>Hawkeye 部署验收标准</h2>
+<blockquote><p><strong>对外发布版</strong> · v1.2 · 2026-12-14 本目录（<code>docs/public/</code>）为唯一对外发布文档来源。 适用：购买部署实施服务，或由多方联合实施的客户。软件授权与价格见《产品与服务定价》，硬件条件见《部署硬件要求》。</p></blockquote>
+<hr>
+<h3>一、三条原则</h3>
+<ol><li><strong>谁的地盘谁负责</strong>：客户 / 硬件方负责硬件与现场条件，我们负责软件配置、调试与软件侧验收指标；联合实施时施工方负责其安装部分。</li><li><strong>谁的原因谁买单</strong>：因一方原因产生的等待、返工、延期，由该方承担自身增加成本，不转嫁他方。</li><li><strong>客户不被踢皮球</strong>：多方实施时必须指定唯一对接人，验收单由多方签字或授权一方代签。</li></ol>
+<p>我们<strong>不提供硬件级施工</strong>：服务器与硬盘采购安装、布线、供电、摄像头上架、网络打通、操作系统安装，均由客户或硬件 / 施工方完成。</p>
+<hr>
+<h3>二、进场条件（客户侧 / 硬件方）</h3>
+<p>进场条件分三类：<strong>A 类为开工前提，须满足；B 类为选型建议与风险告知，客户知悉后自行决定并承担后果，不作合格判定；C 类为方案确认。</strong></p>
+<p><strong>A 类 · 开工前提（须满足）</strong></p>
+<ol><li>☐ 操作系统在支持矩阵内</li><li>☐ 摄像头协议可接入（协议 / 双码流 / H.265 逐台确认）</li><li>☐ 网络可达（软件所在主机与摄像头之间）</li></ol>
+<p><strong>B 类 · 选型建议与风险告知（客户知悉自担，不作合格判定）</strong></p>
+<ol><li>☐ 硬件规格达到对应档位（按折算标准路核算）——未达标会影响路数上限与稳定性</li><li>☐ 录像盘建议 CMR 盘并预留 ≥ 15% 空闲——使用 SMR 盘在持续覆写场景可能掉速</li><li>☐ 存储容量按公式核算——不足将缩短实际保留天数，软件内置磁盘满水位保护</li><li>☐ 上行带宽按并发观看路数核算——不足会影响远程观看</li><li>☐ 建议配 UPS、系统盘与录像盘分离、录像盘组建 RAID——异常断电或单盘故障有数据风险</li><li>☐ 摄像头 NTP 时间同步——未同步会影响时间轴检索准确性</li></ol>
+<p><strong>C 类 · 方案确认</strong></p>
+<ol><li>☐ 远程访问形态确认：P2P 直连 / 端口映射 / 中继</li></ol>
+<p><strong>进场前的双向义务</strong>：</p>
+<ul><li>我们：报价前提供本清单与《部署硬件要求》，协助远程预检；发现 A 类不满足或 B 类存在风险时<strong>书面</strong>告知。未尽告知义务而空跑，成本由我们承担。</li><li>客户 / 硬件方：确认已收到并理解本清单及《部署硬件要求》，签署《进场条件确认单》；<strong>B 类条件由客户自行决定，我们不核验、不担保客户硬件合格</strong>。A 类已知悉不满足仍要求进场的，等待与返工不计入我们人天。</li></ul>
+<hr>
+<h3>三、人天计价边界</h3>
+<p><strong>计入我们人天</strong>：软件安装配置、通道接入与码流调试、录像策略与回放验证、远程访问配置、权限与告警配置、验收测试与交付说明。</p>
+<p><strong>不计入我们人天</strong>（客户已知悉且书面确认）：客户侧硬件 / 网络 / 摄像头条件未就绪导致的等待与返工；客户变更需求导致的重复配置；客户人员或现场权限不到位导致的停工。</p>
+<p><strong>不计入客户人天</strong>（由我们承担）：我们未履行告知义务导致的空跑；我们的配置错误或交付缺陷导致的返工；我们自身排期延误。</p>
+<p><strong>双方各自承担</strong>：运营商、厂商到货、天气等客观因素导致的等待，等待期双方均不计费，互不追责。</p>
+<p><strong>超出报价人天</strong>：须<strong>事前书面确认</strong>后按 ¥3,000 / 人天续计；未经确认的我们承担，不事后开单。</p>
+<hr>
+<h3>四、完工验收标准</h3>
+<p>以下指标全部达成，视为软件侧完工（硬件级问题不在本范围）：</p>
+<ol><li>授权校验通过，媒体服务正常运行（无授权拦截）。</li><li>承诺折算路数全部接入并稳定在线（逐路核对，不超过档位上限）。</li><li>连续录像落盘正常；实际保留天数以进场时的容量核算为准，并记录在验收单。硬件容量由客户自备，不作为软件侧完工判定条件。</li><li>回放抽检通过：随机 3 路、近 7 天录像可打开。</li><li>本地预览与至少一种远程形态可用。</li><li>事件 / AI 能力、用户权限、告警配置按约定完成（若选购）。</li><li>交付物齐备：授权文件、部署说明、账号清单、验收记录。</li><li><strong>试运行</strong>：7×24 小时（或 3 个自然日）连续运行无软件侧异常。</li></ol>
+<p><strong>验收单</strong>：双方签署《部署验收单》（模板见第六节），载明接入路数、容量核算、远程形态、抽检结果、遗留项与处理时限。签字日 = 完工日。</p>
+<p><strong>质保期</strong>：软件侧交付缺陷（配置错误、与验收指标不符）在验收签字日起 <strong>30 天内</strong>免费返工；这是实施服务的质量担保，与订阅期、维保期相互独立。硬件级故障、运营商与摄像头问题不在软件侧质保范围。支持期按所购服务执行，详见《售后支持说明》第四节。</p>
+<p><strong>视同通过</strong>：客户无正当理由拒签时，我们以书面形式通知并列明已达成的指标，5 个工作日内无书面异议的，视同验收通过。此条款以指标提前书面列明、客户已收到通知为前提。</p>
+<hr>
+<h3>五、多方联合实施</h3>
+<table><thead><tr><th>形态</th><th>我们的责任</th><th>客户 / 硬件方的责任</th><th>施工方的责任</th></tr></thead><tbody><tr><td>我们单独实施</td><td>软件配置、调试、软件侧验收指标</td><td>硬件就绪与现场条件</td><td>不适用</td></tr><tr><td>硬件 / 施工方主导</td><td>软件配置与调试，对软件侧指标负责</td><td>硬件与安装合格</td><td>布线、上架、网络与硬件安装合格</td></tr><tr><td>联合实施</td><td>同上，按责任矩阵</td><td>同上</td><td>同上，多方共同对客户交付</td></tr></tbody></table>
+<ul><li><strong>唯一对接人</strong>：客户指定一名对接人，各方不得绕过对接人直接向客户主张验收或变更。</li><li><strong>验收签字</strong>：联合实施时验收单由客户与参与各方签字；客户可书面授权其中一方代签，授权范围须写明。</li><li><strong>付款</strong>：各方按各自合同直接向客户收取费用，不互相代收；渠道捆绑套包按《产品与服务定价》渠道条款执行。</li><li><strong>延期</strong>：任一方原因导致的延期由该方承担自身成本，不向其他方转嫁；客户侧原因导致的等待按第三节处理。</li></ul>
+<hr>
+<h3>六、部署验收单模板（可复制填写）</h3>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>客户名称</td><td></td></tr><tr><td>项目名称 / 合同编号</td><td></td></tr><tr><td>实施形态</td><td>单独 / 硬件方主导 / 联合实施</td></tr><tr><td>参与方</td><td></td></tr><tr><td>进场条件确认日期</td><td></td></tr><tr><td>接入路数（折算标准路）</td><td></td></tr><tr><td>存储容量与保留天数</td><td></td></tr><tr><td>远程访问形态</td><td></td></tr><tr><td>抽检结果（3 路 / 近 7 天）</td><td></td></tr><tr><td>试运行起止</td><td></td></tr><tr><td>遗留项与处理时限</td><td></td></tr><tr><td>验收结论</td><td>□ 通过 □ 有条件通过 □ 不通过</td></tr><tr><td>客户签字 / 日期</td><td></td></tr><tr><td>我方签字 / 日期</td><td></td></tr><tr><td>其他参与方签字 / 日期</td><td></td></tr></tbody></table>
+<hr>
+<h3>七、异常与责任划分</h3>
+<table><thead><tr><th>情形</th><th>处理</th></tr></thead><tbody><tr><td>我方配置问题</td><td>免费修复，不计客户人天</td></tr><tr><td>客户环境 / 网络问题</td><td>我们协助定位，另行计费；不计入软件侧验收失败</td></tr><tr><td>硬件不达标</td><td>不属于软件侧验收范围，由客户 / 硬件方整改；我们不核验、不担保客户硬件合格</td></tr><tr><td>客户施工后自行变更硬件</td><td>改用 SMR 盘、缩减容量、拆除 RAID 或变更网络 / 码率导致的录像掉速、保留天数缩短或数据丢失，由客户自行承担；我方可协助定位，另计人天</td></tr><tr><td>客观因素</td><td>等待期双方不计费，互不追责</td></tr></tbody></table>
+<p><strong>遗留项</strong>：允许「有条件通过」，但须在验收单列明责任方与处理时限；未列明的遗留项不自动转为我们的免费工单。</p>
+<hr>
+<h3>八、订阅起算与换签</h3>
+<p>购买部署实施服务的客户：</p>
+<ul><li>先签发<strong>临时授权</strong>（有效期覆盖施工期 + 30 天），供进场调试使用。</li><li>验收签字后<strong>免费换签</strong>正式授权，订阅期自验收签字日起算完整一年。</li><li>该换签为实施交付流程的一部分，<strong>不计入</strong>每年 3 次免费换绑额度。</li></ul>
+<p>未购买部署实施服务的客户：订阅期自授权签发日起算。</p>
+<hr>
+<p>联系方式</p>
+<p>邮件 445052471@qq.com / 微信 445052471</p><div class='footer'>Hawkeye 部署验收标准 · 版本 v1.2 · 2026-12-14 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div></body></html>
