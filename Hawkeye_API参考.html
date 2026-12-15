@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>Hawkeye API 参考</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt;
+       line-height: 1.62; color: #2a2620; margin: 0; }
+h1 { font-size: 20pt; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 2.5pt solid #B97B1F; }
+.meta { color: #6B675E; font-size: 9pt; margin: 6pt 0 14pt; }
+h2 { font-size: 13.5pt; color: #B97B1F; margin: 16pt 0 6pt; page-break-after: avoid;
+     border-left: 4pt solid #B97B1F; padding-left: 8pt; }
+p { margin: 5pt 0; }
+blockquote { margin: 8pt 0; padding: 7pt 10pt; background: #faf4ea; border-left: 3pt solid #B97B1F;
+             color: #5a4a33; font-size: 9.5pt; border-radius: 3pt; }
+blockquote p { margin: 2pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside: auto; }
+th, td { border: 0.7pt solid #d8d2c4; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+th { background: #f7f0e0; font-weight: 700; white-space: nowrap; }
+tr { page-break-inside: avoid; }
+ul, ol { margin: 5pt 0; padding-left: 20pt; }
+li { margin: 3pt 0; }
+pre { background: #f7f5f0; border: 0.7pt solid #d8d2c4; border-radius: 4pt; padding: 8pt 10pt;
+      font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; margin: 7pt 0; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f2efe8;
+       padding: 0.5pt 3pt; border-radius: 2pt; }
+pre code { background: none; padding: 0; }
+strong { color: #1E2430; }
+hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
+.footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.7pt solid #d8d2c4;
+          color: #8a8375; font-size: 8.5pt; text-align: center; }
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E"><link rel="stylesheet" href="promo/style.css"><style>body{background:#0C0E12}.paper{max-width:860px;margin:24px auto 48px;background:#FBFAF6;color:#2a2620;border-radius:14px;padding:40px 48px;box-shadow:0 24px 60px rgba(0,0,0,.4)}@media(max-width:720px){.paper{margin:0;border-radius:0;padding:22px 18px}}.doclinks{max-width:860px;margin:0 auto 40px;padding:14px 18px;background:#12151B;border:1px solid #262C36;border-radius:12px;color:#98948B;font-size:13px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}.doclinks b{color:#E8A33D;font-weight:700}.doclinks a{color:#E9E6E0}.doclinks a:hover{color:#E8A33D;text-decoration:underline}body[data-theme='light'] .doclinks{background:#FBFAF6;border-color:#DDD6C6;color:#6B675E}body[data-theme='light'] .doclinks b{color:#B97B1F}body[data-theme='light'] .doclinks a{color:#1E2430}body[data-theme='light'] .doclinks a:hover{color:#B97B1F}</style></head><body><nav><div class="nav-inner"><a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_API参考_v1.0_2026-12-15.pdf">下载 PDF</a><a href="contracts/index.html">合同模板</a><a href="index.html">首页</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a class="nav-cta" href="mailto:445052471@qq.com">联系我们</a></div></div></nav><div class="paper"><h2>Hawkeye API 参考</h2>
+<blockquote><p><strong>对外发布版</strong> · v1.0 · 2026-12-15 本目录（<code>docs/public/</code>）为唯一对外发布文档来源。用于客户自有系统对接（门禁、报警主机、第三方平台、自定义看板）。 对接前请确认：软件版本、调用方所在网络、需要的角色权限。</p></blockquote>
+<ul><li>Base URL：<code>http://&lt;host&gt;:8080</code>（Flutter 客户端在登录页「设置」中配置；经 relay 时指向 relay 对外地址）</li><li>鉴权：除 <code>/api/v1/auth/login</code> 与 <code>/healthz</code> 外全部接口要求 <code>Authorization: Bearer &lt;JWT&gt;</code>；</li></ul>
+<p>WebSocket 可用 <code>?token=&lt;JWT&gt;</code>。</p>
+<ul><li>角色权限：<code>admin</code>（全部）&gt; <code>operator</code>（通道/人脸/流管理，无用户管理）&gt; <code>viewer</code>（只读）。</li></ul>
+<p>用户管理与诊断/遥测接口仅 <code>admin</code>；节点/USB 设备要求 <code>operator+</code>；通道变更类接口要求</p>
+<p><code>operator+</code>；事件/录像/系统查询类 <code>viewer</code> 可读。</p>
+<ul><li>用户代理：所有 HTTP 请求携带 <code>User-Agent: Hawkeye/1.0</code>（relay 为 <code>Hawkeye/Relay/1.0</code>）。</li><li><strong>分页约定（全系统统一）</strong>：一律 cursor 分页，响应 <code>{"items":[...],"next_cursor":"..."}</code>；</li></ul>
+<p><strong>不提供 total 计数</strong>。<code>next_cursor</code> 为空表示没有更多。游标取上一页最后一条的</p>
+<p><code>(ts, id)</code> 编码，查询用 <code>(ts,id)</code> 字典序倒序定位。</p>
+<ul><li>错误统一 <code>{"error":"..."}</code>；HTTP 状态码表达语义。</li><li><strong>v0.3 行为要点</strong>（2026-10）：登录 5 次失败锁定 60s（429）；改密码自动作废该用户全部已发</li></ul>
+<p>令牌（token_version 撤销，旧 token 立即 401）；CORS 默认关闭（<code>server.cors_origins</code> 白名单）；</p>
+<p>事件含 <code>level</code>（info/watch/alert，历史数据为空）与 <code>identity</code> 人脸身份对象。</p>
+<h3>认证与当前用户</h3>
+<table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td>POST</td><td><code>/api/v1/auth/login</code></td><td><code>{"username","password"}</code> → <code>{token, expires_at, user}</code>；连续 5 次失败锁定 60s</td></tr><tr><td>GET</td><td><code>/api/v1/auth/me</code></td><td>当前用户信息（含角色）</td></tr><tr><td>GET</td><td><code>/healthz</code></td><td>公开存活探针（无鉴权，供 LB / 守护进程）</td></tr></tbody></table>
+<h3>通道（channels）</h3>
+<table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td>GET</td><td><code>/api/v1/channels</code></td><td>通道列表（含 <code>ai_status</code>；按用户可见通道过滤）。<strong>分页</strong>：<code>limit</code>（默认 100，≤1000）+ <code>cursor</code>（响应 <code>next_cursor</code> 空=末页）；<code>search</code> 名称/来源模糊搜索；<code>group</code> 分组过滤（精确匹配）。无分页参数的旧调用返回上限 1000 条并带 <code>X-Truncated: 1</code> 响应头（防旧客户端大查询压垮服务端）</td></tr><tr><td>GET</td><td><code>/api/v1/channel-groups</code></td><td>通道分组清单（去重后的 grp 值列表，供分组筛选下拉）</td></tr><tr><td>GET</td><td><code>/api/v1/channels/all</code></td><td>管理面全量通道（仅 admin；恒返回全部，不受请求者 grants 过滤。分配弹窗等管理场景用，与使用面列表分离）</td></tr><tr><td>POST</td><td><code>/api/v1/channels</code></td><td>创建（operator+）：`{name, source_type(usb\</td><td>rtsp\</td><td>onvif\</td><td>test\</td><td>gb28181), source, enable_audio(仅 rtsp/onvif 生效，默认 0), enabled, record_enabled, motion_enabled, ai_enabled, mode, node_id?, collector_id?}`</td></tr><tr><td>GET</td><td><code>/api/v1/channels/{id}</code></td><td>通道详情</td></tr><tr><td>PUT</td><td><code>/api/v1/channels/{id}</code></td><td>更新（operator+；单字段部分更新，布尔开关指针三态合并；<code>enable_audio</code> 变更后节点调和周期拆除重建拉流代理生效）</td></tr><tr><td>DELETE</td><td><code>/api/v1/channels/{id}</code></td><td>删除（operator+；节点下一调和周期摘流）</td></tr><tr><td>POST</td><td><code>/api/v1/channels/{id}/start</code> / <code>stop</code></td><td>启用/停用通道（operator+）</td></tr><tr><td>POST</td><td><code>/api/v1/onvif/scan</code></td><td>ONVIF 即插即用扫描（operator+）：局域网发现设备 → 候选源列表供创建</td></tr></tbody></table>
+<p><strong>通道归属</strong>：<code>node_id</code> = 媒体处理归属（中心/节点），<code>collector_id</code> = 采集归属</p>
+<p>（edge-push 边缘节点，可为空）。</p>
+<p><strong>GB28181 国标通道</strong>（<code>source_type="gb28181"</code>）：<code>source</code> 为 20 位国标编码</p>
+<p>（纯数字，创建/更新均校验，非法返回 400）。国标设备经 ZLM <code>[sip]</code> SIP 注册后</p>
+<p>主动推流，Hawkeye 只做发现/映射/消费（不自研 SIP、不建拉流代理）：流定位为</p>
+<p><code>app=rtp, stream={source 国标编码}</code>，快照/WebRTC/live.mp4/录像/AI 取帧等消费点</p>
+<p>与普通通道共用同一套 API，仅上游流路径不同。在线状态按 <code>getMediaList(app=rtp)</code></p>
+<p>判定；设备未注册/离线时通道状态为 <code>error</code>。启用前提：ZLM 已开启 <code>[sip]</code> 段</p>
+<p>（见 server/docs/deployment.md「国标接入」）。</p>
+<p><strong>自研国标信令层（opt-in）</strong>：<code>gb28181.enabled=true</code> 时由 Hawkeye 自身处理 SIP</p>
+<p>注册/心跳/目录/会话（ZLM <code>[sip]</code> 自动关闭，媒体仍由 ZLM 承载）。接口如下，</p>
+<p>完整 OpenAPI 契约见 <code>server/api/openapi-v1.yaml</code>（<code>mage test</code> 内护栏校验）：</p>
+<table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td>GET</td><td><code>/api/v1/gb28181/devices</code></td><td>已注册设备（含在线状态/最近心跳）</td></tr><tr><td>GET</td><td><code>/api/v1/gb28181/devices/{id}/catalog</code></td><td>设备目录（含 2022 扩展字段）</td></tr><tr><td>GET</td><td><code>/api/v1/gb28181/sessions</code></td><td>点播/对讲会话（<code>limit</code> 1..10000）</td></tr><tr><td>GET</td><td><code>/api/v1/gb28181/traces</code></td><td>脱敏 SIP 报文轨迹（<code>limit</code>/<code>call_id</code>）</td></tr><tr><td>GET</td><td><code>/api/v1/gb28181/diagnostics</code></td><td>分层排障：SIP/设备/媒体/节点</td></tr><tr><td>POST</td><td><code>/api/v1/gb28181/catalog/query</code></td><td>下发 CATALOG 目录查询</td></tr><tr><td>POST</td><td><code>/api/v1/gb28181/ptz</code></td><td>云台/预置位/巡航（依赖设备侧支持）</td></tr><tr><td>POST</td><td><code>/api/v1/gb28181/upgrade</code></td><td>设备升级（2022，依赖设备侧支持）</td></tr><tr><td>POST</td><td><code>/api/v1/gb28181/intercom</code></td><td>语音对讲 INVITE（依赖设备侧支持）</td></tr><tr><td>POST</td><td><code>/api/v1/gb28181/cascade/register</code></td><td>向上级平台注册</td></tr><tr><td>POST</td><td><code>/api/v1/gb28181/cascade/catalog</code></td><td>向上级平台推送目录</td></tr></tbody></table>
+<p>未启用或 <code>core</code> 角色（无 ZLM）时上述接口返回 503。</p>
+<h3>流媒体</h3>
+<table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td>POST</td><td><code>/api/v1/channels/{id}/webrtc</code></td><td>WebRTC 信令：POST <code>{type:"offer",sdp}</code>（或裸 SDP）→ 节点代理 ZLM <code>/index/api/webrtc</code>（type=play）→ <code>{type:"answer",sdp}</code>；非 Trickle 一次性协商</td></tr><tr><td>GET</td><td><code>/api/v1/channels/{id}/snapshot?height=</code></td><td>JPEG 帧快照（默认 720）</td></tr><tr><td>GET</td><td><code>/api/v1/channels/{id}/mjpeg</code></td><td>MJPEG 实时流（降级/调试）</td></tr><tr><td>GET</td><td><code>/api/v1/channels/{id}/live.mp4</code></td><td>实时 fMP4 流（客户端独立录制取流）：反代 ZLM 实时流（普通通道 <code>/live/ch{id}.live.mp4</code>，国标通道 <code>/rtp/{source}.live.mp4</code>），字节透传零落盘；录制开始/停止/断流封卷由客户端控制</td></tr><tr><td>GET</td><td><code>/api/v1/channels/{id}/codec</code></td><td>通道当前视频编码：`{codec:"h264"\</td><td>"hevc"\</td><td>"av1"\</td><td>"unknown", channel:id}<code>。服务端用 Range 取 fMP4 初始化段的 256 KB，按初始化段里的 </code>hvcC/hev1/hvc1<code> → </code>av1C/av01<code> → </code>avcC/avc1/avc3<code> 顺序判定（</code>av01<code> 与 </code>avc1<code> 前缀不同，不会互相误命中），判定结果缓存 30s（上限 512 条，清过期后仍超量则整体重建）。<strong>取不到流不报错</strong>，一律 </code>200 + unknown`，客户端据此继续走默认播放路径</td></tr><tr><td>GET</td><td><code>/api/v1/channels/{id}/stream-info</code></td><td>通道实时流元数据（调试面板数据源）：顶层 <code>{channel,name,app,stream,online,schemas[],reader_count,total_reader_count,alive_second,bytes_speed,total_bytes,origin_type,origin_peer,recording_hls,recording_mp4}</code>，另有 <code>video{codec,codec_type,ready,width,height,fps,gop_size,gop_interval_ms,frames,key_frames,duration_ms}</code> 与 <code>audio{…,sample_rate,channels}</code>。<code>schemas</code> 为 ZLM 侧已建立的协议形态（rtsp/fmp4/ts/hls），<code>bytes_speed</code> 为当前入流码率（字节/秒）。读 ZLM 流列表 + 媒体信息，结果缓存 5s；通道无流返回 <code>online=false</code> 并带 <code>detail</code> 说明，不报错；下发结果会隐去推流 key 等凭据</td></tr><tr><td>GET</td><td><code>/api/v1/config/webrtc</code></td><td><code>{ice_servers:[...], nodes:[{id,name,webrtc_addr}]}</code></td></tr></tbody></table>
+<p>WebRTC 媒体面为 P2P：客户端与通道归属节点的 <code>webrtc_addr:8555</code>（TCP）及 UDP 端口段</p>
+<p><code>10000-10010</code> 直连。公网来源的播放请求由服务端内置打洞中继转发（从 offer 提取公网候选</p>
+<p>主动探测打洞 + STUN 获取映射地址改写 answer 候选，STUN/DTLS/RTP 裸转发、端到端加密不变，</p>
+<p>ZLM 零改动）；内网/Tailscale 来源直连不走中继；中继不可用时沿用原 answer 直连</p>
+<p>（对称 NAT 极端场景可配 TURN 兜底，<code>ice_servers</code> 下发客户端）。</p>
+<h3>录像（recordings）</h3>
+<table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td>GET</td><td><code>/api/v1/recordings?channel_id=&amp;cursor=&amp;limit=</code></td><td>按 <code>start_ts DESC</code> 分页（无 total）</td></tr><tr><td>GET</td><td><code>/api/v1/recordings/timeline?channel_id=&amp;from=&amp;to=&amp;max=</code></td><td>时间轴：<code>from/to</code> 为 ms 时间戳，返回窗口内录像段明细（升序，<code>items[]</code> 含 id/channel_id/start_ts/duration_ms 等）；<code>max</code> 可选（默认 500，上限 20000——覆盖 15s 分段单日 5760 条的覆盖图需求），供回放页覆盖块时间轴与任意时刻定位</td></tr><tr><td>GET</td><td><code>/api/v1/recordings/{id}/file</code></td><td>播放/下载 MP4，支持 <code>Range</code>/<code>If-Range</code> 拖动（206 分段）</td></tr><tr><td>GET</td><td><code>/api/v1/recordings/days?channel_id=&amp;year=&amp;month=</code></td><td>日历"有录像日"：返回该月（本地时区）有<strong>已封存</strong>录像的日序号数组 <code>days</code>（1..31，升序）；<code>channel_id</code> 可选（缺省按请求者可见通道过滤）；<code>year</code>(1970..9999)/<code>month</code>(1..12) 必填；供移动端回放日历直观标记有录像日期</td></tr></tbody></table>
+<p>多通道时间轴循环查询时，单通道失败仅记录错误、继续其余通道，返回部分结果 + 错误汇总。</p>
+<h3>事件（events）</h3>
+<table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td>GET</td><td><code>/api/v1/events?channel_id=&amp;type=&amp;level=&amp;unread=&amp;identity=&amp;ts_from=&amp;ts_to=&amp;cursor=&amp;limit=</code></td><td>按 <code>ts DESC</code> 分页（无 total）；响应含 <code>read</code> 标记。<strong>type 过滤按识别口径</strong>：<code>face</code> = 人脸事件 + 任何带识别身份的事件；<code>person</code> = 纯人形（无身份结论）。<code>level</code>：<code>important</code> = 布控与告警（watch/alert，空 level 历史数据按 alert 计入，与未读红点同口径）/ <code>info</code> = 普通检测；<code>unread=1</code> = 只看未读（用户级口径）；<code>identity</code>：<code>known</code> = 人脸命中底库 / <code>stranger</code> = 人脸未命中（仅 face 类型参与）；<code>ts_from</code>/<code>ts_to</code> = 事件时间范围（毫秒，含端点）</td></tr><tr><td>GET</td><td><code>/api/v1/events/unread-count</code></td><td>当前用户未读事件数（按用户可见通道过滤；<strong>info 级不计入</strong>）→ <code>{"unread": n}</code></td></tr><tr><td>PUT</td><td><code>/api/v1/events/read</code></td><td>批量标记已读：<code>{ids:[...], all:true?}</code>（ids 空且 all=true 时全部标记；按用户维度记录）→ <code>{"ok": true}</code></td></tr><tr><td>GET</td><td><code>/api/v1/events/{id}/snapshot</code></td><td>事件快照 JPEG（含检测框）；<code>?thumb=1</code> 缩略图</td></tr><tr><td>GET</td><td><code>/api/v1/events/{id}/clip?before=&amp;after=</code></td><td>事件前后片段 MP4（before/after 秒 1..60 默认 5；无对应录像分段返回 404）</td></tr></tbody></table>
+<p>未读状态按用户隔离（<code>user_event_read</code> 表）：一个用户标记已读不影响其他用户。</p>
+<p><strong>事件对象扩展字段</strong>：<code>level</code>（<code>info</code> 提示 / <code>watch</code> 关注 / <code>alert</code> 告警；历史数据为空串，展示按 alert）、</p>
+<p><code>identity</code>（人脸身份：<code>{match, name, grp, sim}</code>，识别结果永远随事件落库）。事件类型按"结论来源"</p>
+<p>落库：人脸识别产出 <code>face</code>，纯人形检测产出 <code>person</code>。事件保留期 <code>server.event_retention_days</code></p>
+<p>（默认 7 天，0=永久），到期自动清理事件行与快照文件。</p>
+<h3>人脸库（faces，读 viewer / 写 operator+）</h3>
+<p>人脸识别端到端方案见 [<code>server/docs/faces.md</code>](../server/docs/faces.md)。照片由服务端检测人脸并</p>
+<p>提取 512 维特征；相似度 ≥0.45 命中、0.35~0.45 灰区、&lt;0.35 陌生人。</p>
+<table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td>GET</td><td><code>/api/v1/faces</code></td><td>人脸库列表（含分组与照片数）</td></tr><tr><td>GET</td><td><code>/api/v1/faces/{id}</code></td><td>人脸详情</td></tr><tr><td>POST</td><td><code>/api/v1/faces</code></td><td>注册（multipart：<code>name</code>、<code>grps</code>（JSON 数组）、<code>photos[]</code> ≤5 张；无有效人脸 400）</td></tr><tr><td>PUT</td><td><code>/api/v1/faces/{id}</code></td><td>更新姓名/分组</td></tr><tr><td>DELETE</td><td><code>/api/v1/faces/{id}</code></td><td>删除（含照片文件）</td></tr><tr><td>POST</td><td><code>/api/v1/faces/{id}/photo</code></td><td>追加照片（multipart <code>photos[]</code>，特征向量累积）</td></tr><tr><td>GET</td><td><code>/api/v1/faces/{id}/photo?i=n</code></td><td>预览第 n 张照片</td></tr></tbody></table>
+<p>通道级策略：<code>face_mode</code>（off / detect_only / ignore_group 白名单 / alert_group 布控 / record_all</p>
+<p>全量记录）与 <code>face_groups</code>（作用的分组 JSON 数组），经 channels API 配置。</p>
+<h3>系统与运营（system）</h3>
+<table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td>GET</td><td><code>/api/v1/system/stats</code></td><td>`{stats:{cpu_percent,heap_mb,sys_mb,disk_free_mb,disk_used_mb,uptime_sec}, channels:{total,online}, nodes:[...], face:{status:"ready"\</td><td>"unavailable", index, refreshed_at}}<code>（face 字段仅在人脸服务存在时返回；各 channel 对象附带 </code>face_status`）</td></tr><tr><td>GET</td><td><code>/api/v1/system/health</code></td><td>健康与 SLI 聚合：通道在线率 / 节点数 / 遥测三口径（留存/成功率/放弃点）</td></tr><tr><td>GET</td><td><code>/api/v1/system/nodes</code></td><td>节点注册表</td></tr><tr><td>GET</td><td><code>/api/v1/system/usb-devices?node=</code></td><td>指定节点本机视频设备列表</td></tr><tr><td>GET</td><td><code>/api/v1/system/telemetry</code></td><td>产品遥测汇总（v3.0 价值环：登录/直播/快照/录像/事件使用率）</td></tr><tr><td>GET</td><td><code>/api/v1/system/diagnostics</code></td><td>运营诊断：ZLM 可达性 / DB / 节点 / 磁盘</td></tr><tr><td>GET</td><td><code>/api/v1/system/version</code></td><td>服务端版本（version · commit · 构建时间 · 部署角色）</td></tr><tr><td>GET</td><td><code>/api/v1/system/daily-report?day=YYYY-MM-DD</code></td><td>运营日报（默认今天）：事件分型 / 通道在线 / 录像量</td></tr></tbody></table>
+<h3>用户管理（users，admin）</h3>
+<table><thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead><tbody><tr><td>GET</td><td><code>/api/v1/users</code></td><td>用户列表（admin）</td></tr><tr><td>POST</td><td><code>/api/v1/users</code></td><td>创建：`{username, password, role(admin\</td><td>operator\</td><td>viewer)}`</td></tr><tr><td>PUT</td><td><code>/api/v1/users/{id}</code></td><td>更新（密码/角色）</td></tr><tr><td>DELETE</td><td><code>/api/v1/users/{id}</code></td><td>删除（自动清理授权与已读记录）</td></tr><tr><td>GET</td><td><code>/api/v1/users/{id}/grants</code></td><td>通道授权列表（admin）</td></tr><tr><td>PUT</td><td><code>/api/v1/users/{id}/grants</code></td><td>设置通道授权（channel_grants；受限用户仅可见授权通道）</td></tr></tbody></table>
+<h3>WebSocket</h3>
+<p><code>GET /api/v1/ws?token=&lt;JWT&gt;</code>，推送信封：<code>{"type":"event"|"channel","data":{...}}</code></p>
+<p>（<code>event</code>=检测事件，<code>channel</code>=通道状态变更）。</p>
+<h3>告警推送（Webhook）</h3>
+<p><code>push.webhook_url</code> 配置后，事件（运动/人形/离线）经布防时段过滤后 POST：</p>
+<pre>{&quot;event&quot;:&quot;motion|person|offline&quot;,&quot;channel&quot;:&quot;通道名&quot;,&quot;ts_ms&quot;:1710000000000}</pre>
+<p><code>User-Agent: Hawkeye/1.0</code>；<code>webhook_url</code> 为空时仅写日志，不外发。</p>
+<blockquote><p>企业微信 / 钉钉 / 飞书的群机器人入站格式与上面不同（需要 <code>msgtype</code> / <code>msg_type</code> 包裹），直接投递原始 JSON 会被拒。接入方式与配置片段见《运维与升级指南》第七节；需要 MQTT 出站时同样见该节。</p></blockquote><div class='footer'>Hawkeye API 参考 · 版本 v1.0 · 2026-12-15 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div></body></html>

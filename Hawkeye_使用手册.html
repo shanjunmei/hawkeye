@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>Hawkeye 使用手册（面向终端用户）</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt;
+       line-height: 1.62; color: #2a2620; margin: 0; }
+h1 { font-size: 20pt; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 2.5pt solid #B97B1F; }
+.meta { color: #6B675E; font-size: 9pt; margin: 6pt 0 14pt; }
+h2 { font-size: 13.5pt; color: #B97B1F; margin: 16pt 0 6pt; page-break-after: avoid;
+     border-left: 4pt solid #B97B1F; padding-left: 8pt; }
+p { margin: 5pt 0; }
+blockquote { margin: 8pt 0; padding: 7pt 10pt; background: #faf4ea; border-left: 3pt solid #B97B1F;
+             color: #5a4a33; font-size: 9.5pt; border-radius: 3pt; }
+blockquote p { margin: 2pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside: auto; }
+th, td { border: 0.7pt solid #d8d2c4; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+th { background: #f7f0e0; font-weight: 700; white-space: nowrap; }
+tr { page-break-inside: avoid; }
+ul, ol { margin: 5pt 0; padding-left: 20pt; }
+li { margin: 3pt 0; }
+pre { background: #f7f5f0; border: 0.7pt solid #d8d2c4; border-radius: 4pt; padding: 8pt 10pt;
+      font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; margin: 7pt 0; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f2efe8;
+       padding: 0.5pt 3pt; border-radius: 2pt; }
+pre code { background: none; padding: 0; }
+strong { color: #1E2430; }
+hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
+.footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.7pt solid #d8d2c4;
+          color: #8a8375; font-size: 8.5pt; text-align: center; }
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E"><link rel="stylesheet" href="promo/style.css"><style>body{background:#0C0E12}.paper{max-width:860px;margin:24px auto 48px;background:#FBFAF6;color:#2a2620;border-radius:14px;padding:40px 48px;box-shadow:0 24px 60px rgba(0,0,0,.4)}@media(max-width:720px){.paper{margin:0;border-radius:0;padding:22px 18px}}.doclinks{max-width:860px;margin:0 auto 40px;padding:14px 18px;background:#12151B;border:1px solid #262C36;border-radius:12px;color:#98948B;font-size:13px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}.doclinks b{color:#E8A33D;font-weight:700}.doclinks a{color:#E9E6E0}.doclinks a:hover{color:#E8A33D;text-decoration:underline}body[data-theme='light'] .doclinks{background:#FBFAF6;border-color:#DDD6C6;color:#6B675E}body[data-theme='light'] .doclinks b{color:#B97B1F}body[data-theme='light'] .doclinks a{color:#1E2430}body[data-theme='light'] .doclinks a:hover{color:#B97B1F}</style></head><body><nav><div class="nav-inner"><a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_使用手册_v1.0_2026-12-15.pdf">下载 PDF</a><a href="contracts/index.html">合同模板</a><a href="index.html">首页</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a class="nav-cta" href="mailto:445052471@qq.com">联系我们</a></div></div></nav><div class="paper"><h2>Hawkeye 使用手册（面向终端用户）</h2>
+<blockquote><p><strong>对外发布版</strong> · v1.0 · 2026-12-15 本目录（<code>docs/public/</code>）为唯一对外发布文档来源。本手册只讲"怎么用"；部署与运维见《运维与升级指南》。</p></blockquote>
+<h3>1. 登录与界面</h3>
+<ul><li>首次使用在登录页填服务器地址（<code>http://&lt;服务端IP&gt;:8080</code>），右上角齿轮可先配置语言（中/英，支持跟随系统）与主题（亮/暗/跟随系统）。</li><li>默认管理员 <code>admin / admin123</code>，<strong>首启后请立即在 设置 → 用户管理 修改密码</strong>；修改密码会让该账号所有已登录设备下线，需重新登录。</li><li>登录后底部四个 tab：实时（直播）/ 回放 / 事件 / 设置。<strong>你能看到哪些功能由角色决定</strong>（见下表）。</li></ul>
+<h3>2. 角色能力矩阵</h3>
+<table><thead><tr><th>能力</th><th>admin</th><th>operator</th><th>viewer</th></tr></thead><tbody><tr><td>实时预览 / 回放 / 事件查看</td><td>✓</td><td>✓</td><td>✓（仅授权通道）</td></tr><tr><td>事件已读 / 片段回放</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>通道添加/编辑/启停、ONVIF 扫描</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>人脸库管理（注册/分组/删除）</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>节点列表 / USB 设备发现</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>运营中心（诊断/日报/遥测）</td><td>✓（诊断与遥测仅 admin）</td><td>部分</td><td>✗</td></tr><tr><td>用户管理 / 通道授权 grants</td><td>✓</td><td>✗</td><td>✗</td></tr></tbody></table>
+<blockquote><p>未配置 grants 的用户默认可见全部通道；一旦为某用户配置 grants，该用户只能看到授权通道。</p></blockquote>
+<h3>3. 实时预览</h3>
+<ul><li>宫格视图多路同看，点单路进入大画面；左右滑切换上/下一通道，双击进入沉浸横屏全屏（返回键退出），双指缩放 1.0~4.0 倍。</li><li>播放优先 WebRTC（完整端到端局域网真机实测 110~150ms）；WebRTC 不可用时自动回落 MJPEG 轮询快照。</li><li><strong>H.265 通道</strong>：进入通道时先确认一次编码（结果缓存 30 秒；8 秒无响应按"未知"处理）。编码未定时画面只显示加载占位，不会拿未知编码去尝试 WebRTC。编码确定后：H.264 与 H.265 都优先走 WebRTC（H.265 已通过真机连续出画验证）；WebRTC 在 12 秒无首帧或连接失败时自动转 fMP4（服务端实时分片透传，由设备原生硬解）；画面位置与已缓冲进度连续 4 轮（20 秒）都不推进则降为 MJPEG 并提示。"未知"编码直接走 fMP4（对 H.264 同样可解）。<strong>桌面网页端不提供 fMP4 播放</strong>，统一走 WebRTC，H.265 能否解码取决于所用浏览器，未做全平台验证——桌面端看 H.265 建议先用 Chrome / Edge 试一路。</li><li><strong>播放协议可选</strong>：直播页顶部 <code>⇄</code> 按钮打开协议选择，四档——<strong>自动</strong>（默认，按编码与平台能力选最低延迟路线，不通逐级降级）、<strong>WebRTC</strong>（UDP 直连，延迟最低，连不上明确提示且不静默降级）、<strong>fMP4</strong>（HTTP 分片 + 原生硬解，稳定优先）、<strong>MJPEG</strong>（逐帧 HTTP，兼容兜底）。不可用的档位灰显并说明原因；选中的档位持久化，下次进页面仍生效。锁定非自动档后，出问题不会偷偷换链路——先在弹窗里选回「自动」。</li><li><strong>调试信息</strong>：直播页 <code>🐞</code> 按钮打开调试面板，上半是流元数据（视频编码 / 分辨率 / 帧率 / GOP 帧数与毫秒 / 帧计数与关键帧数 / 音频编码与采样率声道 / 入流码率 / 累计流量 / 存活时长 / 推流来源 IP 与端口 / 观看读者数与总读者数 / 服务端支持的播放协议 / 录制状态），下半是播放链路（协议选择 / 当前链路 / 探测编码 / 降级原因）。现场判断"码率够不够、帧率掉没掉、为什么卡"不必连电脑，面板可一键复制快照文本。</li><li><strong>多路实时监控</strong>：分屏档位 1/3/4/5/6/8/9/12/16（3~8 为主从布局，主画面 60%），记忆上次配置直进；观看页无 AppBar 画面铺满，控制为悬浮胶囊、轻点呼出 2 秒自动隐藏。</li><li><strong>本机录制</strong>：直播页 AppBar 与通道卡片右下角均有录制开关，可多路并发录制（App 直录到本机存储，与服务端录像互不影响）；Android 13+ 首次录制申请通知权限，录制中拉起前台服务防休眠中断。</li><li>网络瞬断不再立刻降级：直播断连有 8 秒宽限期自愈，超时才回落 MJPEG。</li></ul>
+<h3>4. 回放</h3>
+<ul><li>通道页进入回放：24h 柱状时间轴点选小时 + 日期切换；支持拖动定位、±10s 快进快退、倍速循环（1.0→1.25→1.5→2.0→0.5）。</li><li>有录像分段的时间段才能回放；菜单可下载当前录像文件到本地。</li></ul>
+<h3>5. 事件</h3>
+<ul><li>事件墙按类型过滤：全部 / 移动 / 人形 / 人脸 / 离线。<strong>带识别身份的事件（命中人脸库、含"陌生人"判定）归入"人脸"分类</strong>；"人形"分类只显示无身份结论的纯人形事件。</li><li>每条事件显示级别：提示（info，如全量记录/白名单静默，不产生红点与推送）/ 关注（watch，布控命中）/ 告警（alert）；人脸命中事件附带身份标签（姓名·分组·相似度%，未命中显示陌生人）。</li><li>点开事件详情：快照大图、置信度、检测框、前后片段（±5s/±30s/±1min，<strong>以事件发生时刻真实录像分段为准</strong>——无分段的按钮置灰并提示）；左右滑翻看上一条/下一条，进入即自动标记已读。</li><li>红点/角标只统计"关注+告警"级未读；"提示"级仅记录不打扰。</li></ul>
+<h3>6. 通道管理（operator+）</h3>
+<ul><li>通道页右上角添加：类型支持 RTSP / ONVIF（同网段即插即用扫描）/ USB / 测试源 / <strong>GB28181 国标</strong>（source 填 20 位国标编号）/ <strong>手机推流</strong>（配采集端 App 用，无需源地址）。</li><li>通道多时按需查找：通道列表<strong>分页加载</strong>（滚到底自动续页），顶部<strong>搜索框</strong>按名称/来源模糊查找，支持按<strong>分组</strong>筛选；通道的分组在编辑弹窗设置，分组清单由服务端自动汇总。</li><li>关键开关：<strong>录像</strong>（关闭后事件将无法回看前后片段，编辑页有提示）、<strong>移动检测</strong>、<strong>AI 检测</strong>。</li><li>通道级高级选项（编辑弹窗）：<strong>录像分段</strong>（跟随系统 / 15s~1h 覆盖全局默认 300s）、<strong>检测类别</strong>（AI 开启时可选 人形/车辆/宠物，全取消回落仅人形）、<strong>拉流音频</strong>（RTSP/ONVIF 源；开启后录像与播放出声）、<strong>运动补偿</strong>（摄像头震动场景治误报）。</li><li><strong>人脸策略（五选一）</strong>：</li></ul>
+<table><thead><tr><th>模式</th><th>行为</th><th>适用</th></tr></thead><tbody><tr><td>关闭</td><td>不做识别，人形照常告警</td><td>车库/过道等无人脸需求</td></tr><tr><td>仅检测</td><td>识别并记录身份，不改变告警行为</td><td>想先看识别效果</td></tr><tr><td>白名单</td><td>库内人（勾选分组）出现完全静默；<strong>陌生人才告警</strong></td><td>家中/办公室（推荐默认）</td></tr><tr><td>布控告警</td><td>命中勾选分组即产生"关注"级人脸事件</td><td>重点人员布防</td></tr><tr><td>全量记录</td><td>人员出现只记录"提示"级，不推送不占红点</td><td>门口/走廊等公共区域</td></tr></tbody></table>
+<ul><li>白名单/布控需同时勾选生效的名单分组；<strong>分组为空时该策略永不命中</strong>。</li></ul>
+<h3>7. 人脸库（operator+）</h3>
+<ul><li>设置 → 人脸库：从相册选 1~5 张注册（服务端自动检测人脸并提取特征；照片需清晰正脸）。同一人可追加照片提升识别率。</li><li>支持：改名/改分组、追加照片、删除（连同照片文件）。查看当前识别就绪状态与底库条数（页面顶部状态条）。</li><li>建议按用途分组：<code>family</code>（家人/白名单）、<code>suspect</code>（布控）、<code>staff</code>（员工）等，再在通道上按组引用。</li></ul>
+<h3>8. 用户与授权（admin）</h3>
+<ul><li>设置 → 用户管理：创建 admin/operator/viewer；删除用户自动清理其授权与已读记录。</li><li>通道授权（grants）：为用户勾选可见通道；用于把 viewer 限制在特定通道（如小区物业只看公共区）。</li></ul>
+<h3>9. 运营中心（admin）</h3>
+<ul><li>设置 → 运营中心：健康诊断（流媒体服务可达性 / 数据库 / 节点 / 磁盘）、运营日报（事件分型 / 通道在线率 / 录像量）、版本与部署形态。非 admin 账号进入时诊断等卡片自动隐藏。</li></ul>
+<h3>10. 常见问题（FAQ）</h3>
+<p><strong>Q：人脸事件不出现？</strong></p>
+<p>依次排查三件事：① 通道的人脸策略模式与名单分组是否配置（空分组=永不命中）；② 画面里是否真的出现清晰正脸；③ 服务端 <code>face_status</code> 是否 ready（<code>/system/stats</code> 或人脸库页顶部）。识别在人形事件之外独立运行，被布控命中才产生人脸事件。</p>
+<p><strong>Q：事件详情里"事件视频"报错/按钮置灰？</strong></p>
+<p>事件前后片段依赖<strong>事件发生时刻</strong>的录像分段。当时通道未开录像（或事件早于开启录像的时间点）则无法回看——不会补录，请确认通道录像开关已打开。</p>
+<p><strong>Q：AI 状态显示"不可用/降级"？</strong></p>
+<p>两种原因：① <strong>当前是 Windows 版本</strong>——AI 仅在 Linux 构建中提供，Windows 版本一律不启用 AI（详见《部署硬件要求》第八节）；② Linux 下模型文件缺失，重新执行模型下载脚本后重启服务即可。</p>
+<p><strong>Q：改完密码后所有设备都掉线了？</strong></p>
+<p>这是设计行为（令牌版本撤销）：改密码作废该账号全部已发令牌，用新密码重新登录即可。</p>
+<p><strong>Q：未读红点数字很大？</strong></p>
+<p>红点只统计"关注/告警"级；若仍偏多，批量已读（事件页右上角 ✓）或检查通道是否误配了"布控"模式而实际应使用"白名单/全量记录"。</p>
+<p><strong>Q：AI 模型（人形/人脸）的许可到底是什么？</strong></p>
+<p>Hawkeye 的 AI 能力全档位统一提供。<strong>默认只使用可商用、可再分发的开源模型</strong>，不开箱引入任何有许可争议的组件：</p>
+<ul><li><strong>人形/车辆/宠物检测</strong>：<code>yolox_nano</code>（Apache-2.0），默认启用。</li><li><strong>人脸识别</strong>：YuNet（MIT）+ SFace（Apache-2.0），两个模型文件就位即启用；任一缺失则人脸能力直接关闭——安全默认，不会静默换成有风险的方案。</li><li><strong>可选替换</strong>：如需更高精度，可自行替换为 <code>yolov8n</code>（AGPL-3.0，随附可能触发源码披露义务）或 insightface 预训练模型（仅限非商业研究）。<strong>这两者的许可由使用方自行取得并承担</strong>，替换方式见 <code>config.yaml</code> 的 <code>ai_detection_model_format</code> / <code>ai_face_model_format</code>。</li><li>切换人脸方案后注意：两种 embedding 维度不同（128 vs 512），<strong>必须重新注册人脸底库</strong>，否则全部识别失败。</li><li>任何模型缺失时 AI 自动降级为纯运动检测，主链路不受影响；<code>face_status</code> / <code>ai_status</code> 可观测。</li><li>需要重新获取模型时执行项目附带的模型下载脚本即可，默认只下载 Apache-2.0 / MIT 组件。</li></ul><div class='footer'>Hawkeye 使用手册（面向终端用户） · 版本 v1.0 · 2026-12-15 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div></body></html>
