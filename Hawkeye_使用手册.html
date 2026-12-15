@@ -50,16 +50,10 @@ hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
 <h3>9. 运营中心（admin）</h3>
 <ul><li>设置 → 运营中心：健康诊断（流媒体服务可达性 / 数据库 / 节点 / 磁盘）、运营日报（事件分型 / 通道在线率 / 录像量）、版本与部署形态。非 admin 账号进入时诊断等卡片自动隐藏。</li></ul>
 <h3>10. 常见问题（FAQ）</h3>
-<p><strong>Q：人脸事件不出现？</strong></p>
-<p>依次排查三件事：① 通道的人脸策略模式与名单分组是否配置（空分组=永不命中）；② 画面里是否真的出现清晰正脸；③ 服务端 <code>face_status</code> 是否 ready（<code>/system/stats</code> 或人脸库页顶部）。识别在人形事件之外独立运行，被布控命中才产生人脸事件。</p>
-<p><strong>Q：事件详情里"事件视频"报错/按钮置灰？</strong></p>
-<p>事件前后片段依赖<strong>事件发生时刻</strong>的录像分段。当时通道未开录像（或事件早于开启录像的时间点）则无法回看——不会补录，请确认通道录像开关已打开。</p>
-<p><strong>Q：AI 状态显示"不可用/降级"？</strong></p>
-<p>两种原因：① <strong>当前是 Windows 版本</strong>——AI 仅在 Linux 构建中提供，Windows 版本一律不启用 AI（详见《部署硬件要求》第八节）；② Linux 下模型文件缺失，重新执行模型下载脚本后重启服务即可。</p>
-<p><strong>Q：改完密码后所有设备都掉线了？</strong></p>
-<p>这是设计行为（令牌版本撤销）：改密码作废该账号全部已发令牌，用新密码重新登录即可。</p>
-<p><strong>Q：未读红点数字很大？</strong></p>
-<p>红点只统计"关注/告警"级；若仍偏多，批量已读（事件页右上角 ✓）或检查通道是否误配了"布控"模式而实际应使用"白名单/全量记录"。</p>
-<p><strong>Q：AI 模型（人形/人脸）的许可到底是什么？</strong></p>
-<p>Hawkeye 的 AI 能力全档位统一提供。<strong>默认只使用可商用、可再分发的开源模型</strong>，不开箱引入任何有许可争议的组件：</p>
+<p><strong>Q：人脸事件不出现？</strong>依次排查三件事：① 通道的人脸策略模式与名单分组是否配置（空分组=永不命中）；② 画面里是否真的出现清晰正脸；③ 服务端 <code>face_status</code> 是否 ready（<code>/system/stats</code> 或人脸库页顶部）。识别在人形事件之外独立运行，被布控命中才产生人脸事件。</p>
+<p><strong>Q：事件详情里"事件视频"报错/按钮置灰？</strong>事件前后片段依赖<strong>事件发生时刻</strong>的录像分段。当时通道未开录像（或事件早于开启录像的时间点）则无法回看——不会补录，请确认通道录像开关已打开。</p>
+<p><strong>Q：AI 状态显示"不可用/降级"？</strong>两种原因：① <strong>当前是 Windows 版本</strong>——AI 仅在 Linux 构建中提供，Windows 版本一律不启用 AI（详见《部署硬件要求》第八节）；② Linux 下模型文件缺失，重新执行模型下载脚本后重启服务即可。</p>
+<p><strong>Q：改完密码后所有设备都掉线了？</strong>这是设计行为（令牌版本撤销）：改密码作废该账号全部已发令牌，用新密码重新登录即可。</p>
+<p><strong>Q：未读红点数字很大？</strong>红点只统计"关注/告警"级；若仍偏多，批量已读（事件页右上角 ✓）或检查通道是否误配了"布控"模式而实际应使用"白名单/全量记录"。</p>
+<p><strong>Q：AI 模型（人形/人脸）的许可到底是什么？</strong> Hawkeye 的 AI 能力全档位统一提供。<strong>默认只使用可商用、可再分发的开源模型</strong>，不开箱引入任何有许可争议的组件：</p>
 <ul><li><strong>人形/车辆/宠物检测</strong>：<code>yolox_nano</code>（Apache-2.0），默认启用。</li><li><strong>人脸识别</strong>：YuNet（MIT）+ SFace（Apache-2.0），两个模型文件就位即启用；任一缺失则人脸能力直接关闭——安全默认，不会静默换成有风险的方案。</li><li><strong>可选替换</strong>：如需更高精度，可自行替换为 <code>yolov8n</code>（AGPL-3.0，随附可能触发源码披露义务）或 insightface 预训练模型（仅限非商业研究）。<strong>这两者的许可由使用方自行取得并承担</strong>，替换方式见 <code>config.yaml</code> 的 <code>ai_detection_model_format</code> / <code>ai_face_model_format</code>。</li><li>切换人脸方案后注意：两种 embedding 维度不同（128 vs 512），<strong>必须重新注册人脸底库</strong>，否则全部识别失败。</li><li>任何模型缺失时 AI 自动降级为纯运动检测，主链路不受影响；<code>face_status</code> / <code>ai_status</code> 可观测。</li><li>需要重新获取模型时执行项目附带的模型下载脚本即可，默认只下载 Apache-2.0 / MIT 组件。</li></ul><div class='footer'>Hawkeye 使用手册（面向终端用户） · 版本 v1.0 · 2026-12-15 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div></body></html>
