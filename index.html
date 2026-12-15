@@ -111,6 +111,7 @@
   .metric b { display: block; font-size: 24px; font-weight: 800; color: var(--gold); letter-spacing: .5px; }
   .metric span { font-size: 13px; color: var(--text-2); }
   @media (max-width: 760px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .metrics { grid-template-columns: 1fr; } .metric { padding: 14px 16px; } .hero h1 { font-size: clamp(26px, 7.4vw, 34px); } .hero p.lead { font-size: 15.5px; } .hero h1, .hero p.lead { overflow-wrap: anywhere; } }
 
   /* ---------- 分屏演示 ---------- */
   .demo-band { padding: 56px 0 8px; }
@@ -306,7 +307,7 @@
       <div class="metric"><b>110~150ms</b><span data-i18n="m1s">完整端到端延迟（采集→播放）局域网真机实测</span></div>
       <div class="metric"><b>H.265</b><span data-i18n="m5s">手机硬编 → 零转码直传 → WebRTC 直解，全链路打通</span></div>
       <div class="metric"><b>16 分屏</b><span data-i18n="m2s">一主多副 + 等分网格自由切换</span></div>
-      <div class="metric"><b>25~50 路</b><span data-i18n="m3s">单节点承载，节点可水平扩展</span></div>
+      <div class="metric"><b>25~50 路</b><span data-i18n="m3s">单节点承载（720p 档）；1080p 按上行带宽核算</span></div>
     </div>
   </div>
 </header>
@@ -435,7 +436,7 @@
     </div>
     <div class="forms">
       <div class="form-card reveal"><b>allinone</b><p data-i18n="d1p">单进程默认形态，≤32 路演示 / 边缘场景，一键安装脚本 + Docker Compose。</p></div>
-      <div class="form-card reveal"><b>core + node</b><p data-i18n="d2p">控制面 / 工作节点分离，单节点 25~50 路，100+ 路 4K 多机水平扩展。</p></div>
+      <div class="form-card reveal"><b>core + node</b><p data-i18n="d2p">控制面 / 工作节点分离，单节点 25~50 路（720p 档；1080p24 按上行算：百兆约 9 路、500 兆约 48 路），多机水平扩展至 100+ 路 4K。</p></div>
       <div class="form-card reveal"><b>edge-push</b><p data-i18n="d3p">边缘零转码推流 → 中心汇聚，跨网点位只走信令，节省上行带宽。</p></div>
       <div class="form-card reveal"><b>relay</b><p data-i18n="d4p">TLS 反代网关安全出公网，可选部署；远程播放经内置打洞中继自动转发。</p></div>
     </div>
@@ -591,7 +592,7 @@
  "m1s": "完整端到端延迟（采集→播放）局域网真机实测",
  "m5s": "手机硬编 → 零转码直传 → WebRTC 直解，全链路打通",
  "m2s": "一主多副 + 等分网格自由切换",
- "m3s": "单节点承载，节点可水平扩展",
+ "m3s": "单节点承载（720p 档）；1080p 按上行带宽核算",
  "m4s": "客户端零云端依赖，直连你的服务器",
  "demo-title": "实时监控 · 多路预览",
  "demo-master": "一主多副",
@@ -631,7 +632,7 @@
  "d-h2": "从单机到集群，按规模生长",
  "d-p": "同一份代码四种角色，allinone 单进程开箱即用，规模化时控制面与工作节点分离水平扩展。",
  "d1p": "单进程默认形态，≤32 路演示 / 边缘场景，一键安装脚本 + Docker Compose。",
- "d2p": "控制面 / 工作节点分离，单节点 25~50 路，100+ 路 4K 多机水平扩展。",
+ "d2p": "控制面 / 工作节点分离，单节点 25~50 路（720p 档；1080p24 按上行算：百兆约 9 路、500 兆约 48 路），多机水平扩展至 100+ 路 4K。",
  "d3p": "边缘零转码推流 → 中心汇聚，跨网点位只走信令，节省上行带宽。",
  "d4p": "TLS 反代网关安全出公网，可选部署；远程播放经内置打洞中继自动转发。",
  "d5b": "一键安装",
@@ -686,7 +687,7 @@
  "m1s": "End-to-end (camera to playback) latency, measured on real device over LAN",
  "m5s": "Phone hardware encoding → zero-transcode pass-through → direct WebRTC decode",
  "m2s": "Master + grid layouts, switch freely",
- "m3s": "Channels per node, scale out horizontally",
+ "m3s": "Per node at 720p; 1080p bounded by uplink",
  "m4s": "Zero cloud dependency — clients connect straight to your server",
  "demo-title": "Live monitoring · multi-view",
  "demo-master": "1 master + 4",
@@ -726,7 +727,7 @@
  "d-h2": "From one box to a cluster, growing with scale",
  "d-p": "One codebase, four roles: allinone runs out of the box as a single process; at scale, control plane and worker nodes separate for horizontal growth.",
  "d1p": "Single-process default for ≤32-channel demos / edge sites; one-line installer + Docker Compose.",
- "d2p": "Control plane / workers separated; 25–50 channels per node, 100+ 4K channels across machines.",
+ "d2p": "Control plane / workers separated; 25–50 channels per node at 720p (1080p24 is uplink-bound: ~9 channels on 100 Mbps, ~48 on 500 Mbps); 100+ 4K channels across machines.",
  "d3p": "Edge zero-transcode streaming → central aggregation; remote sites carry signaling only, saving upload bandwidth.",
  "d4p": "TLS reverse-proxy gateway for safe public exposure, optional; remote playback relays via the built-in hole-punching relay.",
  "d5b": "One-click install",
