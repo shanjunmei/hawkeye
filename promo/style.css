@@ -155,3 +155,25 @@ footer a:hover { color: var(--gold); }
   .hero { padding: 48px 0 36px; }
   section { padding: 36px 0; }
 }
+
+/* ---------- 方案页场景配图（AI 生成示意图，非真实拍摄） ---------- */
+.figband { padding: 6px 0 2px; }
+.promo-fig { margin: 0; }
+.promo-fig img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius); border: 1px solid var(--border);
+  box-shadow: 0 20px 56px rgba(0,0,0,.38);
+  background: var(--bg-elev);
+}
+.promo-fig figcaption {
+  margin-top: 10px; text-align: center;
+  font-size: 12px; letter-spacing: .04em; color: var(--text-2);
+}
+body[data-theme="light"] .promo-fig img { box-shadow: 0 16px 40px rgba(30,36,48,.14); }
+@media (max-width: 640px) { .promo-fig img { border-radius: 10px; } }
+
+/* 卡片恰好 4 张时走 2×2，避免固定 3 列造成第 4 张落单
+   （限定 min-width:721px，避免覆盖 720 断点的单列布局） */
+@media (min-width: 721px) {
+  .grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
