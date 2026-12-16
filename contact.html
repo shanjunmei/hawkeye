@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawkeye · 联系我们</title>
+<meta name="description" content="联系 Hawkeye：填写场景与规模，页面在你本机生成一段结构化摘要，复制后发邮件或加微信即可。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="promo/style.css">
+<style>
+  .lead-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; margin-top: 26px; align-items: start; }
+  @media (max-width: 860px) { .lead-grid { grid-template-columns: 1fr; } }
+  .card-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .fld { margin-bottom: 16px; }
+  .fld > label { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 7px; letter-spacing: .02em; }
+  .fld input[type="text"], .fld select, .fld textarea {
+    width: 100%; padding: 10px 12px; font-size: 14px; font-family: inherit;
+    background: var(--bg-elev); color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px; outline: none;
+  }
+  .fld input[type="text"]:focus, .fld select:focus, .fld textarea:focus { border-color: var(--gold); }
+  .fld textarea { min-height: 92px; resize: vertical; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips label {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    font-size: 13.5px; color: var(--text-2);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px;
+    background: var(--ghost, rgba(255,255,255,.02));
+  }
+  .chips input { accent-color: var(--gold); }
+  .chips label:has(input:checked) { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+  .act { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .act .btn { cursor: pointer; border: 0; font-family: inherit; }
+  .act .btn.sec { border: 1px solid var(--border); }
+  #preview {
+    width: 100%; min-height: 268px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12.5px; line-height: 1.65; white-space: pre-wrap;
+    background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px; outline: none; resize: vertical;
+  }
+  .hint { font-size: 12.5px; color: var(--text-2); margin-top: 10px; line-height: 1.6; }
+  .hint b { color: var(--text); }
+  .ways { display: grid; gap: 10px; margin-top: 14px; }
+  .way { display: flex; gap: 10px; align-items: baseline; font-size: 14px; }
+  .way span.k { color: var(--text-2); min-width: 78px; font-size: 13px; }
+  .way code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--gold); font-size: 14px; }
+  .copied { color: var(--green, #34D399); font-size: 13px; margin-left: 4px; opacity: 0; transition: opacity .2s; }
+  .copied.on { opacity: 1; }
+</style>
+<link rel="canonical" href="https://shanjunmei.github.io/hawkeye/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hawkeye">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Hawkeye · 联系我们">
+<meta property="og:description" content="把场景、路数、部署环境写清楚，页面在你的浏览器里生成结构化摘要，复制即可发邮件或微信，不用来回追问。">
+<meta property="og:url" content="https://shanjunmei.github.io/hawkeye/contact.html">
+<meta property="og:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hawkeye · 联系我们">
+<meta name="twitter:description" content="把场景、路数、部署环境写清楚，页面在你的浏览器里生成结构化摘要，复制即可发邮件或微信，不用来回追问。">
+<meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
+</head>
+<body>
+<nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Hawkeye</span></a><div class="nav-links"><a href="index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a><a href="index.html#features"><span class="zh-only">核心能力</span><span class="en-only">Capabilities</span></a><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><details class="nav-more"><summary><span class="zh-only">更多</span><span class="en-only">More</span></summary><div class="nav-more-menu"><a href="index.html#phone"><span class="zh-only">手机变摄像头</span><span class="en-only">Phone as camera</span></a><a href="index.html#deploy"><span class="zh-only">部署形态</span><span class="en-only">Deployment</span></a><a href="index.html#security"><span class="zh-only">安全与隐私</span><span class="en-only">Security</span></a><a href="index.html#ops"><span class="zh-only">可运维性</span><span class="en-only">Operability</span></a><div class="sep"></div><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a></div></details><a class="nav-cta" href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div><div class="nav-ctl"><button class="ctl" id="themeBtn" aria-label="切换主题">🌓</button><button class="ctl" id="langBtn" aria-label="切换语言">EN</button></div></div></nav>
+
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html" data-i18n="nav-home">首页</a><span>›</span><span data-i18n="crumb-self">联系我们</span></div>
+  <span class="tag" data-i18n="tag">联系与试点申请</span>
+  <h1 data-i18n="h1">把场景说清楚，报价一次到位</h1>
+  <p class="sub" data-i18n="sub">下面这张表不会提交到任何服务器——摘要在你自己的浏览器里生成。复制它发邮件、或直接复制微信号添加，我们按你给的信息回方案，不用来回追问。</p>
+</div></section>
+
+<section style="padding-top: 0;"><div class="wrap">
+  <div class="lead-grid">
+
+    <div class="card-box">
+      <div class="fld">
+        <label data-i18n="l-name">怎么称呼你</label>
+        <input type="text" id="f-name" data-i18n-ph="ph-name" placeholder="例如：张工 / 李先生">
+      </div>
+      <div class="fld">
+        <label data-i18n="l-role">你的身份</label>
+        <select id="f-role">
+          <option value="" data-i18n="o-none">请选择</option>
+          <option value="个人用户" data-i18n="o-r1">个人用户（家庭 / 自用）</option>
+          <option value="企业 IT 或运维" data-i18n="o-r2">企业 IT / 运维负责人</option>
+          <option value="系统集成商" data-i18n="o-r3">系统集成商 / 安防工程商</option>
+          <option value="渠道或硬件商" data-i18n="o-r4">渠道商 / 硬件厂商</option>
+          <option value="其他" data-i18n="o-r5">其他</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label data-i18n="l-contact">邮箱或微信（回你的地方）</label>
+        <input type="text" id="f-contact" data-i18n-ph="ph-contact" placeholder="例如：you@example.com 或 微信号">
+      </div>
+      <div class="fld">
+        <label data-i18n="l-scene">使用场景</label>
+        <select id="f-scene">
+          <option value="" data-i18n="o-none">请选择</option>
+          <option value="家庭 / 自建房" data-i18n="o-s1">家庭 / 自建房 / 小院</option>
+          <option value="店铺 / 小场所" data-i18n="o-s2">店铺 / 小场所</option>
+          <option value="园区 / 厂区" data-i18n="o-s3">园区 / 厂区 / 仓库</option>
+          <option value="连锁多店" data-i18n="o-s4">连锁多店 / 多网点</option>
+          <option value="学校 / 政企" data-i18n="o-s5">学校 / 医院 / 政企</option>
+          <option value="还没定" data-i18n="o-s6">还没定，先了解</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label data-i18n="l-scale">点位规模</label>
+        <select id="f-scale">
+          <option value="" data-i18n="o-none">请选择</option>
+          <option value="1–8 路" data-i18n="o-c1">1–8 路</option>
+          <option value="9–16 路" data-i18n="o-c2">9–16 路</option>
+          <option value="17–64 路" data-i18n="o-c3">17–64 路</option>
+          <option value="65–256 路" data-i18n="o-c4">65–256 路</option>
+          <option value="256 路以上" data-i18n="o-c5">256 路以上</option>
+          <option value="还没定" data-i18n="o-c6">还没定</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label data-i18n="l-need">你希望以什么形式推进</label>
+        <select id="f-need">
+          <option value="" data-i18n="o-none">请选择</option>
+          <option value="采购报价" data-i18n="o-n1">直接要报价与授权方式</option>
+          <option value="30 天试点验证" data-i18n="o-n2">30 天试点验证（按项目受理）</option>
+          <option value="技术方案沟通" data-i18n="o-n3">技术方案 / 部署可行性沟通</option>
+          <option value="渠道合作" data-i18n="o-n4">渠道 / 分销 / OEM 合作</option>
+          <option value="先了解" data-i18n="o-n5">先了解，暂不采购</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label data-i18n="l-focus">你更在意哪些（可多选）</label>
+        <div class="chips">
+          <label><input type="checkbox" value="总成本" data-i18n-c="ch1"><span data-i18n="ch1">长期总成本</span></label>
+          <label><input type="checkbox" value="数据本地" data-i18n-c="ch2"><span data-i18n="ch2">数据不出内网</span></label>
+          <label><input type="checkbox" value="AI 检测" data-i18n-c="ch3"><span data-i18n="ch3">AI 检测 / 人脸</span></label>
+          <label><input type="checkbox" value="旧设备利旧" data-i18n-c="ch4"><span data-i18n="ch4">旧摄像头 / 旧手机利旧</span></label>
+          <label><input type="checkbox" value="运维可见" data-i18n-c="ch5"><span data-i18n="ch5">出问题好排查</span></label>
+          <label><input type="checkbox" value="国产化与合规" data-i18n-c="ch6"><span data-i18n="ch6">合规 / 国产化要求</span></label>
+        </div>
+      </div>
+      <div class="fld">
+        <label data-i18n="l-note">补充说明（选填）</label>
+        <textarea id="f-note" data-i18n-ph="ph-note" placeholder="例如：现有 12 个海康摄像头、一台群晖；希望录像留 30 天；预算范围；必须落地的验收要求。"></textarea>
+      </div>
+      <div class="act">
+        <button class="btn pri" id="btnMail" data-i18n="b-mail">生成并用邮件发送</button>
+        <button class="btn sec" id="btnCopy" data-i18n="b-copy">只复制摘要</button>
+        <span class="copied" id="copied" data-i18n="b-copied">已复制</span>
+      </div>
+      <p class="hint" data-i18n="hint1">点「用邮件发送」会打开你本机的邮件客户端，正文已填好；如果机器上没配邮件客户端（点了没反应），就用「只复制摘要」，把内容粘到任意邮箱发给 445052471@qq.com。</p>
+    </div>
+
+    <div>
+      <div class="card-box">
+        <div style="font-size:13px;color:var(--text-2);margin-bottom:8px;" data-i18n="pv-title">摘要预览（本地生成，不会上传）</div>
+        <textarea id="preview" readonly></textarea>
+        <p class="hint" data-i18n="hint2">摘要里只包含你填的内容。<b>页面没有任何后端</b>，关掉浏览器就没了，不会留存在服务器上。</p>
+      </div>
+      <div class="card-box" style="margin-top: 16px;">
+        <div style="font-size:13px;color:var(--text-2);margin-bottom:6px;" data-i18n="ways-title">也可以直接用下面任一方式</div>
+        <div class="ways">
+          <div class="way"><span class="k" data-i18n="w-mail">邮件</span><code>445052471@qq.com</code></div>
+          <div class="way"><span class="k" data-i18n="w-wx">微信</span><code>445052471</code></div>
+        </div>
+        <p class="hint" data-i18n="hint3">工作日一般 24 小时内回；带场景、路数、现有设备的咨询会回得更快。价格全部公开在定价页，不需要先聊才给价。</p>
+        <div class="act" style="margin-top: 12px;">
+          <a class="btn sec" href="pricing.html" data-i18n="b-price">先看明码定价</a>
+          <a class="btn sec" href="promo/index.html" data-i18n="b-plans">按场景选型</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p data-i18n="f-txt">Hawkeye · 自托管视频监控系统 · 软件授权一次买断，数据留在你自己的机器上。</p>
+  <div class="foot-links"><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a><a href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div>
+</div></footer>
+
+<script>
+const THEME_KEY="he-theme",LANG_KEY="he-lang";
+const MAIL="445052471@qq.com";
+const I18N={
+zh:{
+ "doc-title":"Hawkeye · 联系我们","nav-home":"首页","crumb-self":"联系我们",
+ tag:"联系与试点申请",h1:"把场景说清楚，报价一次到位",
+ sub:"下面这张表不会提交到任何服务器——摘要在你自己的浏览器里生成。复制它发邮件、或直接复制微信号添加，我们按你给的信息回方案，不用来回追问。",
+ "l-name":"怎么称呼你","ph-name":"例如：张工 / 李先生",
+ "l-role":"你的身份","o-none":"请选择","o-r1":"个人用户（家庭 / 自用）","o-r2":"企业 IT / 运维负责人","o-r3":"系统集成商 / 安防工程商","o-r4":"渠道商 / 硬件厂商","o-r5":"其他",
+ "l-contact":"邮箱或微信（回你的地方）","ph-contact":"例如：you@example.com 或 微信号",
+ "l-scene":"使用场景","o-s1":"家庭 / 自建房 / 小院","o-s2":"店铺 / 小场所","o-s3":"园区 / 厂区 / 仓库","o-s4":"连锁多店 / 多网点","o-s5":"学校 / 医院 / 政企","o-s6":"还没定，先了解",
+ "l-scale":"点位规模","o-c1":"1–8 路","o-c2":"9–16 路","o-c3":"17–64 路","o-c4":"65–256 路","o-c5":"256 路以上","o-c6":"还没定",
+ "l-need":"你希望以什么形式推进","o-n1":"直接要报价与授权方式","o-n2":"30 天试点验证（按项目受理）","o-n3":"技术方案 / 部署可行性沟通","o-n4":"渠道 / 分销 / OEM 合作","o-n5":"先了解，暂不采购",
+ "l-focus":"你更在意哪些（可多选）",
+ ch1:"长期总成本",ch2:"数据不出内网",ch3:"AI 检测 / 人脸",ch4:"旧摄像头 / 旧手机利旧",ch5:"出问题好排查",ch6:"合规 / 国产化要求",
+ "l-note":"补充说明（选填）","ph-note":"例如：现有 12 个海康摄像头、一台群晖；希望录像留 30 天；预算范围；必须落地的验收要求。",
+ "b-mail":"生成并用邮件发送","b-copy":"只复制摘要","b-copied":"已复制",
+ hint1:"点「用邮件发送」会打开你本机的邮件客户端，正文已填好；如果机器上没配邮件客户端（点了没反应），就用「只复制摘要」，把内容粘到任意邮箱发给 445052471@qq.com。",
+ "pv-title":"摘要预览（本地生成，不会上传）",
+ hint2:"摘要里只包含你填的内容。这个页面没有任何后端，关掉浏览器就没了，不会留存在服务器上。",
+ "ways-title":"也可以直接用下面任一方式","w-mail":"邮件","w-wx":"微信",
+ hint3:"工作日一般 24 小时内回；带场景、路数、现有设备的咨询会回得更快。价格全部公开在定价页，不需要先聊才给价。",
+ "b-price":"先看明码定价","b-plans":"按场景选型",
+ "f-txt":"Hawkeye · 自托管视频监控系统 · 软件授权一次买断，数据留在你自己的机器上。",
+ "sg-title":"【Hawkeye 咨询】","sg-note":"— 摘要在本机生成，来自 contact 页。",
+ "pv-empty":"（填完上面的信息，这里会自动生成可复制的摘要）"
+},
+en:{
+ "doc-title":"Hawkeye · Contact","nav-home":"Home","crumb-self":"Contact",
+ tag:"Contact & pilot application",h1:"Describe your site once, get a straight quote",
+ sub:"This form never posts anywhere — the summary is generated in your own browser. Copy it into an email, or add us on WeChat, and we reply based on what you wrote instead of another round of questions.",
+ "l-name":"What should we call you","ph-name":"e.g. Mr. Zhang",
+ "l-role":"You are","o-none":"Select one","o-r1":"Home / personal user","o-r2":"IT / operations owner","o-r3":"System integrator / security contractor","o-r4":"Reseller / hardware vendor","o-r5":"Other",
+ "l-contact":"Email or WeChat (where we reply)","ph-contact":"e.g. you@example.com or WeChat ID",
+ "l-scene":"Site type","o-s1":"Home / house / small yard","o-s2":"Shop / small site","o-s3":"Campus / factory / warehouse","o-s4":"Chain stores / multiple sites","o-s5":"School / hospital / public sector","o-s6":"Not decided yet",
+ "l-scale":"Camera count","o-c1":"1–8","o-c2":"9–16","o-c3":"17–64","o-c4":"65–256","o-c5":"More than 256","o-c6":"Not decided",
+ "l-need":"How you want to proceed","o-n1":"Quote and licensing options","o-n2":"30-day pilot (project-based)","o-n3":"Technical / deployment feasibility","o-n4":"Reseller / distribution / OEM","o-n5":"Just looking for now",
+ "l-focus":"What matters most (multi-select)",
+ ch1:"Long-term total cost",ch2:"Data stays on-prem",ch3:"AI detection / faces",ch4:"Reuse existing cameras and phones",ch5:"Debuggable when it breaks",ch6:"Compliance / domestic stack",
+ "l-note":"Anything else (optional)","ph-note":"e.g. 12 existing Hikvision cameras and one Synology; 30-day retention; budget range; acceptance criteria.",
+ "b-mail":"Generate and send by email","b-copy":"Copy summary only","b-copied":"Copied",
+ hint1:"\"Send by email\" opens your local mail client with the body pre-filled. If no mail client is configured (the click does nothing), use \"Copy summary only\" and send it to 445052471@qq.com from any mailbox.",
+ "pv-title":"Summary preview (built locally, never uploaded)",
+ hint2:"The summary contains only what you typed. This page has no backend — close the browser and it is gone.",
+ "ways-title":"Or reach us directly","w-mail":"Email","w-wx":"WeChat",
+ hint3:"Usually answered within 24 hours on business days; faster when the site type, camera count and existing gear are included. All prices are published on the pricing page — no need to talk first.",
+ "b-price":"See published pricing","b-plans":"Pick by scenario",
+ "f-txt":"Hawkeye · self-hosted video surveillance · one-time software license, data stays on your machine.",
+ "sg-title":"[Hawkeye inquiry]","sg-note":"— Summary generated locally on the contact page.",
+ "pv-empty":"(Fill in the fields above and a copyable summary appears here)"
+}};
+
+function applyLang(l){
+  document.documentElement.lang = l==="en" ? "en" : "zh-CN";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=I18N[l][el.getAttribute("data-i18n")]; if(v!=null) el.textContent=v; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ const v=I18N[l][el.getAttribute("data-i18n-ph")]; if(v!=null) el.setAttribute("placeholder",v); });
+  document.title = I18N[l]["doc-title"];
+  localStorage.setItem(LANG_KEY,l);
+  document.getElementById("langBtn").textContent = l==="zh" ? "EN" : "中";
+  build();
+}
+function applyTheme(t){ document.body.setAttribute("data-theme",t); localStorage.setItem(THEME_KEY,t); }
+document.getElementById("themeBtn").onclick=()=>applyTheme(document.body.getAttribute("data-theme")==="dark"?"light":"dark");
+document.getElementById("langBtn").onclick=()=>applyLang(document.documentElement.lang==="en"?"zh":"en");
+
+function lang(){ return document.documentElement.lang==="en" ? "en" : "zh"; }
+function val(id){ const el=document.getElementById(id); return (el.value||"").trim(); }
+function focusList(){
+  return Array.from(document.querySelectorAll(".chips input:checked")).map(c=>c.value);
+}
+function build(){
+  const L=lang(), t=I18N[L];
+  const focus = focusList();
+  const lines=[];
+  lines.push(t["sg-title"]+" " + [val("f-role"),val("f-scene"),val("f-scale")].filter(Boolean).join(" · "));
+  lines.push("");
+  lines.push((L==="en"?"Name: ":"称呼：") + (val("f-name")||"-"));
+  lines.push((L==="en"?"Role: ":"身份：") + (val("f-role")||"-"));
+  lines.push((L==="en"?"Contact: ":"联系方式：") + (val("f-contact")||"-"));
+  lines.push((L==="en"?"Site type: ":"场景：") + (val("f-scene")||"-"));
+  lines.push((L==="en"?"Cameras: ":"规模：") + (val("f-scale")||"-"));
+  lines.push((L==="en"?"Intent: ":"希望形式：") + (val("f-need")||"-"));
+  lines.push((L==="en"?"Priorities: ":"关注点：") + (focus.length ? focus.join(L==="en"?", ":"、") : "-"));
+  const note=val("f-note");
+  if(note){ lines.push(""); lines.push((L==="en"?"Notes:":"补充：")+"\n"+note); }
+  lines.push(""); lines.push(t["sg-note"]);
+  const body=lines.join("\n");
+  document.getElementById("preview").value = body;
+  return body;
+}
+function subject(){
+  const L=lang(), t=I18N[L];
+  const parts=[val("f-role"),val("f-scene"),val("f-scale")].filter(Boolean);
+  return t["sg-title"]+" "+(parts.length?parts.join(" · "):(L==="en"?"inquiry":"咨询"));
+}
+// 用 var 挂到 window 上：便于用户/支持时在控制台直接看当前 mailto，不用翻闭包
+var mailLink = "";
+function refreshMail(){ mailLink="mailto:"+MAIL+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(build()); }
+["f-name","f-role","f-contact","f-scene","f-scale","f-need","f-note"].forEach(id=>{
+  const el=document.getElementById(id); el.addEventListener("input",refreshMail); el.addEventListener("change",refreshMail);
+});
+document.querySelectorAll(".chips input").forEach(c=>c.addEventListener("change",refreshMail));
+document.getElementById("btnMail").addEventListener("click",()=>{ refreshMail(); window.location.href=mailLink; });
+document.getElementById("btnCopy").addEventListener("click",async()=>{
+  const text=build();
+  const ta=document.getElementById("preview");
+  let ok=false;
+  try{ await navigator.clipboard.writeText(text); ok=true; }catch(e){}
+  if(!ok){ ta.focus(); ta.select(); try{ ok=document.execCommand("copy"); }catch(e){} }
+  const c=document.getElementById("copied");
+  c.classList.toggle("on",ok);
+  if(!ok){ ta.focus(); ta.select(); }
+  setTimeout(()=>c.classList.remove("on"),1800);
+});
+
+// 「更多」下拉：点别处收起
+document.addEventListener("click",(e)=>{ document.querySelectorAll(".nav-more[open]").forEach(d=>{ if(!e.target.closest(".nav-more")) d.removeAttribute("open"); }); });
+
+applyTheme(localStorage.getItem(THEME_KEY)||"dark");
+applyLang(localStorage.getItem(LANG_KEY)||"zh");
+refreshMail();
+</script>
+</body>
+</html>

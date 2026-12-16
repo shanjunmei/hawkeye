@@ -55,14 +55,51 @@
   }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: 0.5px; }
   .logo svg { color: var(--gold); }
-  .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--text-2); margin-left: auto; }
+  .nav-links { display: flex; gap: 20px; font-size: 14px; color: var(--text-2); margin-left: auto; align-items: center; }
   .nav-links a:hover { color: var(--text); }
   .nav-cta {
     background: var(--gold); color: #14110a; font-weight: 600; font-size: 14px;
     padding: 7px 16px; border-radius: 9px; transition: transform .15s, box-shadow .15s;
   }
   .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(232,163,61,.25); }
-  @media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+  /* 低频入口收进「更多」下拉：站点版注入，源站无元素时样式不生效 */
+  .nav-more { position: relative; }
+  .nav-more > summary {
+    list-style: none; cursor: pointer; color: var(--text-2);
+    display: flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .nav-more > summary::-webkit-details-marker { display: none; }
+  .nav-more > summary::after { content: "▾"; font-size: 10px; opacity: .7; }
+  .nav-more[open] > summary, .nav-more > summary:hover { color: var(--text); }
+  .nav-more-menu {
+    position: absolute; top: calc(100% + 14px); right: 0; min-width: 152px;
+    display: flex; flex-direction: column; padding: 7px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: 0 14px 34px var(--shadow-lg); z-index: 60;
+  }
+  .nav-more-menu a { padding: 8px 10px; border-radius: 8px; font-size: 13.5px; white-space: nowrap; display: block; }
+  .nav-more-menu a:hover { background: var(--bg-elev); color: var(--text); }
+  .nav-more-menu .sep { height: 1px; background: var(--border); margin: 6px 4px; }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; width: 100%; margin-top: 12px; font-size: 13px; }
+  .foot-links a { color: var(--text-2); }
+  .foot-links a:hover { color: var(--gold); }
+  /* 导航/页脚入口的中英双语靠 <html lang> 切换，不依赖本页 JS 字典 */
+  .en-only { display: none; }
+  html[lang="en"] .zh-only { display: none; }
+  html[lang="en"] .en-only { display: inline; }
+  /* 移动端：普通链接收起，「更多」下拉与「联系我们」保留 —— 手机上也要能到定价 / 方案 / 文档 */
+  @media (max-width: 760px) {
+    .nav-links { gap: 14px; }
+    .nav-links > a:not(.nav-cta) { display: none; }
+  }
+  /* 窄屏（≤480px）：nav 四项 + 主题/语言按钮要挤进 390px，逐项收紧间距与内边距 */
+  @media (max-width: 480px) {
+    .nav-inner { gap: 10px; padding: 0 14px; }
+    .nav-links { gap: 10px; }
+    .nav-cta { padding: 6px 11px; font-size: 13px; }
+    .logo { font-size: 15.5px; gap: 7px; }
+    .logo svg { width: 20px; height: 20px; }
+  }
 
   /* ---------- Hero ---------- */
   .hero { padding: 88px 0 40px; position: relative; overflow: hidden; }
@@ -268,28 +305,25 @@
   }
   .ctl:hover { color: var(--text); border-color: var(--text-2); }
 </style>
+<link rel="canonical" href="https://shanjunmei.github.io/hawkeye/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hawkeye">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Hawkeye — 自托管视频监控系统（NVR + AI）">
+<meta property="og:description" content="Hawkeye 自托管视频监控系统：ONVIF/RTSP/GB28181 接入、旧手机当摄像头、WebRTC 低延迟预览、录像回放与 AI 事件检测，数据留在自己机器上。软件授权买断、服务按年。">
+<meta property="og:url" content="https://shanjunmei.github.io/hawkeye/">
+<meta property="og:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hawkeye — 自托管视频监控系统（NVR + AI）">
+<meta name="twitter:description" content="Hawkeye 自托管视频监控系统：ONVIF/RTSP/GB28181 接入、旧手机当摄像头、WebRTC 低延迟预览、录像回放与 AI 事件检测，数据留在自己机器上。软件授权买断、服务按年。">
+<meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a class="logo" href="#top">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-      Hawkeye
-    </a>
-    <div class="nav-links">
-      <a href="#features" data-i18n="nav-features">核心能力</a>
-      <a href="#phone" data-i18n="nav-phone">手机变摄像头</a>
-      <a href="#deploy" data-i18n="nav-deploy">部署形态</a>
-      <a href="#security" data-i18n="nav-security">安全与隐私</a>
-      <a href="promo/index.html" data-i18n="site-plans">按需选型</a><a href="pricing.html" data-i18n="site-pricing">明码定价</a><a href="contracts/index.html" data-i18n="site-contracts">合同模板</a><a href="#start" class="nav-cta" data-i18n="nav-start">快速开始</a>
-    </div>
-    <div class="nav-ctl">
+<nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Hawkeye</span></a><div class="nav-links"><a href="index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a><a href="index.html#features"><span class="zh-only">核心能力</span><span class="en-only">Capabilities</span></a><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><details class="nav-more"><summary><span class="zh-only">更多</span><span class="en-only">More</span></summary><div class="nav-more-menu"><a href="index.html#phone"><span class="zh-only">手机变摄像头</span><span class="en-only">Phone as camera</span></a><a href="index.html#deploy"><span class="zh-only">部署形态</span><span class="en-only">Deployment</span></a><a href="index.html#security"><span class="zh-only">安全与隐私</span><span class="en-only">Security</span></a><a href="index.html#ops"><span class="zh-only">可运维性</span><span class="en-only">Operability</span></a><div class="sep"></div><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a></div></details><a class="nav-cta" href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div><div class="nav-ctl">
       <button class="ctl" id="langToggle" aria-label="切换语言">EN</button>
       <button class="ctl" id="thToggle" aria-label="切换主题">🌗</button>
-    </div>
-  </div>
-</nav>
+    </div></div></nav>
 
 <!-- ======================= HERO ======================= -->
 <header class="hero" id="top">
@@ -445,7 +479,7 @@
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="d6b">容器化</b><span data-i18n="d6p">：Dockerfile + docker-compose 开箱可用</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="d7b">AI 可选</b><span data-i18n="d7p">：无模型自动降级纯运动检测，主链路不阻断</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="d8b">推理加速</b><span data-i18n="d8p">：可选硬件加速与模型量化，CPU 典型 1.5~3 倍提速</span></span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="d9b">运行环境</b><span data-i18n="d9p">：Linux（x86_64 / ARM64）为生产形态，裸机 / Docker 容器 / 虚拟机均可部署；Windows 仅用于功能体验（不含 AI）</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="d9b">运行环境</b><span data-i18n="d9p">：Linux（x86_64 / ARM64）为生产形态，裸机或 Docker 容器部署；Windows 仅用于功能体验（不含 AI）</span></span></div>
     </div>
   </div>
 </section>
@@ -464,6 +498,25 @@
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="s4b">越权校验</b><span data-i18n="s4p">：事件快照 / 片段 / WS 事件按用户授权过滤</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="s5b">存储加密</b><span data-i18n="s5p">：App 令牌迁移系统级加密存储（Keystore / Keychain）</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="s6b">零云依赖</b><span data-i18n="s6p">：录像、事件、人脸特征全部留在你的服务器</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 可运维性 ======================= -->
+<section id="ops" style="padding-top: 24px;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="ops-kicker">可运维性</div>
+      <h2 data-i18n="ops-h2">出了问题不用猜：谁在跑旧版本、瓶颈卡在哪一层</h2>
+      <p data-i18n="ops-p">运维里最贵的不是硬件，是找不到原因的那几个小时。版本、过载、事件延迟、库写耗时固定落在同一组本地接口上，判读口径写进运维文档，不依赖任何第三方监控账号。</p>
+    </div>
+    <div class="sec-box reveal">
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o1b">版本台账</b><span data-i18n="o1p">：stats 接口的 clients 段按「端 · 版本 · 平台」聚合，一眼看出谁还在旧版本；节点心跳上报 v0.5.0 或 v0.5.0+dirty，节点列表给出实际在跑的二进制版本——这是运行时值，配置文件里写不出来。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o2b">启动即打印</b><span data-i18n="o2p">：每次启动输出版本号、git 提交、构建时间、Go 版本、操作系统与进程号——客户报障的第一句话就能对齐到底跑的是哪个构建。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o3b">过载可见</b><span data-i18n="o3p">：检测节拍丢弃数、AI 队列积压、事件降级与丢弃计数逐项暴露；过载是一条看得见的曲线，不是"偶发卡一下"的玄学。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o4b">发生时刻与处理时刻分离</b><span data-i18n="o4p">：多路同时告警时排队处理，事件上仍记录真实发生时间与端到端延迟，事后回看不会把"处理晚"误读成"发生晚"。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o5b">库写路径耗时</b><span data-i18n="o5p">：事件写入的 P95、慢写次数单独计数，直接回答"是不是数据库拖慢了链路"；实测单条写入 0.44 ms（约 2,280 条/秒），远高于实际事件负载。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o6b">离线可查</b><span data-i18n="o6p">：全部指标由本地 HTTP 接口给出，不上报、不回传、不需要注册监控平台；纯内网部署同样可查。</span></span></div>
     </div>
   </div>
 </section>
@@ -501,7 +554,7 @@
     <div data-i18n="foot1">Hawkeye · 自托管视频监控系统（NVR + AI）— 低延迟 · 数据不出内网</div>
     <div data-i18n="foot2">配套文档：架构说明 / API / 运维手册 / 成本对比（随产品交付提供）</div>
   </div>
-</footer>
+<div class="foot-links"><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a><a href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div></footer>
 
 <script>
   // ---------- 分屏演示 ----------
@@ -580,11 +633,12 @@
   const I18N = { zh: {
  "doc-title": "Hawkeye — 自托管视频监控系统（NVR + AI）",
  "site-plans": "按需选型",
- "site-pricing": "明码定价", "site-contracts": "合同模板",
+ "site-pricing": "明码定价",
  "nav-features": "核心能力",
  "nav-phone": "手机变摄像头",
  "nav-deploy": "部署形态",
  "nav-security": "安全与隐私",
+ "nav-ops": "可运维性",
  "nav-start": "快速开始",
  "hero-badge": "自托管部署 · 数据不出内网 · 无云依赖",
  "h1a": "自托管视频监控系统",
@@ -645,7 +699,7 @@
  "d8b": "推理加速",
  "d8p": "：可选硬件加速与模型量化，CPU 典型 1.5~3 倍提速",
   "d9b": "运行环境",
-  "d9p": "：Linux（x86_64 / ARM64）为生产形态，裸机 / Docker 容器 / 虚拟机均可部署；Windows 仅用于功能体验（不含 AI）",
+  "d9p": "：Linux（x86_64 / ARM64）为生产形态，裸机或 Docker 容器部署；Windows 仅用于功能体验（不含 AI）",
  "s-kicker": "安全与隐私",
  "s-h2": "数据不出内网，权限管到每一格画面",
  "s1b": "RBAC 三角色",
@@ -660,6 +714,21 @@
  "s5p": "：App 令牌迁移系统级加密存储（Keystore / Keychain）",
  "s6b": "零云依赖",
  "s6p": "：录像、事件、人脸特征全部留在你的服务器",
+ "ops-kicker": "可运维性",
+ "ops-h2": "出了问题不用猜：谁在跑旧版本、瓶颈卡在哪一层",
+ "ops-p": "运维里最贵的不是硬件，是找不到原因的那几个小时。版本、过载、事件延迟、库写耗时固定落在同一组本地接口上，判读口径写进运维文档，不依赖任何第三方监控账号。",
+ "o1b": "版本台账",
+ "o1p": "：stats 接口的 clients 段按「端 · 版本 · 平台」聚合，一眼看出谁还在旧版本；节点心跳上报 v0.5.0 或 v0.5.0+dirty，节点列表给出实际在跑的二进制版本——这是运行时值，配置文件里写不出来。",
+ "o2b": "启动即打印",
+ "o2p": "：每次启动输出版本号、git 提交、构建时间、Go 版本、操作系统与进程号——客户报障的第一句话就能对齐到底跑的是哪个构建。",
+ "o3b": "过载可见",
+ "o3p": "：检测节拍丢弃数、AI 队列积压、事件降级与丢弃计数逐项暴露；过载是一条看得见的曲线，不是「偶发卡一下」的玄学。",
+ "o4b": "发生时刻与处理时刻分离",
+ "o4p": "：多路同时告警时排队处理，事件上仍记录真实发生时间与端到端延迟，事后回看不会把「处理晚」误读成「发生晚」。",
+ "o5b": "库写路径耗时",
+ "o5p": "：事件写入的 P95、慢写次数单独计数，直接回答「是不是数据库拖慢了链路」；实测单条写入 0.44 ms（约 2,280 条/秒），远高于实际事件负载。",
+ "o6b": "离线可查",
+ "o6p": "：全部指标由本地 HTTP 接口给出，不上报、不回传、不需要注册监控平台；纯内网部署同样可查。",
  "c-kicker": "客户端",
  "c-h2": "一套代码，装进口袋与桌面",
  "c-p": "一套代码覆盖手机与桌面双端，中英双语 + 亮暗主题跟随系统；通用手势层贯穿直播与回放。",
@@ -682,6 +751,7 @@
  "nav-phone": "Phone as camera",
  "nav-deploy": "Deployment",
  "nav-security": "Security & privacy",
+ "nav-ops": "Operability",
  "nav-start": "Get started",
  "hero-badge": "Self-hosted · data stays in your intranet · no cloud dependency",
  "h1a": "Self-hosted video surveillance",
@@ -742,7 +812,7 @@
  "d8b": "Inference acceleration",
  "d8p": ": optional hardware acceleration and model quantization, typically 1.5–3× CPU speedup",
   "d9b": "Runtime",
-  "d9p": ": Linux (x86_64 / ARM64) for production — bare metal, Docker or a VM; Windows is evaluation-only, without AI",
+  "d9p": ": Linux (x86_64 / ARM64) for production — bare metal or Docker; Windows is evaluation-only, without AI",
  "s-kicker": "Security & privacy",
  "s-h2": "Data stays inside; permissions down to every tile",
  "s1b": "RBAC, 3 roles",
@@ -757,6 +827,21 @@
  "s5p": ": app tokens migrated to system-level secure storage (Keystore / Keychain)",
  "s6b": "Zero cloud dependency",
  "s6p": ": recordings, events and face features all stay on your own server",
+ "ops-kicker": "Operability",
+ "ops-h2": "When something breaks, stop guessing which build is running or where the bottleneck is",
+ "ops-p": "The expensive part of operations is the hours spent locating a cause, not the hardware. Versions, overload, event latency and database write cost all land on one set of local endpoints, with read-out guidance in the operations guide and no third-party monitoring account.",
+ "o1b": "Version ledger",
+ "o1p": ": the clients section of the stats endpoint aggregates by side · version · platform, so you can see at a glance who is still on an old build; node heartbeats report v0.5.0 or v0.5.0+dirty and the node list shows the binary actually running — a runtime value the config file cannot fake.",
+ "o2b": "Version printed at boot",
+ "o2p": ": every start prints version, git commit, build time, Go version, OS and PID — the first line of a support ticket already pins the build.",
+ "o3b": "Overload is visible",
+ "o3p": ": dropped detection ticks, AI queue backlog, event degradation and drop counters are each exposed; overload becomes a curve you can read, not an occasional stutter.",
+ "o4b": "Occurrence time kept apart from processing time",
+ "o4p": ": when many channels alarm at once the work queues up, while each event still records when it really happened plus end-to-end lag — reviewing later will not mistake a late processing step for a late event.",
+ "o5b": "Database write cost",
+ "o5p": ": event write P95 and slow-write counts are counted separately, answering \"is the database slowing the pipeline down\" directly; a single write measured 0.44 ms (~2,280 writes/s), far above the real event load.",
+ "o6b": "Readable offline",
+ "o6p": ": all metrics come from local HTTP endpoints — no reporting out, no callback, no monitoring platform account; a fully air-gapped deployment can read them too.",
  "c-kicker": "Clients",
  "c-h2": "One codebase, in your pocket and on your desk",
  "c-p": "One codebase covers phone and desktop, bilingual (EN/中文) with light/dark themes following the system; a shared gesture layer spans live view and playback.",
@@ -774,7 +859,7 @@
  "foot1": "Hawkeye · self-hosted video surveillance (NVR + AI) — low latency · data stays in your intranet",
  "foot2": "Companion docs: architecture / API / operations / cost comparison (delivered with the product)",
  "site-plans": "Plans by scenario",
- "site-pricing": "Transparent pricing", "site-contracts": "Contracts"
+ "site-pricing": "Transparent pricing"
 } };
 
   function applyLang(l) {
@@ -795,6 +880,12 @@
     document.getElementById('thToggle').textContent = t === 'light' ? '🌙' : '☀️';
   }
   document.getElementById('langToggle').onclick = () => applyLang(LANG === 'zh' ? 'en' : 'zh');
+  // 「更多」下拉：点击别处即收起
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll('.nav-more[open]').forEach((d) => {
+      if (!e.target.closest('.nav-more')) d.removeAttribute('open');
+    });
+  });
   document.getElementById('thToggle').onclick = () => applyTheme(document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
   applyTheme(localStorage.getItem('he-theme') || 'dark');
   applyLang(localStorage.getItem('he-lang') || 'zh');

@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="promo/style.css">
 <style>
   /* ---- 本页特有组件（通用设计系统见 promo/style.css） ---- */
+  /* 首屏主标题用 h1（SEO / 读屏），视觉沿用全站 h2 的尺度，不改设计观感 */
+  h1.sec-title { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: .5px; margin: 0 0 10px; }
   .wrap { max-width: 1080px; }
   .muted { color: var(--text-2); }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
@@ -67,31 +69,32 @@
   @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
 </style>
+<meta name="description" content="Hawkeye 全部价目公开：个人版 / 企业版 / 政企买断的授权价与年度服务费，含路数与留存核算口径。软件一次买断、永久使用，只有服务按年。">
+<link rel="canonical" href="https://shanjunmei.github.io/hawkeye/pricing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hawkeye">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Hawkeye 定价 · 明码实价">
+<meta property="og:description" content="Hawkeye 全部价目公开：个人版 / 企业版 / 政企买断的授权价与年度服务费，含路数与留存核算口径。软件一次买断、永久使用，只有服务按年。">
+<meta property="og:url" content="https://shanjunmei.github.io/hawkeye/pricing.html">
+<meta property="og:image" content="https://shanjunmei.github.io/hawkeye/promo/img/business.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hawkeye 定价 · 明码实价">
+<meta name="twitter:description" content="Hawkeye 全部价目公开：个人版 / 企业版 / 政企买断的授权价与年度服务费，含路数与留存核算口径。软件一次买断、永久使用，只有服务按年。">
+<meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/business.jpg">
 </head>
 <body>
 
-<nav><div class="nav-inner">
-  <a class="logo" href="index.html">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-    <span data-brand>Hawkeye</span>
-  </a>
-  <div class="nav-links">
-    <a href="#price" data-i18n="nav-price">明码价格</a>
-    <a href="#flow" data-i18n="nav-flow">激活流程</a>
-    <a href="#faq" data-i18n="nav-faq">常见问题</a>
-    <a href="index.html#deploy" data-i18n="nav-home">返回主页</a><a href="promo/index.html" data-i18n="nav-plans">按需选型</a>
-  </div>
-  <div class="nav-ctl">
+<nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Hawkeye</span></a><div class="nav-links"><a href="index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a><a href="index.html#features"><span class="zh-only">核心能力</span><span class="en-only">Capabilities</span></a><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><details class="nav-more"><summary><span class="zh-only">更多</span><span class="en-only">More</span></summary><div class="nav-more-menu"><a href="index.html#phone"><span class="zh-only">手机变摄像头</span><span class="en-only">Phone as camera</span></a><a href="index.html#deploy"><span class="zh-only">部署形态</span><span class="en-only">Deployment</span></a><a href="index.html#security"><span class="zh-only">安全与隐私</span><span class="en-only">Security</span></a><a href="index.html#ops"><span class="zh-only">可运维性</span><span class="en-only">Operability</span></a><div class="sep"></div><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a></div></details><a class="nav-cta" href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div><div class="nav-ctl">
     <button class="ctl" id="langToggle" title="语言：中文"><span id="langLabel">中</span></button>
     <button class="ctl" id="thToggle" title="主题"><span id="thIcon"></span></button>
-  </div>
-</div></nav>
+  </div></div></nav>
 
 <!-- 价格 -->
 <section id="price">
   <div class="wrap">
     <div class="tag" data-i18n="p-tag">Pricing</div>
-    <h2 data-i18n="p-title">明码实价 · 授权买断，服务按年</h2>
+    <h1 class="sec-title" data-i18n="p-title">明码实价 · 授权买断，服务按年</h1>
     <p class="sub" data-i18n="p-sub">软件授权一次买断、永久使用，授权没有到期日；按年收的只有服务费（更新与工单），不续也照常运行。无月费套路、无隐藏费用、不靠停服逼单。数据全部留在你的机器上。</p>
     <div class="demo-note" data-i18n="demo-n">💡 <b>先试点再决定：</b>30 天试点验证按项目受理——需先确认应用场景、点位规模与验收口径，签署试点确认单后签发；功能无限制，到期停止服务，转正后原地恢复，录像数据不受影响。</div>
     <p class="ai-note" data-i18n="ai-note">AI 能力（人形/人脸识别 + 白名单/名单告警）全档位统一提供，不按档位分级收费——默认内置无许可风险的开源模型（YOLOX / YuNet / SFace，Apache-2.0/MIT，免费商用、开箱即用）；如选配第三方预训练模型（如 insightface / YOLOv8），其许可由用户自行确认。支持接入自带 ONNX 模型（自训/买断/开源均可，不限导出框架与版本，类别可映射到人形/车辆/宠物参与事件判定），全档位免费、不改代码不重新编译，权重许可由客户自行确认。（AI 仅 Linux 交付；模型缺失自动降级为纯运动检测）</p>
@@ -160,25 +163,30 @@
       <h3 data-i18n="b2b-t">渠道与 OEM 合作</h3>
       <p data-i18n="b2b-b">NAS/硬盘/整机渠道商与硬件商、集成商：转介绍与分销合作模式，软件授权与人力服务分离计价，返点与项目报备规则透明；
         OEM 贴牌一事一议。欢迎带着客群和渠道来谈。洽谈请邮件或微信联系。</p>
-      <a class="contact" href="mailto:445052471@qq.com" data-i18n="b2b-mail">445052471@qq.com</a>
+      <a class="contact" href="contact.html" data-i18n="b2b-link">填写联系表单 →</a>
+      <span class="contact" style="margin-left:14px;">445052471@qq.com</span>
       <span class="contact" style="margin-left:14px;" data-i18n="b2b-wx">微信 445052471</span>
+    </div>
+    <div class="b2b">
+      <h3 data-i18n="opsb-t">运维这块不加价，但它决定故障时你多快问到点子上</h3>
+      <p data-i18n="opsb-b">可运维性不是付费模块，也不单独售卖——它包含在所有档位里（个人版 ¥399 买断同样有）。版本台账把服务端、节点、监控端、采集端按「端 · 版本 · 平台」聚合，出问题第一句就能对上构建，不用靠回忆；每次启动打印版本、git 提交与构建时间；过载与库写路径耗时有数字（丢拍计数、事件写入 P95、慢写次数），先判断瓶颈在哪一层，再决定要不要加机器。这些数字全部出自本机 HTTP 接口，不上报、不回传，纯内网照样可查。</p>
     </div>
     <div class="b2b">
       <h3 data-i18n="pdf-t">打印版下载</h3>
       <p data-i18n="pdf-b">完整价目与部署规格的 PDF 版本，可直接转发、打印或归档：</p>
-      <a class="contact" href="pdf/Hawkeye_产品与服务定价_v1.12_2026-12-16.pdf" data-i18n="pdf-l1">产品与服务定价（PDF）</a>
+      <a class="contact" href="pdf/Hawkeye_产品与服务定价_v1.13_2026-12-16.pdf" data-i18n="pdf-l1">产品与服务定价（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_产品与服务定价.html" data-i18n="view-online">在线版</a>
       <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_部署硬件要求_v1.9_2026-12-16.pdf" data-i18n="pdf-l2">部署硬件要求（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_部署硬件要求.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_部署验收标准_v1.5_2026-12-16.pdf" data-i18n="pdf-l3">部署验收标准（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_部署验收标准_v1.6_2026-12-16.pdf" data-i18n="pdf-l3">部署验收标准（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_部署验收标准.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_售后支持说明_v1.3_2026-12-16.pdf" data-i18n="pdf-l4">售后支持说明（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_售后支持说明_v1.5_2026-12-16.pdf" data-i18n="pdf-l4">售后支持说明（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_售后支持说明.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_使用手册_v1.2_2026-12-16.pdf" data-i18n="pdf-l6">使用手册（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_使用手册_v1.4_2026-12-16.pdf" data-i18n="pdf-l6">使用手册（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_使用手册.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_运维与升级指南_v1.1_2026-12-16.pdf" data-i18n="pdf-l7">运维与升级指南（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_运维与升级指南_v1.3_2026-12-16.pdf" data-i18n="pdf-l7">运维与升级指南（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_运维与升级指南.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_API参考_v1.3_2026-12-16.pdf" data-i18n="pdf-l8">API 参考（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_API参考_v1.4_2026-12-16.pdf" data-i18n="pdf-l8">API 参考（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_API参考.html" data-i18n="view-online">在线版</a>
       <a class="contact" style="margin-left:14px;" href="contracts/index.html" data-i18n="pdf-l5">合同模板（7 类）</a>
     </div>
@@ -299,7 +307,7 @@
 
 <footer>
   <div class="wrap" data-i18n="foot">Hawkeye · 轻量视频监控 · 明码实价，数据自有</div>
-</footer>
+<div class="foot-links"><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a><a href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div></footer>
 
 <script>
 (function () {
@@ -307,7 +315,7 @@
   var BRAND = window.HAWKEYE_BRAND || { name: "Hawkeye", webTitle: "Hawkeye" };
   var I18N = {
     zh: {
-      "nav-price": "明码价格", "nav-flow": "激活流程", "nav-faq": "常见问题", "nav-home": "返回主页", "nav-plans": "按需选型",
+      "nav-price": "明码价格", "nav-flow": "激活流程", "nav-faq": "常见问题", "nav-home": "返回主页",
       "p-tag": "定价", "p-title": "明码实价 · 授权买断，服务按年",
       "p-sub": "软件授权一次买断、永久使用，授权没有到期日；按年收的只有服务费（更新与工单），不续也照常运行。无月费套路、无隐藏费用、不靠停服逼单。数据全部留在你的机器上。",
       "demo-n": "💡 先试点再决定：30 天试点验证按项目受理——需先确认应用场景、点位规模与验收口径，签署试点确认单后签发；功能无限制，到期停止服务，转正后原地恢复，录像数据不受影响。",
@@ -334,8 +342,11 @@
       "ext-b": "企业标准 ¥29,999 买断（≤256 路 / ≤16 节点，中型园区与连锁）+ 年度服务 ¥6,000/年；企业旗舰（大型多节点集群）¥69,999 起，服务面议。以企业基础为例的总持有：3 年 ¥15,999、5 年 ¥19,999、10 年 ¥29,999——自托管成本不随年限上升，第 3–5 年后才真正体现优势，我们把这条曲线如实摆在这里。所有授权均为离线授权文件，永久有效，无在线激活依赖。",
       "b2b-t": "渠道与 OEM 合作",
       "b2b-b": "NAS/硬盘/整机渠道商与硬件商、集成商：转介绍与分销合作模式，软件授权与人力服务分离计价，返点与项目报备规则透明；OEM 贴牌一事一议。欢迎带着客群和渠道来谈。洽谈请邮件或微信联系。",
+      "b2b-link": "填写联系表单 →",
       "b2b-mail": "445052471@qq.com",
       "b2b-wx": "微信 445052471",
+      "opsb-t": "运维这块不加价，但它决定故障时你多快问到点子上",
+      "opsb-b": "可运维性不是付费模块，也不单独售卖——它包含在所有档位里（个人版 ¥399 买断同样有）。版本台账把服务端、节点、监控端、采集端按「端 · 版本 · 平台」聚合，出问题第一句就能对上构建，不用靠回忆；每次启动打印版本、git 提交与构建时间；过载与库写路径耗时有数字（丢拍计数、事件写入 P95、慢写次数），先判断瓶颈在哪一层，再决定要不要加机器。这些数字全部出自本机 HTTP 接口，不上报、不回传，纯内网照样可查。",
       "pdf-t": "打印版下载", "pdf-b": "完整价目与部署规格的 PDF 版本，可直接转发、打印或归档：",
       "pdf-l1": "产品与服务定价（PDF）", "pdf-l2": "部署硬件要求（PDF）", "pdf-l3": "部署验收标准（PDF）", "pdf-l4": "售后支持说明（PDF）", "pdf-l6": "使用手册（PDF）", "pdf-l7": "运维与升级指南（PDF）", "pdf-l8": "API 参考（PDF）", "view-online": "在线版", "pdf-l5": "合同模板（7 类）→",
       "t-tag": "成本对比", "t-title": "3 年持有成本，一次看清",
@@ -365,7 +376,7 @@
       "foot": "Hawkeye · 轻量视频监控 · 明码实价，数据自有"
     },
     en: {
-      "nav-price": "Pricing", "nav-flow": "Activation", "nav-faq": "FAQ", "nav-home": "Home", "nav-plans": "Plans",
+      "nav-price": "Pricing", "nav-flow": "Activation", "nav-faq": "FAQ", "nav-home": "Home",
       "p-tag": "Pricing", "p-title": "Transparent pricing: perpetual license, annual service",
       "p-sub": "The software license is bought once and never expires. Only the service fee is annual (updates and tickets) — stop paying it and the system keeps running. No hidden fees, no forced renewal blackmail. All data stays on your machine.",
       "demo-n": "💡 Pilot first: a 30-day pilot is reviewed per project (scope, site count and acceptance criteria confirmed, pilot confirmation signed). No feature limits; service stops at expiry and restores in place after purchase, recordings untouched.",
@@ -392,8 +403,11 @@
       "ext-b": "Business Standard ¥29,999 perpetual (up to 256 channels / 16 nodes, mid-size sites and chains) + ¥6,000/year annual service; Business Flagship (large multi-node clusters) from ¥69,999, service quoted on demand. Total cost of ownership for Business Starter: ¥15,999 over 3 years, ¥19,999 over 5 years, ¥29,999 over 10 years — self-hosted costs do not grow with time, so the advantage shows up from year 3–5 onward, and we put that curve here as it is. All licenses are offline signed files, perpetual, with no activation server dependency.",
       "b2b-t": "Channel & OEM partnership",
       "b2b-b": "NAS/drive/appliance resellers, hardware vendors and integrators: referral and distribution programs with transparent commission, rebate and deal-registration rules; software licensing and human services are priced separately. OEM/white-label quoted case by case. Email or WeChat to discuss.",
+      "b2b-link": "Fill in the contact form →",
       "b2b-mail": "445052471@qq.com",
       "b2b-wx": "WeChat: 445052471",
+      "opsb-t": "Operability costs nothing extra — but it decides how fast you ask the right question",
+      "opsb-b": "Operability is not an add-on and is never sold separately: it ships in every tier, the ¥399 perpetual personal licence included. The version ledger aggregates server, nodes, viewer and publisher by client · version · platform, so the first message of a support thread already pins the exact build instead of relying on memory; every start-up prints version, git commit and build time; overload and database write latency are plain numbers (dropped ticks, event-write p95, slow-write count), so you learn which layer is the bottleneck before spending on hardware. All of it is served by a local HTTP endpoint — nothing is uploaded, nothing phones home, and it works on a fully offline intranet.",
       "pdf-t": "Printable downloads", "pdf-b": "The full price list and deployment specs as PDF — easy to forward, print or archive:",
       "pdf-l1": "Pricing (PDF)", "pdf-l2": "Hardware requirements (PDF)", "pdf-l3": "Deployment acceptance (PDF)", "pdf-l4": "Support & SLA (PDF)", "pdf-l6": "User manual (PDF)", "pdf-l7": "Ops & upgrade guide (PDF)", "pdf-l8": "API reference (PDF)", "view-online": "Read online", "pdf-l5": "Contract templates (7) →",
       "t-tag": "TCO", "t-title": "3-year cost of ownership at a glance",

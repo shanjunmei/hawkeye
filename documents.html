@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawkeye · 文档中心</title>
+<meta name="description" content="Hawkeye 全部对外文档：使用手册、运维与升级指南、API 参考、部署硬件要求、验收标准、售后支持说明、定价与合同模板，在线读或下载 PDF。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="promo/style.css">
+<style>
+  .docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+  @media (max-width: 760px) { .docs { grid-template-columns: 1fr; } }
+  .doc { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .doc:hover { border-color: rgba(232,163,61,.45); }
+  .d-t { font-size: 16px; font-weight: 700; color: var(--text); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .d-t .v { font-size: 12px; font-weight: 600; color: var(--gold); background: var(--gold-soft); border-radius: 6px; padding: 2px 7px; }
+  .d-d { font-size: 13.5px; color: var(--text-2); line-height: 1.62; flex: 1; }
+  .d-f { display: flex; gap: 14px; font-size: 13px; margin-top: 2px; }
+  .d-f a { color: var(--gold); }
+  .d-f a:hover { text-decoration: underline; }
+  .d-f .p { color: var(--text-2); }
+  .order { counter-reset: step; margin-top: 18px; display: grid; gap: 10px; }
+  .order div { font-size: 14px; color: var(--text-2); display: flex; gap: 10px; }
+  .order div::before { counter-increment: step; content: counter(step); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+</style>
+<link rel="canonical" href="https://shanjunmei.github.io/hawkeye/documents.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hawkeye">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Hawkeye · 文档中心">
+<meta property="og:description" content="Hawkeye 全部对外文档：使用手册、运维与升级指南、部署硬件要求、部署验收标准、售后支持说明、产品定价与 API 参考，均提供在线阅读与 PDF 下载。">
+<meta property="og:url" content="https://shanjunmei.github.io/hawkeye/documents.html">
+<meta property="og:image" content="https://shanjunmei.github.io/hawkeye/promo/img/gov.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hawkeye · 文档中心">
+<meta name="twitter:description" content="Hawkeye 全部对外文档：使用手册、运维与升级指南、部署硬件要求、部署验收标准、售后支持说明、产品定价与 API 参考，均提供在线阅读与 PDF 下载。">
+<meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/gov.jpg">
+</head>
+<body>
+<nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Hawkeye</span></a><div class="nav-links"><a href="index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a><a href="index.html#features"><span class="zh-only">核心能力</span><span class="en-only">Capabilities</span></a><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><details class="nav-more"><summary><span class="zh-only">更多</span><span class="en-only">More</span></summary><div class="nav-more-menu"><a href="index.html#phone"><span class="zh-only">手机变摄像头</span><span class="en-only">Phone as camera</span></a><a href="index.html#deploy"><span class="zh-only">部署形态</span><span class="en-only">Deployment</span></a><a href="index.html#security"><span class="zh-only">安全与隐私</span><span class="en-only">Security</span></a><a href="index.html#ops"><span class="zh-only">可运维性</span><span class="en-only">Operability</span></a><div class="sep"></div><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a></div></details><a class="nav-cta" href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div></div></nav>
+
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">首页</a><span>›</span><span>文档中心</span></div>
+  <span class="tag">DOCUMENTS</span>
+  <h1>要判断一套系统靠不靠谱，先看它的文档</h1>
+  <p class="sub">七份文档加一套合同模板，全部公开、可直接下载。规格、验收口径、报障要求、价目都写在纸上——不用先加微信才给你看。文档随版本更新，页面上标的就是当前发布版。</p>
+  <p class="sub" style="font-size:13.5px;margin-top:12px;">Documents are currently published in Chinese only; English editions are not available yet.</p>
+</div></section>
+
+<section style="padding-top: 6px;"><div class="wrap">
+  <div class="docs">
+<div class="doc"><div class="d-t">使用手册 <span class="v">v1.4</span></div><div class="d-d">从安装到日常操作：接入摄像头与旧手机、分屏、回放、事件告警、账号权限，照着做能跑通。</div><div class="d-f"><a href="Hawkeye_使用手册.html">在线阅读</a><a href="pdf/Hawkeye_使用手册_v1.4_2026-12-16.pdf">PDF</a></div></div>
+<div class="doc"><div class="d-t">运维与升级指南 <span class="v">v1.3</span></div><div class="d-d">容量与备份、升级与回滚、版本台账与过载指标的判读口径，排障时按这套走。</div><div class="d-f"><a href="Hawkeye_运维与升级指南.html">在线阅读</a><a href="pdf/Hawkeye_运维与升级指南_v1.3_2026-12-16.pdf">PDF</a></div></div>
+<div class="doc"><div class="d-t">部署硬件要求 <span class="v">v1.9</span></div><div class="d-d">服务器、网络、存储的规格与路数核算，先确认机器撑不撑得起目标点位。</div><div class="d-f"><a href="Hawkeye_部署硬件要求.html">在线阅读</a><a href="pdf/Hawkeye_部署硬件要求_v1.9_2026-12-16.pdf">PDF</a></div></div>
+<div class="doc"><div class="d-t">部署验收标准 <span class="v">v1.6</span></div><div class="d-d">逐条可勾选的验收清单，签收前对照一遍，避免「装完了但不算完」。</div><div class="d-f"><a href="Hawkeye_部署验收标准.html">在线阅读</a><a href="pdf/Hawkeye_部署验收标准_v1.6_2026-12-16.pdf">PDF</a></div></div>
+<div class="doc"><div class="d-t">售后支持说明 <span class="v">v1.5</span></div><div class="d-d">响应时效、报障要带的三样东西、支持边界，写清楚各自负责到哪。</div><div class="d-f"><a href="Hawkeye_售后支持说明.html">在线阅读</a><a href="pdf/Hawkeye_售后支持说明_v1.5_2026-12-16.pdf">PDF</a></div></div>
+<div class="doc"><div class="d-t">产品与服务定价 <span class="v">v1.13</span></div><div class="d-d">档位、价目、授权方式与总持有成本，全部公开，不用先聊才给价。</div><div class="d-f"><a href="Hawkeye_产品与服务定价.html">在线阅读</a><a href="pdf/Hawkeye_产品与服务定价_v1.13_2026-12-16.pdf">PDF</a></div></div>
+<div class="doc"><div class="d-t">API参考 <span class="v">v1.4</span></div><div class="d-d">接口、字段与鉴权方式，做二次开发或与既有平台对接时看这份。</div><div class="d-f"><a href="Hawkeye_API参考.html">在线阅读</a><a href="pdf/Hawkeye_API参考_v1.4_2026-12-16.pdf">PDF</a></div></div>
+  </div>
+  <div class="doc" style="margin-top:14px;">
+    <div class="d-t">合同模板 <span class="v">7 份</span></div>
+    <div class="d-d">个人版授权与用户协议、企业授权与服务合同、政企买断授权与年度服务合同、渠道合作协议、OEM 贴牌合作合同、定制开发合同、实施服务与多方协作协议——都是可以直接改的文本，不是「详询客服」。</div>
+    <div class="d-f"><a href="contracts/index.html">查看合同模板</a></div>
+  </div>
+</div></section>
+
+<section style="padding-top: 0;"><div class="wrap">
+  <h2 style="font-size:20px;">建议的阅读顺序</h2>
+  <div class="order">
+    <div><span>先看 <b>部署硬件要求</b>：确认你手上的机器和网络撑不撑得起目标路数，避免方案跑在错硬件上。</span></div>
+    <div><span>再看 <b>使用手册</b>：接入摄像头或旧手机、开分屏、回放与事件，照着做能跑通。</span></div>
+    <div><span>要采购就走 <b>产品与服务定价</b> + <b>合同模板</b>：档位、价目、授权方式、签约文本一次看全。</span></div>
+    <div><span>要上线就看 <b>部署验收标准</b> + <b>运维与升级指南</b>：逐条验收，出问题按版本台账口径排查。</span></div>
+    <div><span>要二次开发看 <b>API 参考</b>；买完之后遇到问题看 <b>售后支持说明</b>（报障要带哪三样写得很具体）。</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Hawkeye · 自托管视频监控系统 · 软件授权一次买断，数据留在你自己的机器上。</p>
+  <div class="foot-links"><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a><a href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div>
+</div></footer>
+</body>
+</html>

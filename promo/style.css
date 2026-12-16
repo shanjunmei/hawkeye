@@ -74,7 +74,22 @@ nav {
   font-family: inherit; transition: all .15s;
 }
 .ctl:hover { color: var(--text); border-color: var(--text-2); }
-@media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+/* 移动端：顶层普通链接收起，但「更多」下拉与「联系我们」必须留着，
+   否则手机上没有任何路径到定价 / 方案 / 文档 / 联系页 */
+@media (max-width: 760px) {
+  .nav-links { gap: 14px; }
+  .nav-links > a:not(.nav-cta) { display: none; }
+}
+/* 窄屏（≤480px）：nav + 主题/语言按钮要挤进 390px 视口 */
+@media (max-width: 480px) {
+  .nav-inner { gap: 10px; padding: 0 14px; }
+  .nav-links { gap: 10px; }
+  .nav-cta { padding: 6px 11px; font-size: 13px; }
+  .logo { font-size: 15.5px; gap: 7px; }
+  .logo svg { width: 20px; height: 20px; }
+  .nav-ctl { gap: 6px; }
+  .ctl { padding: 5px 8px; font-size: 12.5px; }
+}
 
 /* ---------- Hero 与区块 ---------- */
 .hero { padding: 88px 0 40px; position: relative; overflow: hidden; }
@@ -177,3 +192,37 @@ body[data-theme="light"] .promo-fig img { box-shadow: 0 16px 40px rgba(30,36,48,
 @media (min-width: 721px) {
   .grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- 站点统一导航：顶部「更多」下拉 ----------
+   本文件的 details 是 FAQ 卡片样式（边框 + 卡片底），nav 里的下拉必须逐项覆盖，
+   否则「更多」会渲染成一个带边框的盒子。 */
+.nav-more { position: relative; border: 0; background: none; margin: 0; padding: 0; border-radius: 0; }
+.nav-more > summary {
+  list-style: none; cursor: pointer; color: var(--text-2); font-weight: 400;
+  font-size: 14px; padding: 0; display: flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.nav-more > summary::-webkit-details-marker { display: none; }
+.nav-more > summary::after { content: "▾"; font-size: 10px; opacity: .7; }
+.nav-more[open] > summary, .nav-more > summary:hover { color: var(--text); }
+.nav-more-menu {
+  position: absolute; top: calc(100% + 14px); right: 0; min-width: 176px;
+  display: flex; flex-direction: column; padding: 7px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .4); z-index: 60;
+}
+.nav-more-menu a { display: block; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; white-space: nowrap; color: var(--text-2); }
+.nav-more-menu a:hover { background: var(--bg-elev); color: var(--text); }
+.nav-more-menu .sep { height: 1px; background: var(--border); margin: 6px 4px; }
+body[data-theme="light"] .nav-more-menu { box-shadow: 0 14px 34px rgba(30, 36, 48, .16); }
+
+/* 页脚统一入口行（每个页面同一组：按需选型 / 明码定价 / 文档中心 / 联系我们） */
+.foot-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; }
+.foot-links a { color: var(--text-2); }
+.foot-links a:hover { color: var(--gold); }
+
+/* 导航与页脚入口的中英双语靠 <html lang> 切换，不依赖各页 JS 字典：
+   默认按中文渲染，切到英文时（applyLang 会写 documentElement.lang）自动换文案。 */
+.en-only { display: none; }
+html[lang="en"] .zh-only { display: none; }
+html[lang="en"] .en-only { display: inline; }
+html[lang="en"] .nav-more-menu a .en-only, html[lang="en"] .foot-links a .en-only { display: inline; }
