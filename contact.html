@@ -199,7 +199,7 @@ zh:{
  "b-mail":"生成并用邮件发送","b-copy":"只复制摘要","b-copied":"已复制",
  hint1:"点「用邮件发送」会打开你本机的邮件客户端，正文已填好；如果机器上没配邮件客户端（点了没反应），就用「只复制摘要」，把内容粘到任意邮箱发给 445052471@qq.com。",
  "pv-title":"摘要预览（本地生成，不会上传）",
- hint2:"摘要里只包含你填的内容。这个页面没有任何后端，关掉浏览器就没了，不会留存在服务器上。",
+ hint2:"摘要里只包含你填的内容。<b>这个页面没有任何后端</b>，关掉浏览器就没了，不会留存在服务器上。",
  "ways-title":"也可以直接用下面任一方式","w-mail":"邮件","w-wx":"微信",
  hint3:"工作日一般 24 小时内回；带场景、路数、现有设备的咨询会回得更快。价格全部公开在定价页，不需要先聊才给价。",
  "b-price":"先看明码定价","b-plans":"按场景选型",
@@ -223,7 +223,7 @@ en:{
  "b-mail":"Generate and send by email","b-copy":"Copy summary only","b-copied":"Copied",
  hint1:"\"Send by email\" opens your local mail client with the body pre-filled. If no mail client is configured (the click does nothing), use \"Copy summary only\" and send it to 445052471@qq.com from any mailbox.",
  "pv-title":"Summary preview (built locally, never uploaded)",
- hint2:"The summary contains only what you typed. This page has no backend — close the browser and it is gone.",
+ hint2:"The summary contains only what you typed. <b>This page has no backend</b> — close the browser and it is gone.",
  "ways-title":"Or reach us directly","w-mail":"Email","w-wx":"WeChat",
  hint3:"Usually answered within 24 hours on business days; faster when the site type, camera count and existing gear are included. All prices are published on the pricing page — no need to talk first.",
  "b-price":"See published pricing","b-plans":"Pick by scenario",
@@ -234,7 +234,7 @@ en:{
 
 function applyLang(l){
   document.documentElement.lang = l==="en" ? "en" : "zh-CN";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=I18N[l][el.getAttribute("data-i18n")]; if(v!=null) el.textContent=v; });
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=I18N[l][el.getAttribute("data-i18n")]; if(v!=null){ if(v.indexOf("<")>=0) el.innerHTML=v; else el.textContent=v; } });
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ const v=I18N[l][el.getAttribute("data-i18n-ph")]; if(v!=null) el.setAttribute("placeholder",v); });
   document.title = I18N[l]["doc-title"];
   localStorage.setItem(LANG_KEY,l);

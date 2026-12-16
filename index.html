@@ -247,6 +247,22 @@
   .form-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
   .form-card b { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 8px; color: var(--gold); }
   .form-card p { font-size: 13px; color: var(--text-2); }
+  /* 适合 / 不适合：两列对照，左绿右红，颜色只做语义提示，不喧宾夺主 */
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+  @media (max-width: 760px) { .fit-grid { grid-template-columns: 1fr; } }
+  .fit-col { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
+  .fit-col.yes { border-color: rgba(45,212,191,.35); }
+  .fit-col.no { border-color: rgba(232,163,61,.28); }
+  .fit-col h3 { font-size: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .fit-col.yes h3 { color: var(--teal); }
+  .fit-col.no h3 { color: var(--gold); }
+  .fit-col ul { list-style: none; display: grid; gap: 10px; }
+  .fit-col li { font-size: 13.5px; line-height: 1.68; color: var(--text); padding-left: 20px; position: relative; }
+  .fit-col li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+  .fit-col.yes li::before { content: "✓"; color: var(--teal); }
+  .fit-col.no li::before { content: "✕"; color: #C2703F; }
+  .fit-foot { margin-top: 18px; font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
+  .fit-foot a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 
   /* ---------- 安全区 ---------- */
   .sec-box {
@@ -305,6 +321,7 @@
   }
   .ctl:hover { color: var(--text); border-color: var(--text-2); }
 </style>
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 <link rel="canonical" href="https://shanjunmei.github.io/hawkeye/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hawkeye">
@@ -538,6 +555,39 @@
   </div>
 </section>
 
+<!-- ======================= 适合 / 不适合 ======================= -->
+<section id="fit" style="padding-top: 24px;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="fit-kicker">选型判断</div>
+      <h2 data-i18n="fit-h2">先说清楚：什么情况下别买我们</h2>
+      <p data-i18n="fit-p">卖错人比卖不出去更伤——退货、差评、还要陪着解释。下面两边都是真话，对着看一眼就有结论。</p>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-col yes">
+        <h3 data-i18n="fit-y-h">适合你，如果</h3>
+        <ul>
+          <li data-i18n="fit-y1">手上有机器，或愿意照文档装一次：Linux 一条脚本、NAS 上跑 Docker 都行</li>
+          <li data-i18n="fit-y2">已经有摄像头（ONVIF / RTSP / GB28181），或者旧手机想拿来当摄像头</li>
+          <li data-i18n="fit-y3">在意录像留在自己内网，而且要长期留存：30 / 90 / 180 天自己定，不加价</li>
+          <li data-i18n="fit-y4">想接自己的模型，或需要 API 做二次开发、定制对接</li>
+        </ul>
+      </div>
+      <div class="fit-col no">
+        <h3 data-i18n="fit-n-h">不适合你，如果</h3>
+        <ul>
+          <li data-i18n="fit-n1">一台常开的机器都没有，也不想维护任何主机——云托管更合适</li>
+          <li data-i18n="fit-n2">要求"扫码就能看、完全不用看文档"，出了问题只想打电话等人上门</li>
+          <li data-i18n="fit-n3">需要运营商级 SLA、7×24 值守，或把等保 / 公安备案这类合规背书当成采购前提</li>
+          <li data-i18n="fit-n4">要的是云端 AI：以文搜图、跨镜 ReID、自动事件摘要——这些我们不做</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fit-foot" data-i18n="fit-foot">两边都沾一点？别听我们下结论——用你自己的点位跑一遍更靠得住。</p>
+    <p class="fit-foot"><a href="pilot.html"><span class="zh-only">看 30 天试点怎么走 →</span><span class="en-only">How the 30-day pilot works →</span></a></p>
+  </div>
+</section>
+
 <!-- ======================= CTA ======================= -->
 <div class="cta" id="start">
   <h2 data-i18n="cta-h2">十分钟跑起来</h2>
@@ -738,6 +788,20 @@
  "c3b": "通用手势",
  "c3p": "左右滑切通道 / 切段、双击全屏、双指缩放 1.0~4.0，单击暂停。",
  "c4p": "中英文案与无障碍标签全覆盖，主题跟随系统亮暗切换。",
+    "fit-kicker": "选型判断",
+    "fit-h2": "先说清楚：什么情况下别买我们",
+    "fit-p": "卖错人比卖不出去更伤——退货、差评、还要陪着解释。下面两边都是真话，对着看一眼就有结论。",
+    "fit-y-h": "适合你，如果",
+    "fit-y1": "手上有机器，或愿意照文档装一次：Linux 一条脚本、NAS 上跑 Docker 都行",
+    "fit-y2": "已经有摄像头（ONVIF / RTSP / GB28181），或者旧手机想拿来当摄像头",
+    "fit-y3": "在意录像留在自己内网，而且要长期留存：30 / 90 / 180 天自己定，不加价",
+    "fit-y4": "想接自己的模型，或需要 API 做二次开发、定制对接",
+    "fit-n-h": "不适合你，如果",
+    "fit-n1": "一台常开的机器都没有，也不想维护任何主机——云托管更合适",
+    "fit-n2": "要求“扫码就能看、完全不用看文档”，出了问题只想打电话等人上门",
+    "fit-n3": "需要运营商级 SLA、7×24 值守，或把等保 / 公安备案这类合规背书当成采购前提",
+    "fit-n4": "要的是云端 AI：以文搜图、跨镜 ReID、自动事件摘要——这些我们不做",
+    "fit-foot": "两边都沾一点？别听我们下结论——用你自己的点位跑一遍更靠得住。",
  "cta-h2": "十分钟跑起来",
  "cta-p": "Linux 一键安装脚本或 Docker Compose；Windows 参考 allinone 快速启动。",
  "cta-l1": "Linux 一键安装脚本 / Docker Compose 开箱可用",
@@ -851,6 +915,20 @@
  "c3b": "Gestures",
  "c3p": "Swipe to switch cameras / segments, double-tap fullscreen, pinch zoom 1.0–4.0, single-tap pause.",
  "c4p": "Full bilingual copy and accessibility labels; theme follows system light/dark.",
+    "fit-kicker": "Fit",
+    "fit-h2": "First, when you should not buy this",
+    "fit-p": "Selling to the wrong buyer hurts more than not selling — returns, bad reviews, and endless explaining. Both sides below are honest; read them and you have your answer.",
+    "fit-y-h": "A good fit if",
+    "fit-y1": "You have a machine already, or will run one install: a single script on Linux, or Docker on a NAS",
+    "fit-y2": "You already have cameras (ONVIF / RTSP / GB28181), or an idle phone you want to turn into one",
+    "fit-y3": "Footage must stay on your own network, and you want long retention — 30 / 90 / 180 days at no extra cost",
+    "fit-y4": "You want to plug in your own models, or need the API for integration and custom work",
+    "fit-n-h": "A poor fit if",
+    "fit-n1": "You have no always-on machine and do not want to maintain a host — hosted cloud is the better answer",
+    "fit-n2": "You expect \"scan a code and watch\", no docs, and a phone line with someone dispatched on site",
+    "fit-n3": "You need carrier-grade SLA, 24/7 staffing, or compliance sign-off (MLPS / police filing) as a purchase prerequisite",
+    "fit-n4": "You want cloud AI: text-to-image search, cross-camera ReID, automatic incident summaries — we do not do these",
+    "fit-foot": "Somewhere in between? Do not take our word for it — run it on your own cameras.",
  "cta-h2": "Up and running in ten minutes",
  "cta-p": "One-line installer on Linux or Docker Compose; on Windows see the allinone quick start.",
  "cta-l1": "Linux one-line installer / Docker Compose, ready out of the box",
