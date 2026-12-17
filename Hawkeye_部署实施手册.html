@@ -43,8 +43,8 @@ figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: cent
 <meta name="twitter:title" content="Hawkeye · 部署实施手册">
 <meta name="twitter:description" content="Hawkeye 部署实施手册：从零到上线：校验交付包、配好必改项、接流媒体、激活、常驻、接第一路摄像头，15 分钟走完。">
 <meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
-</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署实施手册_v1.6_2026-12-17.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 部署实施手册</h1>
-<blockquote><p><strong>对外发布版</strong> · v1.6 · 2026-12-17 适用：客户自有服务器实施、渠道实施方现场部署。 本文负责"从一台空白机器到能看画面"。验收口径见《部署验收标准》，上线后的备份／升级／排障见《运维与升级指南》，授权与换机见《激活与授权手册》。</p></blockquote>
+</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署实施手册_v1.7_2026-12-17.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 部署实施手册</h1>
+<blockquote><p><strong>对外发布版</strong> · v1.7 · 2026-12-17 适用：客户自有服务器实施、渠道实施方现场部署。 本文负责"从一台空白机器到能看画面"。验收口径见《部署验收标准》，上线后的备份／升级／排障见《运维与升级指南》，授权与换机见《激活与授权手册》。</p></blockquote>
 <hr>
 <h3>一、部署前先回答两个问题</h3>
 <h4>1. 装在哪</h4>
@@ -149,9 +149,18 @@ enable_hls_fmp4=0</pre>
 <p><strong>⑤ 端口</strong></p>
 <p>SIP 信令 UDP/TCP 5060，RTP 收流 UDP 10000。跨网部署要在防火墙放过这两个端口（与 8554/8555/10000-10010 一起规划）。</p>
 <p><strong>当前边界（MVP）</strong>：国标链路需要在真实国标设备上联调，无设备环境没有验证过 REGISTER/INVITE 全链路；按需 INVITE 的具体表现（viewer 请求时是否自动建流、设备离线时的状态）依 ZLM 版本而定，以现场实测为准。国标通道的录像落盘在 <code>record/rtp/{国标编码}/{日期}/</code>（普通通道是 <code>record/live/ch{id}/</code>），服务端扫描已对齐。改国标编码等于换设备，旧会话由设备侧与 ZLM 管理，服务端不强制关闭。</p>
-<h4>第 8 步 验收</h4>
-<p>按《部署验收标准》逐项打勾。最低限度五条：</p>
-<ol><li>至少一路画面可预览，刷新后仍在。</li><li>触发一次移动，事件列表能看到记录 + 快照。</li><li>回放能拖到 10 分钟前并播放。</li><li>断网 30 秒恢复后，画面自动重连（不需要人工干预）。</li><li><code>hawkeye -version</code>、<code>systemctl status</code> 输出与交付单一致。</li></ol>
+<h4>第 8 步 手机端（Android App）：先放开三项系统权限</h4>
+<p>这一节只在客户要用<strong>手机收告警</strong>时才需要。跳过它，画面照样能看，但"该响的时候没响"的投诉基本都出在这里。装的是交付包 <code>dist/android/</code> 里那支已签名的 APK（装机前先核对签名，见交付单）。</p>
+<p>装好、登录、在「设置 → 告警提醒」打开<strong>后台告警守护</strong>之后，逐项确认系统侧三件事：</p>
+<table><thead><tr><th>项</th><th>在哪里开（国产 ROM 路径大同小异）</th><th>没开的后果</th></tr></thead><tbody><tr><td><strong>通知权限</strong></td><td>系统设置 → 应用 → Hawkeye → 通知 → 允许</td><td>守护在跑，但一条通知都弹不出来</td></tr><tr><td><strong>锁屏通知显示</strong></td><td>系统设置 → 通知与状态栏 → 锁屏通知 → 显示通知内容（不要选"不显示"）</td><td>锁屏上什么都没有；部分 ROM 即使全开也不展示，属该机型策略</td></tr><tr><td><strong>后台运行 / 电池不限制</strong></td><td>系统设置 → 应用 → Hawkeye → 电池 → 不限制（另可在"自启动/后台运行"里放开）</td><td>灭屏一段时间后守护被系统清掉，告警延迟或只在重新打开 App 后补看</td></tr></tbody></table>
+<p>三项到位后，通知栏会出现一条常驻的「守护中」；退到桌面，让服务端产生一条「关注」级以上的事件，应在一两秒内收到通知：</p>
+<figure><img src="img/guide-alert-notify-device.png" alt="配置到位后的真机效果：标题「告警提醒 · 通道名」+ 正文「事件类型 · 时刻」，角标为该通道累计未读条数"><figcaption>配置到位后的真机效果：标题「告警提醒 · 通道名」+ 正文「事件类型 · 时刻」，角标为该通道累计未读条数</figcaption></figure>
+<p>两条必须向客户讲清的边界，写进交付说明里：</p>
+<ul><li><strong>手机重启后守护不会自动起来</strong>（应用未注册开机自启）。打开一次 App 即恢复，不需要再去设置页动开关。</li><li><strong>锁屏是否显示通知由该机型决定</strong>。实测某品牌 Android 16 机型在锁屏通知全开时仍不展示卡片，解锁进通知中心可见，通知未丢。对"必须锁屏可见"的客户，改走 Webhook 到企业 IM，或把 App 常驻前台使用。</li></ul>
+<p>开关打开后如果下面出现红字「守护未启动」，说明系统拒绝了后台服务（多为后台运行被限制），按上表放开后重开开关即可；App 下次启动也会自动重试。</p>
+<h4>第 9 步 验收</h4>
+<p>按《部署验收标准》逐项打勾。最低限度六条：</p>
+<ol><li>至少一路画面可预览，刷新后仍在。</li><li>触发一次移动，事件列表能看到记录 + 快照。</li><li>回放能拖到 10 分钟前并播放。</li><li>断网 30 秒恢复后，画面自动重连（不需要人工干预）。</li><li><code>hawkeye -version</code>、<code>systemctl status</code> 输出与交付单一致。</li><li>要用手机收告警的：退到桌面能收到一条通知，且设置页开关下方没有红色「守护未启动」。</li></ol>
 <hr>
 <h3>四、路径 B：Docker（NAS／服务器）</h3>
 <p><strong>现状须说清</strong>：Docker 镜像目前<strong>在现场用源码构建</strong>，我们不发布公共镜像仓库。因此这条路径要求部署机上有源码树（由我方或渠道提供）与构建工具链，或者由我方预先构建好镜像 tar 交付。</p>
@@ -193,5 +202,5 @@ docker compose logs -f hawkeye | head -40</pre>
 <table><thead><tr><th>交付物</th><th>内容</th></tr></thead><tbody><tr><td>交付单</td><td>版本号、证书指纹、12 位机器码、授权通道数、激活日期、服务器 IP 与端口</td></tr><tr><td>账号</td><td>管理员账号（已改密）与密码保管方式</td></tr><tr><td>文档</td><td>本手册、《使用手册》《运维与升级指南》《激活与授权手册》《部署验收标准》</td></tr><tr><td>备份约定</td><td>备份范围、频率、恢复演练时间</td></tr><tr><td>支持入口</td><td>邮箱与微信（见交付单），以及提问时要附的信息</td></tr></tbody></table>
 <hr>
 <h3>附：文档版本</h3>
-<p>本手册随产品版本发布。文档清单与最新版本以交付包 <code>docs/</code> 目录和官网文档中心为准，包内只保留每份文档的最高版本。</p><div class='footer'>Hawkeye 部署实施手册 · 版本 v1.6 · 2026-12-17 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.1 · 2026-12-17 17:55</span></div><!--HKY-VER-END-->
+<p>本手册随产品版本发布。文档清单与最新版本以交付包 <code>docs/</code> 目录和官网文档中心为准，包内只保留每份文档的最高版本。</p><div class='footer'>Hawkeye 部署实施手册 · 版本 v1.7 · 2026-12-17 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.2 · 2026-12-17 21:15</span></div><!--HKY-VER-END-->
 </body></html>
