@@ -225,4 +225,4 @@ body[data-theme="light"] .nav-more-menu { box-shadow: 0 14px 34px rgba(30, 36, 4
 .en-only { display: none; }
 html[lang="en"] .zh-only { display: none; }
 html[lang="en"] .en-only { display: inline; }
-html[lang="en"] .nav-more-menu a .en-only, html[lang="en"] .foot-links a .en-only { display: inline; }<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0 · 2026-12-17 12:26</span></div><!--HKY-VER-END-->
+html[lang="en"] .nav-more-menu a .en-only, html[lang="en"] .foot-links a .en-only { display: inline; }
