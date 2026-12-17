@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>Hawkeye 使用手册（面向终端用户）</title><style>
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>Hawkeye 使用手册（分角色）</title><style>
 @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
 * { box-sizing: border-box; }
 body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt;
@@ -26,54 +26,139 @@ strong { color: #1E2430; }
 hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
 .footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.7pt solid #d8d2c4;
           color: #8a8375; font-size: 8.5pt; text-align: center; }
+figure { margin: 10pt 0 12pt; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 148mm; border: 0.7pt solid #d8d2c4;
+             border-radius: 4pt; }
+figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: center; }
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E"><link rel="stylesheet" href="promo/style.css"><style>body{background:#0C0E12}.paper{max-width:860px;margin:24px auto 48px;background:#FBFAF6;color:#2a2620;border-radius:14px;padding:40px 48px;box-shadow:0 24px 60px rgba(0,0,0,.4)}@media(max-width:720px){.paper{margin:0;border-radius:0;padding:22px 18px}}.doclinks{max-width:860px;margin:0 auto 40px;padding:14px 18px;background:#12151B;border:1px solid #262C36;border-radius:12px;color:#98948B;font-size:13px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}.doclinks b{color:#E8A33D;font-weight:700}.doclinks a{color:#E9E6E0}.doclinks a:hover{color:#E8A33D;text-decoration:underline}body[data-theme='light'] .doclinks{background:#FBFAF6;border-color:#DDD6C6;color:#6B675E}body[data-theme='light'] .doclinks b{color:#B97B1F}body[data-theme='light'] .doclinks a{color:#1E2430}body[data-theme='light'] .doclinks a:hover{color:#B97B1F}</style><meta name="description" content="Hawkeye 使用手册：从安装到日常操作：接入摄像头与旧手机、分屏、回放、事件告警、账号权限，照着做能跑通。">
 <link rel="canonical" href="https://shanjunmei.github.io/hawkeye/Hawkeye_使用手册.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hawkeye">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="Hawkeye 使用手册（面向终端用户）">
+<meta property="og:title" content="Hawkeye 使用手册（分角色）">
 <meta property="og:description" content="Hawkeye 使用手册：从安装到日常操作：接入摄像头与旧手机、分屏、回放、事件告警、账号权限，照着做能跑通。">
 <meta property="og:url" content="https://shanjunmei.github.io/hawkeye/Hawkeye_使用手册.html">
 <meta property="og:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hawkeye 使用手册（面向终端用户）">
+<meta name="twitter:title" content="Hawkeye 使用手册（分角色）">
 <meta name="twitter:description" content="Hawkeye 使用手册：从安装到日常操作：接入摄像头与旧手机、分屏、回放、事件告警、账号权限，照着做能跑通。">
 <meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
-</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_使用手册_v1.4_2026-12-16.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 使用手册（面向终端用户）</h1>
-<blockquote><p><strong>对外发布版</strong> · v1.4 · 2026-12-16 本目录（<code>docs/public/</code>）为唯一对外发布文档来源。本手册只讲"怎么用"；部署与运维见《运维与升级指南》。</p></blockquote>
-<h3>1. 登录与界面</h3>
-<ul><li>首次使用在登录页填服务器地址（<code>http://&lt;服务端IP&gt;:8080</code>），右上角齿轮可先配置语言（中/英，支持跟随系统）与主题（亮/暗/跟随系统）。</li><li>默认管理员 <code>admin / admin123</code>，<strong>首启后请立即在 设置 → 用户管理 修改密码</strong>；修改密码会让该账号所有已登录设备下线，需重新登录。</li><li>登录后底部四个 tab：实时（直播）/ 回放 / 事件 / 设置。<strong>你能看到哪些功能由角色决定</strong>（见下表）。</li></ul>
-<h3>2. 角色能力矩阵</h3>
+</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_使用手册_v1.9_2026-12-17.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 使用手册（分角色）</h1>
+<blockquote><p><strong>对外发布版</strong> · v1.9 · 2026-12-17 本目录（<code>docs/public/</code>）为唯一对外发布文档来源。本手册讲"怎么用"（含真实界面截图）；从零部署见《部署实施手册》，日常运维见《运维与升级指南》，授权与激活见《激活与授权手册》，验收见《部署验收标准》。</p></blockquote>
+<hr>
+<h3>0. 先看你是什么角色</h3>
+<table><thead><tr><th>角色</th><th>干什么</th><th>用什么端</th><th>从哪读</th></tr></thead><tbody><tr><td><strong>实施方</strong></td><td>把系统装起来、把摄像头接进来、激活、验收交付</td><td>网页客户端 + 手机</td><td>第 2 章；部署与激活另见《部署实施手册》《激活与授权手册》</td></tr><tr><td><strong>管理员（admin）</strong></td><td>管账号权限、管通道与人脸库、看运营数据与授权</td><td>网页客户端</td><td>第 3 章</td></tr><tr><td><strong>操作员（operator）</strong></td><td>管通道与人脸库、看直播回放、处理事件</td><td>网页客户端 / Android App</td><td>第 1、4 章；权限边界见 3.1</td></tr><tr><td><strong>查看者（viewer）</strong></td><td>只看直播、回放与事件，不能改配置</td><td>网页客户端 / Android App</td><td>第 1、4 章；权限边界见 3.1</td></tr><tr><td><strong>采集端装机人</strong></td><td>把闲置手机变成一路摄像头</td><td>Android App（采集端）</td><td>第 5 章</td></tr></tbody></table>
+<p>三种入口，别混：</p>
+<ul><li><strong>网页客户端</strong>：浏览器打开 <code>http://&lt;服务端IP&gt;:8080</code>，功能最全（通道、用户、人脸库、运营中心）。界面随服务端一起交付，不用另装 Web 服务、不用装浏览器插件；Windows / macOS / Linux 桌面与 iOS Safari 都用它。</li><li><strong>观看端 App</strong>：Android 手机，底部四个 tab（实时 / 回放 / 事件 / 设置）。</li><li><strong>采集端 App</strong>：Android 手机，只做一件事——把摄像头画面推给服务端。它<strong>不加载管理账号</strong>，只认设备凭据。</li></ul>
+<hr>
+<h3>1. 登录、语言与主题（所有角色）</h3>
+<ul><li>首次使用先点登录页右上角<strong>齿轮</strong>，在「服务器设置」里填服务器地址（<code>http://&lt;服务端IP&gt;:8080</code>）；同一面板里可配语言（中/英，支持跟随系统）与主题（亮/暗/跟随系统）。</li><li>默认管理员 <code>admin / admin123</code>，<strong>首启后请立即在 设置 → 用户管理 修改密码</strong>；修改密码会让该账号所有已登录设备下线，需重新登录。</li><li>登录后底部四个 tab：实时（直播）/ 回放 / 事件 / 设置。<strong>你能看到哪些功能由角色决定</strong>（见 3.1）。</li><li>查看与排障位置：<code>设置 → 运营中心</code> 里有版本台账（当前接的都是哪个版本）、诊断与授权卡片（含本机 12 位机器码）；报障时把 <code>hawkeye -version</code> 输出（末行就是机器码）、启动日志前 20 行一起给，最省事。</li></ul>
+<figure><img src="img/login.png" alt="登录页（深色）：右上角齿轮进服务器设置、语言与主题"><figcaption>登录页（深色）：右上角齿轮进服务器设置、语言与主题</figcaption></figure>
+<p>网页客户端打开就是同一个登录页，不需要先填服务器地址——页面是从哪台服务端取的，就默认登录哪台：</p>
+<figure><img src="img/web-login.png" alt="网页客户端：浏览器打开服务端地址即到此页，用户名密码与 App 完全一致"><figcaption>网页客户端：浏览器打开服务端地址即到此页，用户名密码与 App 完全一致</figcaption></figure>
+<p>登录成功后会记住服务器地址，下次直接进首页。换服务器（例如从测试环境切到生产）在 设置 → 服务器地址 里改，保存即生效。</p>
+<figure><img src="img/login-light.png" alt="同一个登录页的浅色主题：亮/暗/跟随系统三档，切换立即生效且被记住"><figcaption>同一个登录页的浅色主题：亮/暗/跟随系统三档，切换立即生效且被记住</figcaption></figure>
+<p>主题与语言都是本地偏好，跟着这台设备走，不会影响其他人的界面。改服务器地址后需要重新登录——旧地址的令牌对新地址无效。</p>
+<hr>
+<h3>2. 实施方：从零到能看到画面</h3>
+<h4>2.1 先选接入路径</h4>
+<table><thead><tr><th>接入方式</th><th>适合</th><th>需要什么</th><th>注意</th></tr></thead><tbody><tr><td><strong>ONVIF</strong></td><td>主流品牌网络摄像机 / NVR</td><td>摄像头 IP、账号密码；同网段可"即插即用"扫描</td><td>最省事，优先选</td></tr><tr><td><strong>RTSP</strong></td><td>已知 RTSP 地址的摄像头</td><td>完整 RTSP URL</td><td>品牌差异大，URL 规则各不同</td></tr><tr><td><strong>GB28181</strong></td><td>国标平台级联、运营商/政务项目</td><td>20 位国标编号、平台对接参数</td><td>需服务端与设备侧同时配置</td></tr><tr><td><strong>手机采集端</strong></td><td>没有摄像头、临时布点、旧手机复用</td><td>一台 Android 手机 + 设备凭据</td><td>见 2.5，注意保活设置</td></tr><tr><td><strong>USB 摄像头</strong></td><td>服务端本机直连</td><td>服务端可见的 USB 设备</td><td>仅服务端所在机器的本地设备</td></tr><tr><td><strong>测试源</strong></td><td>验收演示、无设备时验证链路</td><td>无</td><td>不产生真实画面，只验证播放链路</td></tr></tbody></table>
+<h4>2.2 ONVIF 扫描添加（推荐）</h4>
+<ol><li>后台 → 通道 → 右上角添加 → 类型选 <strong>ONVIF</strong>；</li><li>点扫描，同网段设备会列出来（需要摄像头开启 ONVIF 且与服务端同网段）；</li><li>选设备、填账号密码，保存后启用。</li></ol>
+<h4>2.3 RTSP 手填</h4>
+<p>类型选 <strong>RTSP</strong>，<code>source</code> 填完整地址，例如 <code>rtsp://admin:密码@192.168.1.64:554/Streaming/Channels/101</code>。摄像头的 RTSP 路径与账号规则各家不同，查设备说明书或用 ONVIF 扫描拿到。</p>
+<h4>2.4 GB28181</h4>
+<p>通道类型选 <strong>GB28181</strong>，<code>source</code> 填 <strong>20 位国标编号</strong>（设备侧注册到服务端的通道编号）。这一路依赖设备侧注册成功——通道建了但没画面，先去查设备是否在线注册。</p>
+<h4>2.5 手机采集端（旧手机变摄像头）</h4>
+<p>两步：<strong>后台签发凭据 → 手机扫码开始推流</strong>。详细操作见第 5 章。要点：</p>
+<ul><li>凭据就是通道绑定，手机端不用填通道 ID；</li><li>凭据在<strong>通道详情的「设备凭据」</strong>处签发，弹窗里有二维码；</li><li>旧手机要关电池优化，否则推流会被系统掐断。</li></ul>
+<h4>2.6 建好通道后，验收这四件事</h4>
+<ol><li><strong>出画面</strong>：点进实时，10 秒内出首帧；不出就看 4.1 的协议降级说明与 🐞 调试面板；</li><li><strong>有录像</strong>：通道「录像」开关打开，等 5 分钟后回放页能点开该时间段；</li><li><strong>检测生效</strong>：通道「AI 检测」打开，人走过去，事件页出现人形事件（Linux 部署才有 AI，见 FAQ）；</li><li><strong>告警可达</strong>：按需配推送（手机推送 / Webhook），收到一条测试告警。</li></ol>
+<p>四项都过再交付；完整清单见《部署验收标准》。</p>
+<h4>2.7 交付材料</h4>
+<p>交付包内 <code>docs/</code> 就带齐了客户要的全部文档（本手册、运维指南、定价、硬件要求、验收标准、API 参考）。交给客户时说明：<strong>升级换版本要搬授权块</strong>（《激活与授权手册》第三节），这是最容易踩的坑。</p>
+<hr>
+<h3>3. 管理员：账号、权限、通道与人脸库</h3>
+<h4>3.1 角色能力矩阵</h4>
 <table><thead><tr><th>能力</th><th>admin</th><th>operator</th><th>viewer</th></tr></thead><tbody><tr><td>实时预览 / 回放 / 事件查看</td><td>✓</td><td>✓</td><td>✓（仅授权通道）</td></tr><tr><td>事件已读 / 片段回放</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>通道添加/编辑/启停、ONVIF 扫描</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>人脸库管理（注册/分组/删除）</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>节点列表 / USB 设备发现</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>运营中心（诊断/日报/遥测）</td><td>✓（诊断与遥测仅 admin）</td><td>部分</td><td>✗</td></tr><tr><td>用户管理 / 通道授权 grants</td><td>✓</td><td>✗</td><td>✗</td></tr></tbody></table>
 <blockquote><p>未配置 grants 的用户默认可见全部通道；一旦为某用户配置 grants，该用户只能看到授权通道。</p></blockquote>
-<h3>3. 实时预览</h3>
-<ul><li>宫格视图多路同看，点单路进入大画面；左右滑切换上/下一通道，双击进入沉浸横屏全屏（返回键退出），双指缩放 1.0~4.0 倍。</li><li>播放优先 WebRTC（完整端到端局域网真机实测 110~150ms）；WebRTC 不可用时自动回落 MJPEG 轮询快照。</li><li><strong>H.265 通道</strong>：进入通道时先确认一次编码（结果缓存 30 秒；8 秒无响应按"未知"处理）。编码未定时画面只显示加载占位，不会拿未知编码去尝试 WebRTC。编码确定后：H.264 与 H.265 都优先走 WebRTC（H.265 已通过真机连续出画验证）；WebRTC 在 12 秒无首帧或连接失败时自动转 fMP4（服务端实时分片透传，由设备原生硬解）；画面位置与已缓冲进度连续 4 轮（20 秒）都不推进则降为 MJPEG 并提示。"未知"编码直接走 fMP4（对 H.264 同样可解）。<strong>桌面网页端不提供 fMP4 播放</strong>，统一走 WebRTC，H.265 能否解码取决于所用浏览器，未做全平台验证——桌面端看 H.265 建议先用 Chrome / Edge 试一路。</li><li><strong>播放协议可选</strong>：直播页顶部 <code>⇄</code> 按钮打开协议选择，四档——<strong>自动</strong>（默认，按编码与平台能力选最低延迟路线，不通逐级降级）、<strong>WebRTC</strong>（UDP 直连，延迟最低，连不上明确提示且不静默降级）、<strong>fMP4</strong>（HTTP 分片 + 原生硬解，稳定优先）、<strong>MJPEG</strong>（逐帧 HTTP，兼容兜底）。不可用的档位灰显并说明原因；选中的档位持久化，下次进页面仍生效。锁定非自动档后，出问题不会偷偷换链路——先在弹窗里选回「自动」。</li><li><strong>调试信息</strong>：直播页 <code>🐞</code> 按钮打开调试面板，上半是流元数据（视频编码 / 分辨率 / 帧率 / GOP 帧数与毫秒 / 帧计数与关键帧数 / 音频编码与采样率声道 / 入流码率 / 累计流量 / 存活时长 / 推流来源 IP 与端口 / 观看读者数与总读者数 / 服务端支持的播放协议 / 录制状态），下半是播放链路（协议选择 / 当前链路 / 探测编码 / 降级原因）。现场判断"码率够不够、帧率掉没掉、为什么卡"不必连电脑，面板可一键复制快照文本。</li><li><strong>多路实时监控</strong>：分屏档位 1/3/4/5/6/8/9/12/16（3~8 为主从布局，主画面 60%），记忆上次配置直进；观看页无 AppBar 画面铺满，控制为悬浮胶囊、轻点呼出 2 秒自动隐藏。</li><li><strong>本机录制</strong>：直播页 AppBar 与通道卡片右下角均有录制开关，可多路并发录制（App 直录到本机存储，与服务端录像互不影响）；Android 13+ 首次录制申请通知权限，录制中拉起前台服务防休眠中断。</li><li>网络瞬断不再立刻降级：直播断连有 8 秒宽限期自愈，超时才回落 MJPEG。</li></ul>
-<h3>4. 回放</h3>
-<ul><li>通道页进入回放：24h 柱状时间轴点选小时 + 日期切换；支持拖动定位、±10s 快进快退、倍速循环（1.0→1.25→1.5→2.0→0.5）。</li><li>有录像分段的时间段才能回放；菜单可下载当前录像文件到本地。</li></ul>
-<h3>5. 事件</h3>
-<ul><li>事件墙按类型过滤：全部 / 移动 / 人形 / 人脸 / 离线。<strong>带识别身份的事件（命中人脸库、含"陌生人"判定）归入"人脸"分类</strong>；"人形"分类只显示无身份结论的纯人形事件。</li><li>每条事件显示级别：提示（info，如全量记录/白名单静默，不产生红点与推送）/ 关注（watch，布控命中）/ 告警（alert）；人脸命中事件附带身份标签（姓名·分组·相似度%，未命中显示陌生人）。</li><li>点开事件详情：快照大图、置信度、检测框、前后片段（±5s/±30s/±1min，<strong>以事件发生时刻真实录像分段为准</strong>——无分段的按钮置灰并提示）；左右滑翻看上一条/下一条，进入即自动标记已读。</li><li>红点/角标只统计"关注+告警"级未读；"提示"级仅记录不打扰。</li></ul>
-<h3>6. 通道管理（operator+）</h3>
-<ul><li>通道页右上角添加：类型支持 RTSP / ONVIF（同网段即插即用扫描）/ USB / 测试源 / <strong>GB28181 国标</strong>（source 填 20 位国标编号）/ <strong>手机推流</strong>（配采集端 App 用，无需源地址）。</li><li>通道多时按需查找：通道列表<strong>分页加载</strong>（滚到底自动续页），顶部<strong>搜索框</strong>按名称/来源模糊查找，支持按<strong>分组</strong>筛选；通道的分组在编辑弹窗设置，分组清单由服务端自动汇总。</li><li>关键开关：<strong>录像</strong>（关闭后事件将无法回看前后片段，编辑页有提示）、<strong>移动检测</strong>、<strong>AI 检测</strong>。</li><li>通道级高级选项（编辑弹窗）：<strong>录像分段</strong>（跟随系统 / 15s~1h 覆盖全局默认 300s）、<strong>检测类别</strong>（AI 开启时可选 人形/车辆/宠物，全取消回落仅人形）、<strong>拉流音频</strong>（RTSP/ONVIF 源；开启后录像与播放出声）、<strong>运动补偿</strong>（摄像头震动场景治误报）。</li><li><strong>人脸策略（五选一）</strong>：</li></ul>
-<table><thead><tr><th>模式</th><th>行为</th><th>适用</th></tr></thead><tbody><tr><td>关闭</td><td>不做识别，人形照常告警</td><td>车库/过道等无人脸需求</td></tr><tr><td>仅检测</td><td>识别并记录身份，不改变告警行为</td><td>想先看识别效果</td></tr><tr><td>白名单</td><td>库内人（勾选分组）出现完全静默；<strong>陌生人才告警</strong></td><td>家中/办公室（推荐默认）</td></tr><tr><td>布控告警</td><td>命中勾选分组即产生"关注"级人脸事件</td><td>重点人员布防</td></tr><tr><td>全量记录</td><td>人员出现只记录"提示"级，不推送不占红点</td><td>门口/走廊等公共区域</td></tr></tbody></table>
-<ul><li>白名单/布控需同时勾选生效的名单分组；<strong>分组为空时该策略永不命中</strong>。</li></ul>
-<h3>7. 人脸库（operator+）</h3>
-<ul><li>设置 → 人脸库：从相册选 1~5 张注册（服务端自动检测人脸并提取特征；照片需清晰正脸）。同一人可追加照片提升识别率。</li><li>支持：改名/改分组、追加照片、删除（连同照片文件）。查看当前识别就绪状态与底库条数（页面顶部状态条）。</li><li>建议按用途分组：<code>family</code>（家人/白名单）、<code>suspect</code>（布控）、<code>staff</code>（员工）等，再在通道上按组引用。</li></ul>
-<h3>8. 用户与授权（admin）</h3>
+<h4>3.2 用户与通道授权（admin）</h4>
 <ul><li>设置 → 用户管理：创建 admin/operator/viewer；删除用户自动清理其授权与已读记录。</li><li>通道授权（grants）：为用户勾选可见通道；用于把 viewer 限制在特定通道（如小区物业只看公共区）。</li></ul>
-<h3>9. 运营中心（admin）</h3>
-<ul><li>设置 → 运营中心：健康诊断（流媒体服务可达性 / 数据库 / 节点 / 磁盘）、运营日报（事件分型 / 通道在线率 / 录像量）、版本与部署形态。非 admin 账号进入时诊断等卡片自动隐藏。</li></ul>
-<h4>9.1 版本台账</h4>
+<h4>3.3 通道管理（operator+）</h4>
+<ul><li>通道页右上角添加：类型支持 RTSP / ONVIF（同网段即插即用扫描）/ USB / 测试源 / <strong>GB28181 国标</strong>（source 填 20 位国标编号）/ <strong>手机推流</strong>（配采集端 App 用，无需源地址）。</li><li>通道多时按需查找：通道列表<strong>分页加载</strong>（滚到底自动续页），顶部<strong>搜索框</strong>按名称/来源模糊查找，支持按<strong>分组</strong>筛选；通道的分组在编辑弹窗设置，分组清单由服务端自动汇总。</li><li>关键开关：<strong>录像</strong>（关闭后事件将无法回看前后片段，编辑页有提示）、<strong>移动检测</strong>、<strong>AI 检测</strong>。</li><li>通道级高级选项（编辑弹窗）：<strong>录像分段</strong>（跟随系统 / 15s~1h 覆盖全局默认 300s）、<strong>检测类别</strong>（AI 开启时可选 人形/车辆/宠物，全取消回落仅人形）、<strong>拉流音频</strong>（RTSP/ONVIF 源；开启后录像与播放出声）、<strong>运动补偿</strong>（摄像头震动场景治误报）。</li><li><strong>并发路数上限由授权决定</strong>：达到授权路数后再加通道会被拒绝并提示"授权通道数已达上限（N 标准路）"，不是静默降级。要加路数按《产品与服务定价》升级档位后重签授权。</li><li><strong>人脸策略（五选一）</strong>：</li></ul>
+<table><thead><tr><th>模式</th><th>行为</th><th>适用</th></tr></thead><tbody><tr><td>关闭</td><td>不做识别，人形照常告警</td><td>车库/过道等无人脸需求</td></tr><tr><td>仅检测</td><td>识别并记录身份，不改变告警行为</td><td>想先看识别效果</td></tr><tr><td>白名单</td><td>库内人（勾选分组）出现完全静默；<strong>陌生人才告警</strong></td><td>家中/办公室（推荐默认）</td></tr><tr><td>布控告警</td><td>命中勾选分组即产生"关注"级人脸事件</td><td>重点人员布防</td></tr><tr><td>全量记录</td><td>人员出现只记录"提示"级，不推送不占红点</td><td>门口/走廊等公共区域</td></tr></tbody></table>
+<p>白名单/布控需同时勾选生效的名单分组；<strong>分组为空时该策略永不命中</strong>。</p>
+<figure><img src="img/guide-channel-add.png" alt="添加通道：名称与分组必填，采集类型决定源地址怎么写，启用 / 录像 / 移动侦测在添加时就能定"><figcaption>添加通道：名称与分组必填，采集类型决定源地址怎么写，启用 / 录像 / 移动侦测在添加时就能定</figcaption></figure>
+<p>上图是「直播页 → 管理 → 添加通道 → 手动添加」的表单。采集类型选 RTSP / ONVIF 时填源地址 URL，选 USB / 测试源时填对应参数，<strong>手机推流</strong>不填源地址（走采集端 App 的设备凭据）。录像分段默认「跟随系统设置」，没有特殊需求不必改——分段越短，事件视频定位越准，但异常中断时未保存的部分也越多。</p>
+<h4>3.4 人脸库（operator+）</h4>
+<ul><li>设置 → 人脸库：从相册选 1~5 张注册（服务端自动检测人脸并提取特征；照片需清晰正脸）。同一人可追加照片提升识别率。</li><li>支持：改名/改分组、追加照片、删除（连同照片文件）。查看当前识别就绪状态与底库条数（页面顶部状态条）。</li><li>建议按用途分组：<code>family</code>（家人/白名单）、<code>suspect</code>（布控）、<code>staff</code>（员工）等，再在通道上按组引用。</li></ul>
+<h4>3.5 运营中心（admin）</h4>
+<ul><li>设置 → 运营中心：健康诊断（流媒体服务可达性 / 数据库 / 节点 / 磁盘）、授权、运营日报（事件分型 / 通道在线率 / 录像量）、版本与部署形态。非 admin 账号进入时诊断等卡片自动隐藏。</li></ul>
+<h4>授权</h4>
+<p>「授权」卡片回答"这台机器被授权做什么"：状态芯片（已授权 / 未授权 / 已到期 / 校验失败）、授权档位、并发路数、节点上限、签发时间与到期时间，最下面是<strong>本机机器码</strong>（12 位，右侧一键复制）。</p>
+<figure><img src="img/ops-license.png" alt="运营中心授权卡：状态、档位、并发路数、节点、签发与到期时间，以及可复制的 12 位机器码"><figcaption>运营中心授权卡：状态、档位、并发路数、节点、签发与到期时间，以及可复制的 12 位机器码</figcaption></figure>
+<p>读法：</p>
+<ol><li><strong>到期时间显示"永久"是正常的</strong>。除试点外全部是买断永久授权，授权里没有到期字段；按年的是服务费，只影响版本更新与工单，不影响软件运行。</li><li><strong>机器码是这台机器的账面对照键</strong>。换机、续签、报障时只需报这 12 位，不用提供任何硬件信息；它和 <code>hawkeye -version</code> 末行、<code>hawkeye-activate request</code> 输出里的是同一个值。</li><li><strong>状态不是「已授权」时，卡片会原样显示服务端给出的原因</strong>。这行文案是判断"升级没搬授权块"还是"换过硬件"的依据，报障时连它一起截图最省事。</li></ol>
+<h4>版本台账</h4>
 <p>运营中心的「版本台账」卡片回答一个具体问题：<strong>现在连着的是哪几个版本</strong>。它分两段：</p>
 <ul><li><strong>节点</strong>：每个节点后面是它心跳上报的版本（如 <code>v0.5.0</code>、<code>v0.5.0+dirty</code>）与上报时间。这是那个节点<strong>实际在跑的二进制</strong>，不是配置文件里写的值；节点从未上报过心跳时显示"未上报"，此时应以节点卡片里的在线状态为准。</li><li><strong>客户端</strong>：监控端（Viewer）与采集端（Publisher）分别列出各自出现过的版本、平台（android / ios / web / linux / windows）与最近一次出现时间；末尾的「活跃」表示最近 10 分钟内见过。</li></ul>
 <p>读法上注意三点：</p>
 <ol><li><strong>一行是一个版本组合，不是一台设备</strong>。同一个版本装在 10 台手机上仍然只有一行——这里看的是"谁还在旧版本"，不是设备清单。</li><li><strong>旧版本会留在列表里</strong>。客户端停用后不会消失，只是不再显示「活跃」；要判断"现在有没有人在用旧版本"，看活跃数而不是总行数。</li><li><strong>只统计自家客户端</strong>。浏览器网页版与第三方脚本调用没有版本前缀，不计入台账；这是有意为之，避免把扫描器与探针算进来。</li></ol>
 <p>升级服务端之后，客户端与节点的版本<strong>不会自动跟着变</strong>——需要各自升级安装包/二进制，台账是核对这件事最直接的地方。</p>
 <p>台账的「最近出现」有两层口径，差别是分钟级的：刚连上的客户端在服务端内存里<strong>立刻</strong>可见；而写进数据库最多每 60 秒一次，所以<strong>服务端重启后</strong>看到的"最近出现"最多滞后 1 分钟。要确认"此刻有没有人在用"，看「活跃」而不是具体到秒的时间。</p>
-<h3>10. 常见问题（FAQ）</h3>
+<figure><img src="img/ops-version.png" alt="运营中心的版本卡片：服务端与客户端版本各一行，右侧图标可一键复制"><figcaption>运营中心的版本卡片：服务端与客户端版本各一行，右侧图标可一键复制</figcaption></figure>
+<p>上图是手机端看到的版本卡片。服务端一行同时给出构建时间与部署形态（<code>allinone</code> 表示控制面与检测在同一进程），客户端一行给出包版本；客户报障时复制这两行就够定位。</p>
+<hr>
+<h3>4. 观看端：手机 App 与浏览器网页</h3>
+<h4>4.1 实时预览</h4>
+<ul><li>宫格视图多路同看，点单路进入大画面；左右滑切换上/下一通道，双击进入沉浸横屏全屏（返回键退出），双指缩放 1.0~4.0 倍。</li><li>播放优先 WebRTC（完整端到端局域网真机实测 110~150ms）；WebRTC 不可用时自动回落 MJPEG 轮询快照。</li><li><strong>H.265 通道</strong>：进入通道时先确认一次编码（结果缓存 30 秒；8 秒无响应按"未知"处理）。编码未定时画面只显示加载占位，不会拿未知编码去尝试 WebRTC。编码确定后：H.264 与 H.265 都优先走 WebRTC（H.265 已通过真机连续出画验证）；WebRTC 在 12 秒无首帧或连接失败时自动转 fMP4（服务端实时分片透传，由设备原生硬解）；画面位置与已缓冲进度连续 4 轮（20 秒）都不推进则降为 MJPEG 并提示。"未知"编码直接走 fMP4（对 H.264 同样可解）。<strong>桌面网页端不提供 fMP4 播放</strong>，统一走 WebRTC，H.265 能否解码取决于所用浏览器，未做全平台验证——桌面端看 H.265 建议先用 Chrome / Edge 试一路。</li><li><strong>播放协议可选</strong>：直播页顶部 <code>⇄</code> 按钮打开协议选择，四档——<strong>自动</strong>（默认，按编码与平台能力选最低延迟路线，不通逐级降级）、<strong>WebRTC</strong>（UDP 直连，延迟最低，连不上明确提示且不静默降级）、<strong>fMP4</strong>（HTTP 分片 + 原生硬解，稳定优先）、<strong>MJPEG</strong>（逐帧 HTTP，兼容兜底）。不可用的档位灰显并说明原因；选中的档位持久化，下次进页面仍生效。锁定非自动档后，出问题不会偷偷换链路——先在弹窗里选回「自动」。</li><li><strong>调试信息</strong>：直播页 <code>🐞</code> 按钮打开调试面板，上半是流元数据（视频编码 / 分辨率 / 帧率 / GOP 帧数与毫秒 / 帧计数与关键帧数 / 音频编码与采样率声道 / 入流码率 / 累计流量 / 存活时长 / 推流来源 IP 与端口 / 观看读者数与总读者数 / 服务端支持的播放协议 / 录制状态），下半是播放链路（协议选择 / 当前链路 / 探测编码 / 降级原因）。现场判断"码率够不够、帧率掉没掉、为什么卡"不必连电脑，面板可一键复制快照文本。</li><li><strong>多路实时监控</strong>：分屏档位 1/3/4/5/6/8/9/12/16（3~8 为主从布局，主画面 60%），记忆上次配置直进；观看页无 AppBar 画面铺满，控制为悬浮胶囊、轻点呼出 2 秒自动隐藏。</li><li><strong>本机录制</strong>：直播页 AppBar 与通道卡片右下角均有录制开关，可多路并发录制（App 直录到本机存储，与服务端录像互不影响）；Android 13+ 首次录制申请通知权限，录制中拉起前台服务防休眠中断。</li><li>网络瞬断不再立刻降级：直播断连有 8 秒宽限期自愈，超时才回落 MJPEG。</li></ul>
+<figure><img src="img/guide-live.png" alt="实时预览：点进单路后的大画面，顶部一排是返回 / 上一路 / 下一路 / 本机录制 / 播放协议 / 调试信息 / 全屏"><figcaption>实时预览：点进单路后的大画面，顶部一排是返回 / 上一路 / 下一路 / 本机录制 / 播放协议 / 调试信息 / 全屏</figcaption></figure>
+<p>上图是单路大画面（画面内容为内置<strong>测试源</strong>彩条，用于在没有摄像头的情况下验证链路）。顶部一排从左到右：返回宫格、上一路、下一路、本机录制、播放协议、调试信息、全屏。画面两侧留黑是因为竖屏容器里放 16:9 视频，属于正常行为；双击进入沉浸全屏后按屏幕比例铺满。</p>
+<h4>4.2 回放</h4>
+<ul><li>通道页进入回放：24h 柱状时间轴点选小时 + 日期切换；支持拖动定位、±10s 快进快退、倍速循环（1.0→1.25→1.5→2.0→0.5）。</li><li>有录像分段的时间段才能回放；菜单可下载当前录像文件到本地。</li></ul>
+<figure><img src="img/guide-playback.png" alt="回放：上方播放器与时间轴，下方按时间段列出分段，直接点播放按钮定位播放"><figcaption>回放：上方播放器与时间轴，下方按时间段列出分段，直接点播放按钮定位播放</figcaption></figure>
+<p>上图是回放页的「时间轴」模式：顶部切换「列表 / 时间轴」与日期，中间是当前播放画面与光标所在时刻，下方每一行是一段已封存录像（时长 + 体积），右侧播放按钮直接播放该段。时间轴上有斜纹的区间才是已录制区间，空白处没有录像可放。</p>
+<h4>4.3 事件</h4>
+<ul><li>事件墙按类型过滤：全部 / 移动 / 人形 / 人脸 / 离线。<strong>带识别身份的事件（命中人脸库、含"陌生人"判定）归入"人脸"分类</strong>；"人形"分类只显示无身份结论的纯人形事件。</li><li>每条事件显示级别：提示（info，如全量记录/白名单静默，不产生红点与推送）/ 关注（watch，布控命中）/ 告警（alert）；人脸命中事件附带身份标签（姓名·分组·相似度%，未命中显示陌生人）。</li><li>点开事件详情：快照大图、置信度、检测框、前后片段（±5s/±30s/±1min，<strong>以事件发生时刻真实录像分段为准</strong>——无分段的按钮置灰并提示）；左右滑翻看上一条/下一条，进入即自动标记已读。</li><li>红点/角标只统计"关注+告警"级未读；"提示"级仅记录不打扰。</li></ul>
+<h4>4.4 手机 App 与浏览器网页的差异</h4>
+<table><thead><tr><th>能力</th><th>Android App</th><th>浏览器网页</th></tr></thead><tbody><tr><td>实时 / 回放 / 事件</td><td>✓</td><td>✓</td></tr><tr><td>fMP4 播放（H.265 稳定路线）</td><td>✓</td><td>✗（统一走 WebRTC）</td></tr><tr><td>本机录制</td><td>✓</td><td>✗</td></tr><tr><td>沉浸横屏、双指缩放、宫格档位记忆</td><td>✓</td><td>部分</td></tr><tr><td>通道管理 / 用户 / 人脸库 / 运营中心</td><td>✗</td><td>✓（按角色）</td></tr><tr><td>iOS</td><td>暂用网页版</td><td>✓</td></tr></tbody></table>
+<p>网页版实时画面的编解码能力由浏览器决定：<strong>H.264 通道能直接播</strong>；H.265 通道受浏览器限制（Chrome / Safari 的 WebRTC 均不支持 H.265），画面位置会提示不可达。看 H.265 通道用 Android App；或者把这条通道在采集端/摄像头侧切成 H.264。回放是把已封存的 MP4 分段交给浏览器解，能不能放同样取决于该分段的编码（H.264 可放、H.265 多数浏览器不具备）。</p>
+<hr>
+<h3>5. 采集端 App：把旧手机变成摄像头</h3>
+<p>采集端只认<strong>设备凭据</strong>，不认管理账号——它不加载后台会话，丢了手机也不等于丢后台权限。</p>
+<h4>5.1 拿到凭据（扫码最省事）</h4>
+<ol><li>后台 → 通道 → 新建通道，类型选 <strong>手机推流</strong>（无需源地址）；</li><li>进通道详情 → <strong>设备凭据</strong> → 签发，弹窗里会出现二维码；</li><li>采集端 App 首页点右侧扫码图标 → 对准二维码 → 凭据与服务器地址一键导入。</li></ol>
+<p>手填也可以：<code>服务器地址</code>（<code>http://IP:8080</code>，必须带 <code>http://</code> 或 <code>https://</code>）+ <code>设备凭据</code>。</p>
+<h4>5.2 先测连接，再看结果</h4>
+<p>点「测试连接」，四种结果含义不同：</p>
+<table><thead><tr><th>提示</th><th>含义</th></tr></thead><tbody><tr><td>凭据有效，服务端可达</td><td>通，可以开始推流</td></tr><tr><td>凭据有效，绑定通道：xxx</td><td>通，并告诉你绑到了哪一路（推荐看到这条）</td></tr><tr><td>凭据有效，但推流节点暂不可用</td><td>凭据没问题，问题在服务端/节点侧，别在手机上折腾</td></tr><tr><td>凭据无效或与通道不匹配</td><td>凭据错、过期，或对应通道被删</td></tr><tr><td>无法连接服务器</td><td>网络/地址/端口问题</td></tr></tbody></table>
+<h4>5.3 采集设置</h4>
+<ul><li><strong>摄像头</strong>：后置/前置/系统默认（外接 USB 摄像头在支持设备上也会列出）；</li><li><strong>分辨率与帧率</strong>：按相机支持的档位选，不是随便填；档位越高越吃 CPU 与带宽；</li><li><strong>码率上限</strong>：可设上限或"不限制"。公网回传建议设上限，避免占满上行；</li><li><strong>画面旋转</strong>：倒扣或侧装手机时把画面转正（顺时针）；<strong>AI 人脸识别与监控端观看共用正画面</strong>；</li><li><strong>推流包含麦克风声音</strong>：需要听现场声音时打开（会额外占带宽）；</li><li><strong>高性能编码（High Profile）</strong>：协商 H.264 High Profile 提升编码吞吐，老设备可解锁更高分辨率；本机 libwebrtc 拒绝时会自动回退 VP8 并提示。改动下次推流生效。</li></ul>
+<figure><img src="img/publisher-push.png" alt="采集端主界面：上半部是采集与编码设置，底部是保存配置 / 测试连接 / 开始推流"><figcaption>采集端主界面：上半部是采集与编码设置，底部是保存配置 / 测试连接 / 开始推流</figcaption></figure>
+<p>按钮顺序即操作顺序：先<strong>测试连接</strong>确认服务端与流媒体枢纽都通，再<strong>保存配置</strong>，最后<strong>开始推流</strong>。改任何一项设置都要重新保存、重新推流才生效——界面上每项都标了"下次推流生效"就是这个意思。</p>
+<h4>5.4 推流栈怎么选</h4>
+<table><thead><tr><th>档位</th><th>用途</th></tr></thead><tbody><tr><td><strong>自适配（推荐）</strong></td><td>自动探测本机硬编码器：健康则走 RTMP 高清，异常则回退 WebRTC VP8</td></tr><tr><td><strong>WebRTC（兼容优先）</strong></td><td>兼容性最好，画质/吞吐一般</td></tr><tr><td><strong>RTMP（画质优先）</strong></td><td>画质与吞吐最好，依赖硬编码</td></tr><tr><td><strong>RTSP（监控标准协议）</strong></td><td>需要标准监控协议接入时用</td></tr></tbody></table>
+<p>诊断用「检测编码器」：健康会显示"硬编码正常：{encoded}/{frames} 帧，可用 RTMP 高清栈"；异常会说明将回退 WebRTC VP8。仅 Android 支持硬编码检测。</p>
+<h4>5.5 视频编码器：H.264 还是 H.265</h4>
+<ul><li><strong>H.264（baseline，兼容最好）</strong>：所有客户端都能播，含 WebRTC。除非要省带宽，否则保持此项。</li><li><strong>H.265 / HEVC（同画质省带宽）</strong>：同画质约省 30~50% 带宽；本端码流自带 AUD 与每关键帧参数集，WebRTC 可直接解出画面；<strong>监控端播放仍需支持 HEVC</strong>。本机无硬件 HEVC 编码器时该档位置灰。改动下次推流生效。</li></ul>
+<h4>5.6 常驻保活（7×24 必做）</h4>
+<ul><li><strong>无人值守模式</strong>：启动时自动恢复推流；Android 支持<strong>开机自启</strong>。</li><li><strong>电池优化</strong>：必须「申请豁免」。未忽略时提示"未忽略：常驻推流可能被系统中断"；已忽略显示"已忽略电池优化"。</li><li><strong>通知权限</strong>：首次开始推流时允许通知。常驻通知能显著降低被系统回收的概率；拒绝后提示"未授予通知权限，常驻通知不会显示"。</li><li><strong>鸿蒙设备</strong>四步（App 内有引导页）：</li></ul>
+<ol><li><strong>纯净模式</strong>：设置 → 系统和更新 → 纯净模式 → 关闭，否则无法安装本应用；</li><li><strong>自启动</strong>：设置 → 应用和服务 → 应用启动管理 → 找到本应用 → 关闭「自动管理」，手动打开「允许自启动 / 关联启动 / 后台活动」；</li><li><strong>电池</strong>：设置 → 电池 → 更多电池设置 → 关闭「省电模式」，并把本应用加入「高耗电应用」白名单；</li><li><strong>通知</strong>：首次开始推流时允许通知。</li></ol>
+<ul><li>建议：插电常供、关闭本地预览（可省电）、锁定摄像头与曝光（AE 锁定，避免亮度反复跳变）。</li></ul>
+<h4>5.7 状态与画面调节</h4>
+<ul><li>状态：未开始 / 连接中 / 推流中 / 推流中断正在自动重连 / 已中断；看到「推流中断，正在自动重连」不用手动干预，网络恢复会自动连回来。</li><li>统计里有<strong>丢包</strong>等指标，卡顿先看丢包与码率上限。</li><li>曝光与焦距：曝光补偿（EV）、数字变焦、AE 锁定。设备不支持时对应项会提示接口不可用。</li><li>手电筒、切换摄像头、本地预览开关在首页可直接操作。</li></ul>
+<h4>5.8 常见故障</h4>
+<table><thead><tr><th>现象</th><th>处理</th></tr></thead><tbody><tr><td>提示"服务器地址为空/需以 http:// 开头"</td><td>地址补全 scheme</td></tr><tr><td>提示"设备凭据为空"</td><td>扫码或手填凭据</td></tr><tr><td>提示"凭据无效或与通道不匹配"</td><td>到通道详情重新签发凭据；通道被删也会这样</td></tr><tr><td>提示"相机或麦克风权限被拒绝"</td><td>系统设置里给权限</td></tr><tr><td>画面转了 90°</td><td>采集设置 → 画面旋转</td></tr><tr><td>推流几小时后自己停</td><td>检查电池优化豁免、通知权限、鸿蒙四步</td></tr><tr><td>提示"本机 WebRTC 视频编码不可用"</td><td>改用 RTMP 或自适配档位</td></tr><tr><td>公网穿透连不上且提示 TURN 凭据未填</td><td>填 ICE/TURN 服务器与用户名密码</td></tr></tbody></table>
+<hr>
+<h3>6. 常见问题（FAQ）</h3>
 <p><strong>Q：人脸事件不出现？</strong>依次排查三件事：① 通道的人脸策略模式与名单分组是否配置（空分组=永不命中）；② 画面里是否真的出现清晰正脸；③ 服务端 <code>face_status</code> 是否 ready（<code>/system/stats</code> 或人脸库页顶部）。识别在人形事件之外独立运行，被布控命中才产生人脸事件。</p>
 <p><strong>Q：事件详情里"事件视频"报错/按钮置灰？</strong>事件前后片段依赖<strong>事件发生时刻</strong>的录像分段。当时通道未开录像（或事件早于开启录像的时间点）则无法回看——不会补录，请确认通道录像开关已打开。</p>
 <p><strong>Q：AI 状态显示"不可用/降级"？</strong>两种原因：① <strong>当前是 Windows 版本</strong>——AI 仅在 Linux 构建中提供，Windows 版本一律不启用 AI（详见《部署硬件要求》第八节）；② Linux 下模型文件缺失，重新执行模型下载脚本后重启服务即可。</p>
+<p><strong>Q：报障要提供什么，才能一次定位？</strong>三样：① 服务端 <code>hawkeye -version</code> 的四行输出；② 播放页右上角齿轮 →「调试信息」整屏截图（下图）；③ 采集端「测试连接」的结果文字。这三样覆盖了"哪套构建、走哪条播放链路、探测到什么编码、连接卡在哪一步"。</p>
+<figure><img src="img/debug-info.png" alt="调试信息面板：播放链路、探测编码、服务端与客户端版本、系统版本一屏可见"><figcaption>调试信息面板：播放链路、探测编码、服务端与客户端版本、系统版本一屏可见</figcaption></figure>
+<p>调试信息里的「当前链路」会随实际播放路径变化（WebRTC / HLS / FLV），「探测编码」是服务端上报的真实编码而不是配置里选的档位——这两项对不上时，先怀疑通道实际码流与预期不符，而不是客户端。</p>
 <p><strong>Q：改完密码后所有设备都掉线了？</strong>这是设计行为（令牌版本撤销）：改密码作废该账号全部已发令牌，用新密码重新登录即可。</p>
 <p><strong>Q：未读红点数字很大？</strong>红点只统计"关注/告警"级；若仍偏多，批量已读（事件页右上角 ✓）或检查通道是否误配了"布控"模式而实际应使用"白名单/全量记录"。</p>
+<p><strong>Q：升级了服务端，手机 App 还用升级吗？</strong>要。服务端升级不会自动升级客户端与采集端；后台「版本台账」能看出谁还在旧版本（活跃数才是有没有人用的判断依据）。</p>
 <p><strong>Q：AI 模型（人形/人脸）的许可到底是什么？</strong> Hawkeye 的 AI 能力全档位统一提供。<strong>默认只使用可商用、可再分发的开源模型</strong>，不开箱引入任何有许可争议的组件：</p>
-<ul><li><strong>人形/车辆/宠物检测</strong>：<code>yolox_nano</code>（Apache-2.0），默认启用。</li><li><strong>人脸识别</strong>：YuNet（MIT）+ SFace（Apache-2.0），两个模型文件就位即启用；任一缺失则人脸能力直接关闭——安全默认，不会静默换成有风险的方案。</li><li><strong>替换内置模型</strong>（与"并行新增"不同，这里是把内置那份换掉）：<code>config.yaml</code> 的 <code>ai_detection_model_format</code> / <code>ai_face_model_format</code> 可在 <code>yolox</code> / <code>yolov8</code>、<code>sface</code> / <code>insightface</code> 之间切换。换成 <code>yolov8n</code>（AGPL-3.0，随附可能触发源码披露义务）或 insightface 预训练模型（仅限非商业研究）时，<strong>许可由使用方自行取得并承担</strong>。</li><li>切换人脸方案后注意：两种 embedding 维度不同（128 vs 512），<strong>必须重新注册人脸底库</strong>，否则全部识别失败。</li><li><strong>自带模型（自训/买断/开源均可）</strong>：内置两种输出契约够不上的模型，用一份 YAML 描述文件接入，<strong>不改代码、不重新编译</strong>。在 <code>config.yaml</code> 的 <code>ai_model_manifests</code> 里列出 YAML 路径即可（单进程最多 4 个）。类别数不限，类别按 <code>kind</code> 映射到人形/车辆/宠物三种参与事件判定。<strong>接入免费，全档位含个人版；权重许可由使用方自行确认。</strong></li><li>自带模型的边界：只支持直接输出 <code>cxcywh</code> 的 YOLO 系模型，且坐标必须是<strong>模型输入尺度的像素值</strong>（0~输入边长，如 640），<strong>不是 0~1 归一化</strong>——归一化的导出会在解码时全部跑到左上角（YOLOX 的 <code>exp</code> 编码请用内置 <code>yolox</code> 格式）；只支持正方形输入、类别只能映射到上述三种；每个模型每帧多一次完整前向，所以默认上限 4 个。</li><li>任何模型缺失时 AI 自动降级为纯运动检测，主链路不受影响；<code>face_status</code> / <code>ai_status</code> 可观测。</li><li><strong>怎么确认自带模型真的生效</strong>：<code>GET /api/v1/system/stats</code> 的 <code>ai_models</code> 会逐条列出 <code>loaded</code>、<code>input</code>、<code>classes</code>、<code>kinds</code>、<code>conf</code>；被跳过的条目带 <code>error</code> 写明是哪个字段不对。注意 <code>ai_status=active</code> 只代表内置链路可用，不代表你加的模型已加载，两者要一起看。单个文件写错只跳过它自己，内置检测照常运行。</li><li>需要重新获取模型时执行项目附带的模型下载脚本即可，默认只下载 Apache-2.0 / MIT 组件。</li></ul><div class='footer'>Hawkeye 使用手册（面向终端用户） · 版本 v1.4 · 2026-12-16 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div></body></html>
+<ul><li><strong>人形/车辆/宠物检测</strong>：<code>yolox_nano</code>（Apache-2.0），默认启用。</li><li><strong>人脸识别</strong>：YuNet（MIT）+ SFace（Apache-2.0），两个模型文件就位即启用；任一缺失则人脸能力直接关闭——安全默认，不会静默换成有风险的方案。</li><li><strong>替换内置模型</strong>（与"并行新增"不同，这里是把内置那份换掉）：<code>config.yaml</code> 的 <code>ai_detection_model_format</code> / <code>ai_face_model_format</code> 可在 <code>yolox</code> / <code>yolov8</code>、<code>sface</code> / <code>insightface</code> 之间切换。换成 <code>yolov8n</code>（AGPL-3.0，随附可能触发源码披露义务）或 insightface 预训练模型（仅限非商业研究）时，<strong>许可由使用方自行取得并承担</strong>。</li><li>切换人脸方案后注意：两种 embedding 维度不同（128 vs 512），<strong>必须重新注册人脸底库</strong>，否则全部识别失败。</li><li><strong>自带模型（自训/买断/开源均可）</strong>：内置两种输出契约够不上的模型，用一份 YAML 描述文件接入，<strong>不改代码、不重新编译</strong>。在 <code>config.yaml</code> 的 <code>ai_model_manifests</code> 里列出 YAML 路径即可（单进程最多 4 个）。类别数不限，类别按 <code>kind</code> 映射到人形/车辆/宠物三种参与事件判定。<strong>接入免费，全档位含个人版；权重许可由使用方自行确认。</strong></li><li>自带模型的边界：只支持直接输出 <code>cxcywh</code> 的 YOLO 系模型，且坐标必须是<strong>模型输入尺度的像素值</strong>（0~输入边长，如 640），<strong>不是 0~1 归一化</strong>——归一化的导出会在解码时全部跑到左上角（YOLOX 的 <code>exp</code> 编码请用内置 <code>yolox</code> 格式）；只支持正方形输入、类别只能映射到上述三种；每个模型每帧多一次完整前向，所以默认上限 4 个。</li><li>任何模型缺失时 AI 自动降级为纯运动检测，主链路不受影响；<code>face_status</code> / <code>ai_status</code> 可观测。</li><li><strong>怎么确认自带模型真的生效</strong>：<code>GET /api/v1/system/stats</code> 的 <code>ai_models</code> 会逐条列出 <code>loaded</code>、<code>input</code>、<code>classes</code>、<code>kinds</code>、<code>conf</code>；被跳过的条目带 <code>error</code> 写明是哪个字段不对。注意 <code>ai_status=active</code> 只代表内置链路可用，不代表你加的模型已加载，两者要一起看。单个文件写错只跳过它自己，内置检测照常运行。</li><li>需要重新获取模型时执行项目附带的模型下载脚本即可，默认只下载 Apache-2.0 / MIT 组件。</li></ul><div class='footer'>Hawkeye 使用手册（分角色） · 版本 v1.9 · 2026-12-17 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div></body></html>

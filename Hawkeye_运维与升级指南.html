@@ -26,6 +26,10 @@ strong { color: #1E2430; }
 hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
 .footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.7pt solid #d8d2c4;
           color: #8a8375; font-size: 8.5pt; text-align: center; }
+figure { margin: 10pt 0 12pt; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 148mm; border: 0.7pt solid #d8d2c4;
+             border-radius: 4pt; }
+figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: center; }
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E"><link rel="stylesheet" href="promo/style.css"><style>body{background:#0C0E12}.paper{max-width:860px;margin:24px auto 48px;background:#FBFAF6;color:#2a2620;border-radius:14px;padding:40px 48px;box-shadow:0 24px 60px rgba(0,0,0,.4)}@media(max-width:720px){.paper{margin:0;border-radius:0;padding:22px 18px}}.doclinks{max-width:860px;margin:0 auto 40px;padding:14px 18px;background:#12151B;border:1px solid #262C36;border-radius:12px;color:#98948B;font-size:13px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}.doclinks b{color:#E8A33D;font-weight:700}.doclinks a{color:#E9E6E0}.doclinks a:hover{color:#E8A33D;text-decoration:underline}body[data-theme='light'] .doclinks{background:#FBFAF6;border-color:#DDD6C6;color:#6B675E}body[data-theme='light'] .doclinks b{color:#B97B1F}body[data-theme='light'] .doclinks a{color:#1E2430}body[data-theme='light'] .doclinks a:hover{color:#B97B1F}</style><meta name="description" content="Hawkeye 运维与升级指南：容量与备份、升级与回滚、版本台账与过载指标的判读口径，排障时按这套走。">
 <link rel="canonical" href="https://shanjunmei.github.io/hawkeye/Hawkeye_运维与升级指南.html">
 <meta property="og:type" content="website">
@@ -39,8 +43,8 @@ hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
 <meta name="twitter:title" content="Hawkeye · 运维与升级指南">
 <meta name="twitter:description" content="Hawkeye 运维与升级指南：容量与备份、升级与回滚、版本台账与过载指标的判读口径，排障时按这套走。">
 <meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
-</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_运维与升级指南_v1.3_2026-12-16.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 运维与升级指南</h1>
-<blockquote><p><strong>对外发布版</strong> · v1.3 · 2026-12-16 本目录（<code>docs/public/</code>）为唯一对外发布文档来源。 适用：自行运维的客户与渠道实施方。定价与授权见《产品与服务定价》，验收见《部署验收标准》，硬件见《部署硬件要求》。</p></blockquote>
+</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_运维与升级指南_v1.6_2026-12-17.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 运维与升级指南</h1>
+<blockquote><p><strong>对外发布版</strong> · v1.6 · 2026-12-17 本目录（<code>docs/public/</code>）为唯一对外发布文档来源。 适用：自行运维的客户与渠道实施方。定价与授权见《产品与服务定价》，验收见《部署验收标准》，硬件见《部署硬件要求》。</p></blockquote>
 <hr>
 <h3>一、运维责任边界</h3>
 <p>Hawkeye 是装在你机器上的软件。<strong>运行环境、存储位置、备份策略、保留周期由你决定</strong>——我们不知道你的数据放在哪、备份盘挂在哪、保留多久，因此：</p>
@@ -49,7 +53,7 @@ hr { border: none; border-top: 0.7pt solid #d8d2c4; margin: 12pt 0; }
 <hr>
 <h3>二、备份：对象清单与方法</h3>
 <h4>2.1 需要备份的对象</h4>
-<table><thead><tr><th>对象</th><th>典型位置</th><th>丢了会怎样</th><th>优先级</th></tr></thead><tbody><tr><td>录像分段（MP4）</td><td><code>data_dir/record/...</code>（按通道 / 日期分层）</td><td>对应时段的画面永久消失</td><td>高（体积最大）</td></tr><tr><td>索引数据库</td><td><code>data_dir/hawkeye.db</code>（SQLite）</td><td><strong>录像文件还在但全部"查不到"</strong>：时间轴、回放、事件、通道、用户、人脸库全部失效</td><td><strong>最高</strong>（体积很小，恢复成本最高）</td></tr><tr><td>配置文件</td><td><code>config.yaml</code></td><td>通道、录像策略、AI、远程访问、密钥全部要重配</td><td>高</td></tr><tr><td>密钥文件</td><td><code>data_dir/keys/</code></td><td>设备凭据与录像校验私钥丢失，已签发的校验锚点无法续签</td><td>高</td></tr><tr><td>模型文件</td><td><code>server/models/</code></td><td>可重新下载（<code>bash scripts/ai-setup.sh</code>），不需要备份</td><td>低</td></tr><tr><td>自带模型的 manifest（YAML）</td><td><code>server/manifests/</code> 或你自己放的路径</td><td><strong>自己写的描述文件，删了没处下载</strong>：重启后该模型直接不加载，检测回到内置模型</td><td>高（文件很小）</td></tr></tbody></table>
+<table><thead><tr><th>对象</th><th>典型位置</th><th>丢了会怎样</th><th>优先级</th></tr></thead><tbody><tr><td>录像分段（MP4）</td><td><code>data_dir/recordings/</code>（按通道 / 日期分层）</td><td>对应时段的画面永久消失</td><td>高（体积最大）</td></tr><tr><td>索引数据库</td><td><code>data_dir/hawkeye.db</code>（SQLite）</td><td><strong>录像文件还在但全部"查不到"</strong>：时间轴、回放、事件、通道、用户、人脸库全部失效</td><td><strong>最高</strong>（体积很小，恢复成本最高）</td></tr><tr><td>配置文件</td><td><code>config.yaml</code></td><td>通道、录像策略、AI、远程访问、密钥全部要重配</td><td>高</td></tr><tr><td>授权（授权块）</td><td>内嵌在 <code>hawkeye</code> 二进制尾部，<strong>不在 data_dir</strong></td><td>换二进制时丢掉授权块 → 服务进入未授权状态，<strong>媒体面立即停止</strong>（直播/回放/下载 403，已启用的流被踢停；控制台与已有录像仍在）</td><td>高（见 §4.3 的搬运办法）</td></tr><tr><td>人脸底库照片</td><td><code>data_dir/faces/</code></td><td>已注册的人脸要重新采集；身份证件照若未另存，无法恢复</td><td>高</td></tr><tr><td>模型文件</td><td><code>server/models/</code></td><td>可重新下载（<code>bash scripts/ai-setup.sh</code>），不需要备份</td><td>低</td></tr><tr><td>自带模型的 manifest（YAML）</td><td><code>server/manifests/</code> 或你自己放的路径</td><td><strong>自己写的描述文件，删了没处下载</strong>：重启后该模型直接不加载，检测回到内置模型</td><td>高（文件很小）</td></tr></tbody></table>
 <blockquote><p>自带模型的 <code>.onnx</code> 权重是否需要备份，取决于你从哪来：自训模型必须自己备份（丢了要重新训练）；买断或开源的权重按原渠道重新获取即可。但 <strong>manifest 的 YAML 一定要跟 <code>config.yaml</code> 一起备份</strong>——它不属于软件发布物，升级或迁移不会自动带过去。</p></blockquote>
 <h4>2.2 数据库必须用 SQLite 的在线备份，不能直接 <code>cp</code></h4>
 <p>服务运行中直接复制 <code>.db</code> 文件可能拿到写了一半的库，恢复后表现是随机报错或数据缺失。正确做法（任选其一）：</p>
@@ -60,33 +64,34 @@ sqlite3 /path/to/data_dir/hawkeye.db &quot;.backup &#x27;/backup/hawkeye-$(date 
 sqlite3 /path/to/data_dir/hawkeye.db &quot;VACUUM INTO &#x27;/backup/hawkeye-$(date +%F).db&#x27;&quot;</pre>
 <p>两者都可以在服务运行中执行。<code>hawkeye.db</code> 通常只有几十 MB 到几百 MB，建议每天一次 + 保留 14 天。</p>
 <h4>2.3 录像分段</h4>
-<ul><li>录像目录是<strong>按时间分层、只增不改</strong>的普通文件，用你现有的任何手段都行：<code>rsync -a --delete</code>、NAS 快照、对象存储同步、备份软件。</li><li>增量备份按目录 mtime 判断即可，软件不会原地改写已封存的段（断连重连会产生新段，不改旧段）。</li><li>若开了录像完整性校验，备份时请<strong>连同 <code>evidence_anchors</code> 表一起备份</strong>（在 <code>hawkeye.db</code> 内），否则校验会变成"有段无锚点"。</li></ul>
+<ul><li>录像目录是<strong>按时间分层、只增不改</strong>的普通文件，用你现有的任何手段都行：<code>rsync -a --delete</code>、NAS 快照、对象存储同步、备份软件。</li><li>增量备份按目录 mtime 判断即可，软件不会原地改写已封存的段（断连重连会产生新段，不改旧段）。</li><li>录像完整性校验（按日 Merkle 锚点 + Ed25519 签名）目前处于<strong>方案阶段，尚未实现</strong>（见《录像完整性校验方案》），因此当前没有需要额外备份的锚点表；等该能力发布后再按发布说明补充备份项。</li></ul>
 <h4>2.4 建议的备份节奏</h4>
-<table><thead><tr><th>对象</th><th>频率</th><th>保留</th><th>额外建议</th></tr></thead><tbody><tr><td><code>hawkeye.db</code></td><td>每日</td><td>14 天</td><td>再做一份周备份放到另一台机器</td></tr><tr><td><code>config.yaml</code> + <code>data_dir/keys/</code></td><td>每次改动配置后</td><td>长期</td><td>与数据库分开存放</td></tr><tr><td>录像分段</td><td>按业务需要</td><td>与在线保留期一致</td><td>冷备到另一块盘或异机</td></tr></tbody></table>
+<table><thead><tr><th>对象</th><th>频率</th><th>保留</th><th>额外建议</th></tr></thead><tbody><tr><td><code>hawkeye.db</code></td><td>每日</td><td>14 天</td><td>再做一份周备份放到另一台机器</td></tr><tr><td><code>config.yaml</code> + manifest YAML</td><td>每次改动配置后</td><td>长期</td><td>与数据库分开存放</td></tr><tr><td><code>hawkeye</code> 二进制（含授权块）</td><td>每次升级前后</td><td>上一版 + 当前版</td><td>它是授权的唯一载体，不要只留裸二进制</td></tr><tr><td>录像分段</td><td>按业务需要</td><td>与在线保留期一致</td><td>冷备到另一块盘或异机</td></tr></tbody></table>
 <hr>
 <h3>三、恢复</h3>
-<ol><li><strong>停服务</strong>：<code>systemctl stop hawkeye</code>（或对应的停止方式）。</li><li><strong>回放数据</strong>：把备份的录像目录按原层级放回 <code>data_dir/record/</code>（路径层级必须一致，索引里存的是相对路径）。</li><li><strong>回放数据库</strong>：把备份的 <code>hawkeye.db</code> 放回 <code>data_dir/</code>，确保属主与权限与原文件一致。</li><li><strong>回放配置与密钥</strong>：<code>config.yaml</code>、<code>data_dir/keys/</code> 恢复到原位，密钥文件权限保持 <code>0600</code>。</li><li><strong>启动并验证</strong>（缺一不可）：</li></ol>
-<ul><li>通道列表是否完整、在线状态是否恢复；</li><li>回放页时间轴能否点到历史时段，随机抽 3 路打开；</li><li>事件墙是否能加载历史事件与快照；</li><li>若启用 AI，人脸库条数与 <code>face_status</code> 是否 ready；</li><li>若启用录像校验，抽一段执行校验应返回 <code>ok</code>。</li></ul>
+<ol><li><strong>停服务</strong>：<code>systemctl stop hawkeye</code>（或对应的停止方式）。</li><li><strong>回放数据</strong>：把备份的录像目录按原层级放回 <code>data_dir/recordings/</code>（路径层级必须一致，索引里存的是相对路径）。</li><li><strong>回放数据库</strong>：把备份的 <code>hawkeye.db</code> 放回 <code>data_dir/</code>，确保属主与权限与原文件一致。</li><li><strong>回放配置与授权</strong>：<code>config.yaml</code> 与 manifest 恢复到原位；授权随二进制走，直接放回带授权块的那份 <code>hawkeye</code> 即可（不需要额外文件，也不存在单独的密钥目录）。</li><li><strong>启动并验证</strong>（缺一不可）：</li></ol>
+<ul><li>通道列表是否完整、在线状态是否恢复；</li><li>回放页时间轴能否点到历史时段，随机抽 3 路打开；</li><li>事件墙是否能加载历史事件与快照；</li><li>若启用 AI，人脸库条数与 <code>face_status</code> 是否 ready；</li><li>启动日志是否有「授权已生效」（<code>systemctl status hawkeye</code> 或 <code>journalctl -u hawkeye -n 50</code>）。</li></ul>
 <ol><li><strong>确认无误后</strong>再把旧目录清理掉，不要恢复过程中就删原件。</li></ol>
 <blockquote><p>只恢复录像、不恢复数据库的典型后果：磁盘上明明有文件，回放页却是空的。遇到这种情况不要重录，先把数据库找回来——索引比文件难重建得多。</p></blockquote>
 <hr>
 <h3>四、升级</h3>
 <h4>4.1 标准流程</h4>
-<pre># 1) 记录当前版本，便于回退
+<pre># 1) 记录当前版本，便于回退（不读配置、不建目录，任何目录下都能跑）
 ./hawkeye -version
 
 # 2) 备份（数据库必须，配置强烈建议）
 sqlite3 data_dir/hawkeye.db &quot;.backup &#x27;/backup/pre-upgrade-$(date +%F).db&#x27;&quot;
 cp config.yaml /backup/config-$(date +%F).yaml
 
-# 3) 保留旧二进制（不要覆盖后再想找回）
+# 3) 保留旧二进制（不要覆盖后再想找回；它同时是授权载体）
 mv hawkeye hawkeye.bak
 
-# 4) 放入新版本并启动
-systemctl start hawkeye
+# 4) 放入新版本，把授权块搬到新二进制（详见 §4.3）
+./hawkeye-activate carry --from hawkeye.bak --to hawkeye
 
-# 5) 验证：健康检查 + 通道在线 + 回放抽检
-curl -s http://127.0.0.1:8080/api/v1/system/health</pre>
+# 5) 启动并验证
+systemctl start hawkeye
+curl -s http://127.0.0.1:8080/healthz</pre>
 <h4>4.2 回滚</h4>
 <p><strong>回滚必须连数据库一起回退。</strong> 新版本启动时会向前迁移数据库结构（加列 / 加表），旧版本读不懂新结构；只换回旧二进制而不恢复数据库，会出现启动失败或数据异常。</p>
 <pre>systemctl stop hawkeye
@@ -95,33 +100,39 @@ mv hawkeye hawkeye.new &amp;&amp; mv hawkeye.bak hawkeye
 cp /backup/pre-upgrade-YYYY-MM-DD.db data_dir/hawkeye.db
 systemctl start hawkeye</pre>
 <p>回滚会丢掉升级后产生的数据（新录像的索引记录、新事件）。这是数据结构的代价，不是缺陷——所以升级前那份数据库备份是回滚的唯一依据。</p>
-<h4>4.3 升级注意</h4>
-<ul><li><strong>授权与升级无关</strong>：换二进制不影响授权，不需要重新申请；只有换机器（机器指纹变化）才需要重签。</li><li><strong>不要跳大版本</strong>：跨多个大版本时按顺序逐版升级，每版升级后各验一次。</li><li><strong>升级窗口</strong>：升级期间录像会中断（服务重启），建议放在低峰时段；单节点中断时长通常在数十秒内。</li><li><strong>配置文件</strong>：新版本可能新增配置项，缺失项会用默认值；仅在你手工改坏 <code>config.yaml</code> 时才需要回滚配置。</li><li><strong>自带模型（manifest）</strong>：YAML 与 <code>config.yaml</code> 各自独立，升级不覆盖、也不需要重新写；但<strong>升级后要确认它还在生效</strong>——<code>GET /api/v1/system/stats</code> 的 <code>ai_models</code> 里每条应为 <code>loaded: true</code>，为 <code>false</code> 的条目带 <code>error</code> 说明原因（模型路径变了、字段写错、类别 id 超出模型输出维数）。<strong>升级后检测结果与升级前不一致时，先查这一项</strong>：内置模型缺失会自动降级、manifest 模型被跳过，两种情况下 <code>ai_status</code> 都仍可能是 <code>active</code>。</li><li><strong>客户端与节点版本不会跟着服务端升级</strong>：服务端升级后用 <code>GET /api/v1/system/stats</code></li></ul>
+<h4>4.3 授权与升级：授权跟着二进制走，换版本要搬授权块</h4>
+<p>授权是<strong>内嵌在 <code>hawkeye</code> 二进制尾部的一段签名数据</strong>（绑定机器指纹），不是配置文件、也不是单独的授权文件。因此：</p>
+<ul><li><strong>升级 = 换二进制 = 换掉了授权载体。</strong> 新二进制如果是签发方给你的已授权版本，直接用即可；</li><li>如果新二进制是<strong>未授权的基线包</strong>（例如你自己编译的、或从别人那里拿的通用包），必须把旧二进制的授权块搬过来：</li></ul>
+<pre># 旧二进制承载授权，新二进制是基线：把授权块搬过去（只搬字节，不改指纹、不改有效期）
+./hawkeye-activate carry --from hawkeye.bak --to hawkeye
+
+# 想保留新二进制原样、另存一份已授权副本：
+./hawkeye-activate carry --from hawkeye.bak --to hawkeye --out hawkeye-licensed</pre>
+<p><code>carry</code> 的三个前提，缺一会直接报错而不是静默产出坏包：源文件确实带授权块、目标文件是可执行程序、写入后授权块长度与签名不变。搬运是<strong>幂等</strong>的，重复执行不会叠加多个块。</p>
+<ul><li><strong>不要指望"换二进制不影响授权"</strong>：不搬块就换，服务进未授权状态——启动只打一行告警，<strong>媒体面随即停止</strong>（直播/回放/下载返回 403，已启用的流被踢停；控制台仍可登录，盘上录像不删）。补搬授权块后<strong>至多 15 分钟自动恢复</strong>（这是授权重评估周期；重启立即生效）。</li><li><strong>授权永久有效</strong>，没有按年失效一说；按年的是服务费（远程支持、版本升级、巡检），与授权本身无关。</li><li><strong>换机器</strong>（指纹变化）才需要重新签发：在新机器上生成申请文件发回即可，自首次签发日起每 12 个月 3 次免费，设备自然故障更换同样免费。</li><li><strong>回滚同理</strong>：回滚到旧二进制时，如果旧二进制本身带授权块，直接用；如果是裸基线，同样先 <code>carry</code>。</li></ul>
+<p>验证是否生效：<code>./hawkeye -version</code> 报版本与末行的 12 位机器码，但不报授权状态；授权状态看启动日志的「授权已生效」，或登录监控端看「运营中心 → 授权」卡片（状态、档位、并发路数、签发时间都在那张卡上）。</p>
+<h4>4.4 其它升级注意</h4>
+<ul><li><strong>不要跳大版本</strong>：跨多个大版本时按顺序逐版升级，每版升级后各验一次。</li><li><strong>升级窗口</strong>：升级期间录像会中断（服务重启），建议放在低峰时段；单节点中断时长通常在数十秒内。</li><li><strong>配置文件</strong>：新版本可能新增配置项，缺失项会用默认值；仅在你手工改坏 <code>config.yaml</code> 时才需要回滚配置。</li><li><strong>自带模型（manifest）</strong>：YAML 与 <code>config.yaml</code> 各自独立，升级不覆盖、也不需要重新写；但<strong>升级后要确认它还在生效</strong>——<code>GET /api/v1/system/stats</code> 的 <code>ai_models</code> 里每条应为 <code>loaded: true</code>，为 <code>false</code> 的条目带 <code>error</code> 说明原因（模型路径变了、字段写错、类别 id 超出模型输出维数）。<strong>升级后检测结果与升级前不一致时，先查这一项</strong>：内置模型缺失会自动降级、manifest 模型被跳过，两种情况下 <code>ai_status</code> 都仍可能是 <code>active</code>。</li><li><strong>客户端与节点版本不会跟着服务端升级</strong>：服务端升级后用 <code>GET /api/v1/system/stats</code></li></ul>
 <p>的 <code>clients</code>（按「端 + 版本 + 平台」聚合，<code>active=true</code> 表示最近 10 分钟出现过）和<code>nodes[].version</code> 核对"谁还在旧版本"，再安排设备端更新。</p>
 <hr>
 <h3>五、自启动与进程托管（Linux）</h3>
-<p>推荐用 systemd 托管服务端与媒体服务（ZLM 异常退出由服务自身重启，systemd 作为最后兜底）：</p>
-<pre>[Unit]
-Description=Hawkeye NVR
-After=network-online.target
-Wants=network-online.target
+<p>推荐用 systemd 托管服务端：</p>
+<pre># 就地安装（源码目录部署）
+bash scripts/install.sh --systemd     # 用 scripts/hawkeye.service.example 模板生成单元，替换 User 与路径
 
-[Service]
-Type=simple
-User=hawkeye
-WorkingDirectory=/opt/hawkeye
-ExecStart=/opt/hawkeye/hawkeye
-Restart=always
-RestartSec=3
-LimitNOFILE=65535
-
-[Install]
-WantedBy=multi-user.target</pre>
-<p><code>LimitNOFILE</code> 不要省：路数多时文件句柄与套接字会同时增长，默认 1024 在小规模下够用，超过 64 路容易触顶。</p>
+# 或手动：模板里 __USER__ / __ROOT__ 两个占位符替换为实际值
+sed &quot;s|__USER__|$USER|g; s|__ROOT__|$PWD|g&quot; scripts/hawkeye.service.example \
+  | sudo tee /etc/systemd/system/hawkeye.service
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now hawkeye</pre>
+<p>单元内容以 <code>scripts/hawkeye.service.example</code> 为准（唯一权威定义，避免文档与安装脚本各写一套）。关键项：</p>
+<table><thead><tr><th>项</th><th>取值</th><th>为什么</th></tr></thead><tbody><tr><td><code>Restart</code></td><td><code>always</code></td><td>断电、内核 OOM 杀掉进程后自动拉起，不需要人工介入</td></tr><tr><td><code>LimitNOFILE</code></td><td><code>65535</code></td><td>录像段与并发拉流同时持有大量描述符，默认 1024 在多路场景会耗尽</td></tr><tr><td><code>SupplementaryGroups</code></td><td><code>video render</code></td><td>核显硬件转码（VAAPI）与 AI 推理需要访问设备节点</td></tr><tr><td><code>TimeoutStopSec</code></td><td><code>30</code></td><td>停止时等待当前录像段封存，避免留下半段文件</td></tr></tbody></table>
 <hr>
 <h3>六、日常检查</h3>
 <table><thead><tr><th>检查项</th><th>方法</th><th>异常表现</th></tr></thead><tbody><tr><td>服务健康</td><td><code>GET /api/v1/system/health</code></td><td>返回非 200 或某项探活失败</td></tr><tr><td>磁盘水位</td><td>运营中心 → 健康诊断；或 <code>df -h</code></td><td>触到水位后自动停录并产生告警事件</td></tr><tr><td>通道在线</td><td>通道列表 / 运营日报</td><td>频繁上下线多为网络或摄像头供电问题</td></tr><tr><td>录像完整性</td><td>回放抽检 3 路近 7 天</td><td>时间轴有段但打不开 = 段未封存或被清理</td></tr><tr><td>事件推送</td><td>触发一次测试事件</td><td>没收到时先看推送配置与通道可见范围</td></tr><tr><td>日志</td><td>启动参数或配置指定目录</td><td>关注 <code>录像索引上报失败</code>、<code>忽略未封存录像段</code></td></tr><tr><td>版本台账</td><td><code>GET /api/v1/system/stats</code> 的 <code>clients</code> / <code>nodes[].version</code></td><td>旧版本仍 <code>active</code> = 设备没升级；节点版本落后于服务端 = 该节点没跟上</td></tr><tr><td>数据库写耗时</td><td><code>GET /api/v1/system/stats</code> 的 <code>perf.db_event_p95_ms</code> / <code>db_slow_write_count</code></td><td>P95 长期偏离个位数毫秒、慢写持续增长 = 库已被并发写/长事务拖住</td></tr></tbody></table>
 <p><strong>不要定期清空数据库</strong>来"减小体积"。事件与索引是回放的唯一入口，删了等于丢弃历史。需要控制体积就调整保留期（录像清理与事件保留是分开的配置项）。</p>
+<p>上表里"运营中心"的两块卡片长这样——服务端版本、构建时间、运行形态，加上一行 12 位机器码，报障时照着念即可：</p>
+<figure><img src="img/ops-version.png" alt="运营中心 · 版本卡片：服务端版本与构建信息，运维与支持对账的第一眼证据"><figcaption>运营中心 · 版本卡片：服务端版本与构建信息，运维与支持对账的第一眼证据</figcaption></figure>
+<p>健康诊断与授权是同一页里的两张卡：诊断卡列出安全基线与存储水位，授权卡给档位、并发路数、签发与到期时间（买断档一律显示「永久」）。</p>
 <h4>6.1 版本台账的落库节奏（60 秒节流）</h4>
 <p>台账有两层数据，节奏不同，不要当成同一个东西看：</p>
 <table><thead><tr><th>层</th><th>更新时机</th><th>用来回答</th></tr></thead><tbody><tr><td>进程内内存</td><td>每个请求即时（微秒级，无磁盘 IO）</td><td>现在还有谁连着——<code>active</code> 判定与实时 <code>last_seen</code></td></tr><tr><td>数据库 <code>client_presence</code></td><td>最多每 60 秒一次（后台异步 flush）</td><td>历史上跑过哪些版本——重启后仍在，用于"谁还在跑旧版本"</td></tr></tbody></table>
@@ -132,18 +143,21 @@ WantedBy=multi-user.target</pre>
 <hr>
 <h3>七、把告警接到企业 IM（不依赖手机后台）</h3>
 <p>服务端支持 Webhook 与 MQTT 两种出站方式。企业客户最常用的是把告警推到自己已有的 IM 群，好处是不依赖手机 App 是否在后台运行。</p>
-<h4>7.1 企业微信群机器人</h4>
+<h4>7.1 企业微信 / 飞书 / 钉钉群机器人</h4>
+<p>群机器人只接受各自固定的信封格式（如企微要求 <code>msgtype</code> 为 <code>markdown</code>），直接投原始 JSON 会被拒。服务端内置三种信封，配置一个字段即可：</p>
 <pre>push:
-  webhook_url: &quot;https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=&lt;你的key&gt;&quot;</pre>
-<p>群机器人要求 <code>msgtype</code> 为 <code>markdown</code> / <code>text</code>，若直接投递原始 JSON 会被拒。需要模板转换的场景请使用带模板的构建（<code>webhook_template: wecom</code>），或在中间加一层你自己的转发服务。</p>
-<h4>7.2 钉钉 / 飞书</h4>
-<p>同理：钉钉群机器人用 <code>{"msgtype":"markdown","markdown":{"title":"...","text":"..."}}</code>，飞书用 <code>{"msg_type":"interactive","card":{...}}</code>。两者的入站地址都带各自的 token，直接填进 <code>webhook_url</code> 即可。</p>
+  webhook_url: &quot;https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=&lt;你的key&gt;&quot;
+  webhook_template: wecom        # wecom | feishu | dingtalk | json（默认）</pre>
+<table><thead><tr><th><code>webhook_template</code></th><th>请求体形态</th><th>适用</th></tr></thead><tbody><tr><td><code>json</code>（默认）</td><td><code>{"event":{…},"channel":{…},"ts_ms":…}</code></td><td>自建服务、自动化平台、Zapier/n8n 一类</td></tr><tr><td><code>wecom</code></td><td><code>{"msgtype":"markdown","markdown":{"content":"…"}}</code></td><td>企业微信群机器人</td></tr><tr><td><code>feishu</code></td><td><code>{"msg_type":"text","content":{"text":"…"}}</code></td><td>飞书自定义机器人</td></tr><tr><td><code>dingtalk</code></td><td><code>{"msgtype":"markdown","markdown":{"title":"…","text":"…"}}</code></td><td>钉钉群机器人</td></tr></tbody></table>
+<p>三种 IM 模板会把事件渲染成一段可读文案：通道名与编号、时间、级别、类型、命中身份（含相似度）、事件编号。机器人返回的 <code>errcode</code>/<code>code</code> 非 0 时按失败记录日志（HTTP 200 也可能是拒收，例如关键词或签名不匹配），不会出现"日志显示成功、群里没消息"。</p>
+<h4>7.2 自己转发（可选）</h4>
+<p>若你的 IM 不在上面三种，或需要在转发时改造内容：<code>webhook_template: json</code> 投到你自己的转发服务，由它按目标格式重新封装。这样服务端的推送语义保持稳定，格式变更集中在你的转发层。</p>
 <h4>7.3 MQTT</h4>
 <p>客户自建 broker（EMQX / Mosquitto 等）时，事件发布到指定 topic，由客户自己的订阅端做分发、落库或二次通知。适合已有物联网平台的企业。</p>
 <blockquote><p><strong>边界</strong>：Webhook / MQTT 的目标地址由客户提供，消息内容含通道名、事件类型、时间与快照引用；是否包含画面外发由客户的网络与合规要求自行决定。我们不中转、不存储这些消息。</p></blockquote>
 <hr>
 <h3>八、换机器与授权重签</h3>
-<ul><li>换机或重装后，在新机器上重新生成激活申请文件发回即可重签；自首次签发日起每 12 个月 3 次免费，设备自然故障更换同样免费。</li><li>数据迁移按第三节恢复流程执行；<strong>录像目录层级不要改</strong>，索引记录的是相对路径。</li><li>旧机器停用前建议先完成新机器的接入与回放验证，再切流量。</li></ul>
+<ul><li><strong>授权买断、永久有效</strong>，不按年计时；按年的是服务费（远程支持、版本升级、巡检），与授权本身无关。</li><li>换机或重装后，在新机器上重新生成激活申请文件发回即可重签；自首次签发日起每 12 个月 3 次免费，设备自然故障更换同样免费。</li><li>同一台机器的<strong>版本升级不需要重签</strong>：用 <code>hawkeye-activate carry</code> 把旧二进制的授权块搬到新二进制即可（§4.3）。</li><li>数据迁移按第三节恢复流程执行；<strong>录像目录层级不要改</strong>，索引记录的是相对路径。</li><li>旧机器停用前建议先完成新机器的接入与回放验证，再切流量。</li></ul>
 <hr>
 <p>联系方式</p>
-<p>邮件 445052471@qq.com / 微信 445052471 / QQ 群 257924005</p><div class='footer'>Hawkeye 运维与升级指南 · 版本 v1.3 · 2026-12-16 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div></body></html>
+<p>邮件 445052471@qq.com / 微信 445052471 / QQ 群 257924005</p><div class='footer'>Hawkeye 运维与升级指南 · 版本 v1.6 · 2026-12-17 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div></body></html>
