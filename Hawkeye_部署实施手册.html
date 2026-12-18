@@ -43,16 +43,16 @@ figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: cent
 <meta name="twitter:title" content="Hawkeye · 部署实施手册">
 <meta name="twitter:description" content="Hawkeye 部署实施手册：从零到上线：校验交付包、配好必改项、接流媒体、激活、常驻、接第一路摄像头，15 分钟走完。">
 <meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
-</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署实施手册_v1.8_2026-12-18.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 部署实施手册</h1>
-<blockquote><p><strong>对外发布版</strong> · v1.8 · 2026-12-18 适用：客户自有服务器实施、渠道实施方现场部署。 本文负责"从一台空白机器到能看画面"。验收口径见《部署验收标准》，上线后的备份／升级／排障见《运维与升级指南》，授权与换机见《激活与授权手册》。</p></blockquote>
+</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署实施手册_v1.10_2026-12-18.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 部署实施手册</h1>
+<blockquote><p><strong>对外发布版</strong> · v1.10 · 2026-12-18 适用：客户自有服务器实施、渠道实施方现场部署。 本文负责"从一台空白机器到能看画面"。验收口径见《部署验收标准》，上线后的备份／升级／排障见《运维与升级指南》，授权与换机见《激活与授权手册》。</p></blockquote>
 <hr>
 <h3>一、部署前先回答两个问题</h3>
 <h4>1. 装在哪</h4>
 <p>判据只有一条：<strong>操作系统在支持矩阵内</strong>，不看是物理机还是别的承载方式。</p>
-<table><thead><tr><th>承载方式</th><th>适用</th><th>说明</th></tr></thead><tbody><tr><td>Linux 服务器／工控机</td><td>推荐</td><td>Debian 12、Ubuntu 22.04+，x86_64（包内流媒体仅 x86_64）；ARM64 可跑控制面，AI 与内置流媒体不可用，媒体面需接外部 ZLM</td></tr><tr><td>云主机</td><td>可用</td><td>需能播放 WebRTC（UDP 10000-10010）或走内置中继</td></tr><tr><td>NAS（Docker）</td><td>可用</td><td>需支持 Docker Compose；x86_64 机型</td></tr><tr><td>Windows</td><td><strong>仅体验</strong></td><td>无 AI 推理、无硬件编码加速</td></tr></tbody></table>
+<table><thead><tr><th>承载方式</th><th>适用</th><th>说明</th></tr></thead><tbody><tr><td>Linux 服务器／工控机</td><td>推荐</td><td>Debian 12、Ubuntu 22.04+；x86_64 与 ARM64 服务器同形态支持，交付包各自内置对应架构的流媒体服务</td></tr><tr><td>云主机</td><td>可用</td><td>需能播放 WebRTC（UDP 10000-10010）或走内置中继</td></tr><tr><td>NAS（Docker）</td><td>可用</td><td>需支持 Docker Compose；x86_64 机型</td></tr><tr><td>Windows</td><td><strong>仅体验</strong></td><td>无 AI 推理、无硬件编码加速</td></tr></tbody></table>
 <p>不同承载方式只影响磁盘带宽与硬件加速设备直通（容器需映射 <code>/dev/dri</code>），不影响安装步骤本身。</p>
 <h4>2. 一台机器能带多少路</h4>
-<p>详见《部署硬件要求》的性能基线。经验值：4 核 8G 的 x86_64 小主机，纯运动检测约 60–90 路（1 fps 检测）、开 AI 人形检测约 8–16 路（2s 间隔）。通道授权上限与硬件上限是两件事，取小者。</p>
+<p>详见《部署硬件要求》的性能基线。经验值：4 核 8G 的 x86_64 小主机，纯运动检测约 60–90 路（1 fps 检测）、开 AI 人形检测约 8–16 路（2s 间隔）。通道授权上限与硬件上限是两件事，取小者。ARM64 服务器按同核数折算，AI 场景再上浮一档（同核数下单帧耗时约为 x86 + 核显的 1.5–3 倍）。</p>
 <hr>
 <h3>二、现场准备清单</h3>
 <p>动手前把这些拿到手，缺一项就会在安装中途停住：</p>
@@ -110,13 +110,13 @@ cd /opt/hawkeye &amp;&amp; sudo cp config.yaml.example config.yaml
 
 # 2. 改配置（其余保持默认即可跑）</pre>
 <table><thead><tr><th>配置项</th><th>改成</th><th>为什么</th></tr></thead><tbody><tr><td><code>server.listen</code></td><td><code>":8080"</code> 或指定内网地址</td><td>对外端口</td></tr><tr><td><code>server.data_dir</code></td><td><code>/opt/hawkeye/data</code></td><td>数据库、事件快照、录像的落点</td></tr><tr><td><code>server.internal_token</code></td><td>32 位随机串</td><td>core↔node 内部调用令牌，默认值是公开的</td></tr><tr><td><code>server.default_password</code></td><td>换掉 <code>admin123</code></td><td>默认口令是公开的，脚本会生成 16 位随机串</td></tr><tr><td><code>zlm.api_secret</code></td><td>换掉 <code>hawkeye-dev</code></td><td>默认值会触发启动日志的「安全整改项」告警</td></tr><tr><td><code>zlm.media_host</code></td><td>客户端可达的本机 IP</td><td>客户端取流地址的来源</td></tr><tr><td><code>record.retention_days</code></td><td>按合同（如 7／30）</td><td>循环覆盖，超期自动清理</td></tr></tbody></table>
-<p><strong>流媒体怎么接</strong>：交付包<strong>自带</strong> ZLMediaKit（<code>third_party/zlmediakit/MediaServer</code>，x86_64），默认 <code>zlm.managed: true</code> 由服务端自己拉起并生成 <code>&lt;data_dir&gt;/zlm.ini</code>，客户不需要手写 ZLM 配置。三种模式：</p>
-<pre># A. 用包内 ZLM（默认，x86_64）
+<p><strong>流媒体怎么接</strong>：交付包<strong>自带</strong> ZLMediaKit（<code>third_party/zlmediakit/MediaServer</code>，按目标架构构建：x86_64 或 ARM64），默认 <code>zlm.managed: true</code> 由服务端自己拉起并生成 <code>&lt;data_dir&gt;/zlm.ini</code>，客户不需要手写 ZLM 配置。三种模式：</p>
+<pre># A. 用包内 ZLM（默认；每个包只带自己架构的二进制，架构不符会被部署脚本拒装）
 zlm:
   managed: true
   bin: &quot;third_party/zlmediakit/MediaServer&quot;
 
-# B. 用客户已有的 ZLM（ARM64 只能走这条）
+# B. 用客户已有的 ZLM（对接存量流媒体，或包与主机架构不一致时）
 zlm:
   managed: false
   api_base: &quot;http://127.0.0.1:18080&quot;
@@ -240,5 +240,5 @@ docker compose logs -f hawkeye | head -40</pre>
 <table><thead><tr><th>交付物</th><th>内容</th></tr></thead><tbody><tr><td>交付单</td><td>版本号、证书指纹、12 位机器码、授权通道数、激活日期、服务器 IP 与端口</td></tr><tr><td>账号</td><td>管理员账号（已改密）与密码保管方式</td></tr><tr><td>文档</td><td>本手册、《使用手册》《运维与升级指南》《激活与授权手册》《部署验收标准》</td></tr><tr><td>备份约定</td><td>备份范围、频率、恢复演练时间</td></tr><tr><td>支持入口</td><td>邮箱与微信（见交付单），以及提问时要附的信息</td></tr></tbody></table>
 <hr>
 <h3>附：文档版本</h3>
-<p>本手册随产品版本发布。文档清单与最新版本以交付包 <code>docs/</code> 目录和官网文档中心为准，包内只保留每份文档的最高版本。</p><div class='footer'>Hawkeye 部署实施手册 · 版本 v1.8 · 2026-12-18 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.2 · 2026-12-18 10:50</span></div><!--HKY-VER-END-->
+<p>本手册随产品版本发布。文档清单与最新版本以交付包 <code>docs/</code> 目录和官网文档中心为准，包内只保留每份文档的最高版本。</p><div class='footer'>Hawkeye 部署实施手册 · 版本 v1.10 · 2026-12-18 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.3 · 2026-12-18 14:21</span></div><!--HKY-VER-END-->
 </body></html>
