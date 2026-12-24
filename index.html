@@ -337,7 +337,7 @@
 </head>
 <body>
 
-<nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Hawkeye</span></a><div class="nav-links"><a href="index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a><a href="index.html#features"><span class="zh-only">核心能力</span><span class="en-only">Capabilities</span></a><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><details class="nav-more"><summary><span class="zh-only">更多</span><span class="en-only">More</span></summary><div class="nav-more-menu"><a href="index.html#phone"><span class="zh-only">手机变摄像头</span><span class="en-only">Phone as camera</span></a><a href="index.html#deploy"><span class="zh-only">部署形态</span><span class="en-only">Deployment</span></a><a href="index.html#security"><span class="zh-only">安全与隐私</span><span class="en-only">Security</span></a><a href="index.html#ops"><span class="zh-only">可运维性</span><span class="en-only">Operability</span></a><div class="sep"></div><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a></div></details><a class="nav-cta" href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div><div class="nav-ctl">
+<nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Hawkeye</span></a><div class="nav-links"><a href="index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a><a href="index.html#features"><span class="zh-only">核心能力</span><span class="en-only">Capabilities</span></a><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><details class="nav-more"><summary><span class="zh-only">更多</span><span class="en-only">More</span></summary><div class="nav-more-menu"><a href="index.html#phone"><span class="zh-only">手机变摄像头</span><span class="en-only">Phone as camera</span></a><a href="index.html#dnvr"><span class="zh-only">分布式 NVR</span><span class="en-only">Distributed NVR</span></a><a href="index.html#deploy"><span class="zh-only">部署形态</span><span class="en-only">Deployment</span></a><a href="index.html#security"><span class="zh-only">安全与隐私</span><span class="en-only">Security</span></a><a href="index.html#ops"><span class="zh-only">可运维性</span><span class="en-only">Operability</span></a><div class="sep"></div><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a></div></details><a class="nav-cta" href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div><div class="nav-ctl">
       <button class="ctl" id="langToggle" aria-label="切换语言">EN</button>
       <button class="ctl" id="thToggle" aria-label="切换主题">🌗</button>
     </div></div></nav>
@@ -478,7 +478,41 @@
   </div>
 </section>
 
+<!-- ======================= 分布式 NVR ======================= -->
+<section id="dnvr" style="padding-top: 24px;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="n-kicker">分布式 NVR · 端上录像</div>
+      <h2 data-i18n="n-h2">录像不一定要全堆在中心：手机自己存一份，要用时再取</h2>
+      <p data-i18n="n-p">采集端在推流的同时，把同一份已编码画面写进手机本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。存储归属由你定，这正是「分布式」与「断网缓存」的区别。</p>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-col yes reveal">
+        <h3 data-i18n="n-m1h">取回中心（默认）</h3>
+        <ul>
+          <li data-i18n="n-m1a">在监控端点某一段「取回」，设备上传后落成一条普通中心录像：回放、时间轴、缩略图、容量轮转、保留天数全部复用同一套，不用再学一个新入口。</li>
+          <li data-i18n="n-m1b">占中心容量，受容量上限与保留天数管；不点就不上传——取回是显式动作，不是自动同步。</li>
+        </ul>
+      </div>
+      <div class="fit-col yes reveal">
+        <h3 data-i18n="n-m2h">直接从设备取流</h3>
+        <ul>
+          <li data-i18n="n-m2a">点开就向那台手机要这一段直接播，中心只留一份可删的播放缓存（按 TTL 与总量上限自清），不登记、不计中心录像容量。</li>
+          <li data-i18n="n-m2b">想长期留的证据点「钉住」，走一次取回落成中心正式录像——省盘和留存不冲突。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sec-box reveal" style="margin-top: 20px;">
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f1b">能存几天，当场算给你看</b><span data-i18n="n-f1p">：留存 ≈ 容量 ÷（码率 × 86400）。实测同机型 800×600@15 约 0.72 Mbps，128 GB 存 16.5 天；1440×1080@24 是 5.65 Mbps，约 2.1 天。系统不设容量门槛，只给建议档位，选多大由你的盘和画质要求定。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f2b">上行断了，本地照录</b><span data-i18n="n-f2p">：写盘不依赖网络，推流断了录像仍在继续；配额用尽即封段停录、切段前二次校验，不留半截文件占着配额（孤儿段启动时自动清理）。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f3b">闲置手机变成带存储的点位</b><span data-i18n="n-f3p">：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头；端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f4b">边界如实写在这里</b><span data-i18n="n-f4p">：设备关机或离线，那段就取不到；「直接从设备取流」省的是中心盘、不是零字节（中心要攥一份完整缓存才能播）；断网期间的自动补传还没做，取回要靠设备在线时点一下。</span></span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= 部署形态 ======================= -->
+
 <section id="deploy">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -732,8 +766,25 @@
  "phone-li1": "WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择；视频编码可选 H.264 / H.265，同画质更省带宽",
  "phone-li2": "分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐",
  "phone-li3": "凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发",
- "phone-li4": "端上录像（分布式 NVR）：同一份已编码画面旁路存进手机自身存储，按段轮转、配额与保留天数由中心下发；存储归属可选——「取回中心」把那段落成普通录像（占中心盘、受轮转与保留天数管），或「直接从设备取流」点开就向手机取这一段播（中心只留可删的播放缓存、不占容量账，关键段可一键钉住留在中心）。取回是显式动作，不点就不上传",
+ "phone-li4": "端上录像（分布式 NVR）：推流同时把同一份已编码画面存进手机自身存储，中心只留索引。存储归属两模式见下一节——「取回中心」落成普通录像，「直接从设备取流」中心只留可删缓存、关键段可一键钉住",
  "phone-svg": "目标检测 · 人形",
+ "n-kicker": "分布式 NVR · 端上录像",
+ "n-h2": "录像不一定要全堆在中心：手机自己存一份，要用时再取",
+ "n-p": "采集端在推流的同时，把同一份已编码画面写进手机本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。存储归属由你定，这正是「分布式」与「断网缓存」的区别。",
+ "n-m1h": "取回中心（默认）",
+ "n-m1a": "在监控端点某一段「取回」，设备上传后落成一条普通中心录像：回放、时间轴、缩略图、容量轮转、保留天数全部复用同一套，不用再学一个新入口。",
+ "n-m1b": "占中心容量，受容量上限与保留天数管；不点就不上传——取回是显式动作，不是自动同步。",
+ "n-m2h": "直接从设备取流",
+ "n-m2a": "点开就向那台手机要这一段直接播，中心只留一份可删的播放缓存（按 TTL 与总量上限自清），不登记、不计中心录像容量。",
+ "n-m2b": "想长期留的证据点「钉住」，走一次取回落成中心正式录像——省盘和留存不冲突。",
+ "n-f1b": "能存几天，当场算给你看",
+ "n-f1p": "：留存 ≈ 容量 ÷（码率 × 86400）。实测同机型 800×600@15 约 0.72 Mbps，128 GB 存 16.5 天；1440×1080@24 是 5.65 Mbps，约 2.1 天。系统不设容量门槛，只给建议档位，选多大由你的盘和画质要求定。",
+ "n-f2b": "上行断了，本地照录",
+ "n-f2p": "：写盘不依赖网络，推流断了录像仍在继续；配额用尽即封段停录、切段前二次校验，不留半截文件占着配额（孤儿段启动时自动清理）。",
+ "n-f3b": "闲置手机变成带存储的点位",
+ "n-f3p": "：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头；端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。",
+ "n-f4b": "边界如实写在这里",
+ "n-f4p": "：设备关机或离线，那段就取不到；「直接从设备取流」省的是中心盘、不是零字节（中心要攥一份完整缓存才能播）；断网期间的自动补传还没做，取回要靠设备在线时点一下。",
  "pc-title": "Hawkeye 采集端",
  "pc-l1": "推流中 · WebRTC",
  "pc-l2": "编码器健康 240/240 · 帧率锁定",
@@ -862,8 +913,25 @@
  "phone-li1": "WebRTC / RTMP / RTSP stacks, chosen automatically at startup by encoder health; H.264 / H.265 selectable, less bandwidth at the same quality",
  "phone-li2": "Resolution / framerate enumerated from real camera capabilities, unlocking full hardware encoding throughput",
  "phone-li3": "Credential QR import, automatic reconnect with backoff, remote optical zoom / exposure control",
- "phone-li4": "On-device recording (distributed NVR): the same encoded frames are written to the phone's own storage, with per-segment rotation and server-pushed quota and retention. You choose where playback lives — copy-to-center turns a clip into a normal recording (uses central disk, obeys rotation and retention), or stream-from-device plays the clip straight off the phone (the server keeps only a disposable playback cache that never counts against recording capacity, and any clip can be pinned to the center in one tap). Pulling is explicit: nothing is uploaded until you ask",
+ "phone-li4": "On-device recording (distributed NVR): the same encoded frames are written to the phone's own storage while streaming, and the center keeps only the index. Two storage modes, detailed in the next section — copy-to-center lands a clip as a normal recording; stream-from-device keeps just a disposable cache on the server and lets you pin key clips in one tap",
  "phone-svg": "Detection · person",
+ "n-kicker": "Distributed NVR · on-device recording",
+ "n-h2": "Recordings don't all have to pile up centrally: the phone keeps its own copy, and you pull it when you need it",
+ "n-p": "While streaming, the capture app writes the same encoded frames to the phone's local storage — no extra encoder, no extra camera session. Segment length, quota, high/low-water rotation, retention and index reporting intervals are all pushed by the server; the center holds only the index, the video itself stays on the device. You decide where playback lives, which is exactly what separates a distributed NVR from a mere offline buffer.",
+ "n-m1h": "Copy to center (default)",
+ "n-m1a": "Tap \"pull\" on any on-device segment and the device uploads it into a normal central recording: playback, timeline, thumbnails, capacity rotation and retention all reuse the same machinery — nothing new to learn.",
+ "n-m1b": "It uses central capacity and obeys the cap and retention policy; nothing is uploaded until you ask — pulling is explicit, not an auto-sync.",
+ "n-m2h": "Stream from device",
+ "n-m2a": "Play on demand straight off that phone; the center keeps only a disposable playback cache (self-clearing by TTL and total size), registers nothing and counts nothing against recording capacity.",
+ "n-m2b": "When a clip must be kept as evidence, tap \"pin\" — one pull lands it as a formal central recording. Saving disk and keeping evidence don't conflict.",
+ "n-f1b": "How many days you get, worked out on the spot",
+ "n-f1p": ": retention ≈ capacity ÷ (bitrate × 86400). Measured on the same handset: 800×600@15 ≈ 0.72 Mbps, so 128 GB holds 16.5 days; 1440×1080@24 is 5.65 Mbps, about 2.1 days. The system sets no capacity floor — we only suggest presets, and you pick what your disk and picture quality allow.",
+ "n-f2b": "Upload drops, local recording continues",
+ "n-f2p": ": writing to disk doesn't depend on the network, so recording keeps going when the stream dies; when quota runs out it seals the segment and stops, re-checking the budget before each new one, and orphaned half-written parts are swept on startup.",
+ "n-f3b": "A spare phone becomes a site with storage",
+ "n-f3p": ": no dedicated NVR bay needed — a retired Android with the capture app becomes a camera that records locally. On-device segments are video-only (no audio track), and the files can also be copied off with a file manager.",
+ "n-f4b": "Limits, stated plainly",
+ "n-f4p": ": if the phone is off or offline, that segment can't be fetched; \"stream from device\" saves central disk rather than writing zero bytes (the center must hold one complete cache to play it); automatic backfill of offline periods isn't built yet, so pulling needs the device online.",
  "pc-title": "Hawkeye capture app",
  "pc-l1": "Streaming · WebRTC",
  "pc-l2": "Encoder health 240/240 · framerate locked",
@@ -977,6 +1045,6 @@
   applyTheme(localStorage.getItem('he-theme') || 'dark');
   applyLang(localStorage.getItem('he-lang') || 'zh');
 </script>
-<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.7 · 2026-12-24 20:53</span></div><!--HKY-VER-END-->
+<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.7 · 2026-12-24 21:22</span></div><!--HKY-VER-END-->
 </body>
 </html>
