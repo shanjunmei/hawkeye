@@ -452,6 +452,7 @@
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li1">WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择；视频编码可选 H.264 / H.265，同画质更省带宽</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li2">分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li3">凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li4">端上录像（分布式 NVR）：同一份已编码画面旁路存进手机自身存储，按段轮转、配额与保留天数由中心下发；存储归属可选——「取回中心」把那段落成普通录像（占中心盘、受轮转与保留天数管），或「直接从设备取流」点开就向手机取这一段播（中心只留可删的播放缓存、不占容量账，关键段可一键钉住留在中心）。取回是显式动作，不点就不上传</span></li>
         </ul>
       </div>
       <div class="phone-frame reveal">
@@ -571,6 +572,7 @@
           <li data-i18n="fit-y2">已经有摄像头（ONVIF / RTSP / GB28181），或者旧手机想拿来当摄像头</li>
           <li data-i18n="fit-y3">在意录像留在自己内网，而且要长期留存：30 / 90 / 180 天自己定，不加价</li>
           <li data-i18n="fit-y4">想接自己的模型，或需要 API 做二次开发、定制对接</li>
+          <li data-i18n="fit-y5">想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发；回看可「取回中心」落成普通录像，也可「直接从设备取流」点开就看——后者不占中心录像容量，但要求那台手机在线</li>
         </ul>
       </div>
       <div class="fit-col no">
@@ -580,7 +582,7 @@
           <li data-i18n="fit-n2">要求"扫码就能看、完全不用看文档"，出了问题只想打电话等人上门</li>
           <li data-i18n="fit-n3">需要运营商级 SLA、7×24 值守，或把等保 / 公安备案这类合规背书当成采购前提</li>
           <li data-i18n="fit-n4">要的是云端 AI：以文搜图、跨镜 ReID、自动事件摘要——这些我们不做</li>
-          <li data-i18n="fit-n5">要随时在任何设备上点开“手机里那段录像”：片段目前只留在采集设备上，回传与直取都还没做，看不到（在后续版本）</li>
+          <li data-i18n="fit-n5">要的是"手机录像自动同步进中心"：我们做的是显式取回——你点哪段才传哪段，没点的仍在手机上，断网自动补传也还没做</li>
         </ul>
       </div>
     </div>
@@ -730,6 +732,7 @@
  "phone-li1": "WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择；视频编码可选 H.264 / H.265，同画质更省带宽",
  "phone-li2": "分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐",
  "phone-li3": "凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发",
+ "phone-li4": "端上录像（分布式 NVR）：同一份已编码画面旁路存进手机自身存储，按段轮转、配额与保留天数由中心下发；存储归属可选——「取回中心」把那段落成普通录像（占中心盘、受轮转与保留天数管），或「直接从设备取流」点开就向手机取这一段播（中心只留可删的播放缓存、不占容量账，关键段可一键钉住留在中心）。取回是显式动作，不点就不上传",
  "phone-svg": "目标检测 · 人形",
  "pc-title": "Hawkeye 采集端",
  "pc-l1": "推流中 · WebRTC",
@@ -797,12 +800,13 @@
     "fit-y2": "已经有摄像头（ONVIF / RTSP / GB28181），或者旧手机想拿来当摄像头",
     "fit-y3": "在意录像留在自己内网，而且要长期留存：30 / 90 / 180 天自己定，不加价",
     "fit-y4": "想接自己的模型，或需要 API 做二次开发、定制对接",
+    "fit-y5": "想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发；回看可「取回中心」落成普通录像，也可「直接从设备取流」点开就看——后者不占中心录像容量，但要求那台手机在线",
     "fit-n-h": "不适合你，如果",
     "fit-n1": "一台常开的机器都没有，也不想维护任何主机——云托管更合适",
     "fit-n2": "要求“扫码就能看、完全不用看文档”，出了问题只想打电话等人上门",
     "fit-n3": "需要运营商级 SLA、7×24 值守，或把等保 / 公安备案这类合规背书当成采购前提",
     "fit-n4": "要的是云端 AI：以文搜图、跨镜 ReID、自动事件摘要——这些我们不做",
- "fit-n5": "要随时在任何设备上点开“手机里那段录像”：片段目前只留在采集设备上，回传与直取都还没做，看不到（在后续版本）",
+ "fit-n5": "要的是“手机录像自动同步进中心”：我们做的是显式取回——你点哪段才传哪段，没点的仍在手机上，断网自动补传也还没做",
     "fit-foot": "两边都沾一点？别听我们下结论——用你自己的点位跑一遍更靠得住。",
  "cta-h2": "十分钟跑起来",
  "cta-p": "Linux 一键安装脚本或 Docker Compose；Windows 参考 allinone 快速启动。",
@@ -858,6 +862,7 @@
  "phone-li1": "WebRTC / RTMP / RTSP stacks, chosen automatically at startup by encoder health; H.264 / H.265 selectable, less bandwidth at the same quality",
  "phone-li2": "Resolution / framerate enumerated from real camera capabilities, unlocking full hardware encoding throughput",
  "phone-li3": "Credential QR import, automatic reconnect with backoff, remote optical zoom / exposure control",
+ "phone-li4": "On-device recording (distributed NVR): the same encoded frames are written to the phone's own storage, with per-segment rotation and server-pushed quota and retention. You choose where playback lives — copy-to-center turns a clip into a normal recording (uses central disk, obeys rotation and retention), or stream-from-device plays the clip straight off the phone (the server keeps only a disposable playback cache that never counts against recording capacity, and any clip can be pinned to the center in one tap). Pulling is explicit: nothing is uploaded until you ask",
  "phone-svg": "Detection · person",
  "pc-title": "Hawkeye capture app",
  "pc-l1": "Streaming · WebRTC",
@@ -925,12 +930,13 @@
     "fit-y2": "You already have cameras (ONVIF / RTSP / GB28181), or an idle phone you want to turn into one",
     "fit-y3": "Footage must stay on your own network, and you want long retention — 30 / 90 / 180 days at no extra cost",
     "fit-y4": "You want to plug in your own models, or need the API for integration and custom work",
+    "fit-y5": "You want the idle phone to keep its own copy so footage survives a dropped link or a host shutdown: on-device recording rotates by segment under a pushed quota, and playback can either copy a clip to the center as a normal recording or stream it straight off the phone — the latter costs no central recording capacity but needs that phone online",
     "fit-n-h": "A poor fit if",
     "fit-n1": "You have no always-on machine and do not want to maintain a host — hosted cloud is the better answer",
     "fit-n2": "You expect \"scan a code and watch\", no docs, and a phone line with someone dispatched on site",
     "fit-n3": "You need carrier-grade SLA, 24/7 staffing, or compliance sign-off (MLPS / police filing) as a purchase prerequisite",
     "fit-n4": "You want cloud AI: text-to-image search, cross-camera ReID, automatic incident summaries — we do not do these",
- "fit-n5": "You need to open the clips stored on a phone from any device at any time — clips currently stay on the capture device only; neither back-transfer nor direct fetch exists yet, so they cannot be viewed (planned)",
+ "fit-n5": "You need phone recordings to sync into the server automatically: ours is an explicit pull — a clip is uploaded only when you ask, anything you did not pull stays on the phone, and automatic backfill after an outage is not built yet",
     "fit-foot": "Somewhere in between? Do not take our word for it — run it on your own cameras.",
  "cta-h2": "Up and running in ten minutes",
  "cta-p": "One-line installer on Linux or Docker Compose; on Windows see the allinone quick start.",
@@ -971,6 +977,6 @@
   applyTheme(localStorage.getItem('he-theme') || 'dark');
   applyLang(localStorage.getItem('he-lang') || 'zh');
 </script>
-<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.7 · 2026-12-24 17:04</span></div><!--HKY-VER-END-->
+<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.7 · 2026-12-24 20:53</span></div><!--HKY-VER-END-->
 </body>
 </html>
