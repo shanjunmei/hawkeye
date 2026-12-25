@@ -484,7 +484,7 @@
     <div class="sec-head reveal">
       <div class="kicker" data-i18n="n-kicker">分布式 NVR · 端上录像</div>
       <h2 data-i18n="n-h2">录像不一定要全堆在中心：手机自己存一份，要用时再取</h2>
-      <p data-i18n="n-p">采集端在推流的同时，把同一份已编码画面写进手机本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。存储归属由你定，这正是「分布式」与「断网缓存」的区别。</p>
+      <p data-i18n="n-p">采集端在推流的同时，把同一份已编码画面写进设备本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。存储归属由你定，这正是「分布式」与「断网缓存」的区别。采集端是 Android App，只要求 Android 7.0+ 与系统可用的相机，旧手机是最常见的形态，平板、一体机、开发板装同一个包同样能当点位——手机已实测，其他形态待实测。</p>
     </div>
     <div class="fit-grid">
       <div class="fit-col yes reveal">
@@ -505,7 +505,7 @@
     <div class="sec-box reveal" style="margin-top: 20px;">
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f1b">能存几天，当场算给你看</b><span data-i18n="n-f1p">：留存 ≈ 容量 ÷（码率 × 86400）。实测同机型 800×600@15 约 0.72 Mbps，128 GB 存 16.5 天；1440×1080@24 是 5.65 Mbps，约 2.1 天。系统不设容量门槛，只给建议档位，选多大由你的盘和画质要求定。</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f2b">上行断了，本地照录</b><span data-i18n="n-f2p">：写盘不依赖网络，推流断了录像仍在继续；配额用尽即封段停录、切段前二次校验，不留半截文件占着配额（孤儿段启动时自动清理）。</span></span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f3b">闲置手机变成带存储的点位</b><span data-i18n="n-f3p">：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头；端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f3b">闲置手机变成带存储的点位</b><span data-i18n="n-f3p">：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头——旧手机最常见，平板、一体机、开发板只要系统有可用相机、能装这个包，同样是点位（手机已实测，其他形态待实测）。端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f4b">边界如实写在这里</b><span data-i18n="n-f4p">：设备关机或离线，那段就取不到；「直接从设备取流」省的是中心盘、不是零字节（中心要攥一份完整缓存才能播）；断网期间的自动补传还没做，取回要靠设备在线时点一下。</span></span></div>
     </div>
   </div>
@@ -770,7 +770,7 @@
  "phone-svg": "目标检测 · 人形",
  "n-kicker": "分布式 NVR · 端上录像",
  "n-h2": "录像不一定要全堆在中心：手机自己存一份，要用时再取",
- "n-p": "采集端在推流的同时，把同一份已编码画面写进手机本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。存储归属由你定，这正是「分布式」与「断网缓存」的区别。",
+ "n-p": "采集端在推流的同时，把同一份已编码画面写进设备本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。存储归属由你定，这正是「分布式」与「断网缓存」的区别。采集端是 Android App，只要求 Android 7.0+ 与系统可用的相机，旧手机是最常见的形态，平板、一体机、开发板装同一个包同样能当点位——手机已实测，其他形态待实测。",
  "n-m1h": "取回中心（默认）",
  "n-m1a": "在监控端点某一段「取回」，设备上传后落成一条普通中心录像：回放、时间轴、缩略图、容量轮转、保留天数全部复用同一套，不用再学一个新入口。",
  "n-m1b": "占中心容量，受容量上限与保留天数管；不点就不上传——取回是显式动作，不是自动同步。",
@@ -782,7 +782,7 @@
  "n-f2b": "上行断了，本地照录",
  "n-f2p": "：写盘不依赖网络，推流断了录像仍在继续；配额用尽即封段停录、切段前二次校验，不留半截文件占着配额（孤儿段启动时自动清理）。",
  "n-f3b": "闲置手机变成带存储的点位",
- "n-f3p": "：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头；端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。",
+ "n-f3p": "：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头——旧手机最常见，平板、一体机、开发板只要系统有可用相机、能装这个包，同样是点位（手机已实测，其他形态待实测）。端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。",
  "n-f4b": "边界如实写在这里",
  "n-f4p": "：设备关机或离线，那段就取不到；「直接从设备取流」省的是中心盘、不是零字节（中心要攥一份完整缓存才能播）；断网期间的自动补传还没做，取回要靠设备在线时点一下。",
  "pc-title": "Hawkeye 采集端",
@@ -917,7 +917,7 @@
  "phone-svg": "Detection · person",
  "n-kicker": "Distributed NVR · on-device recording",
  "n-h2": "Recordings don't all have to pile up centrally: the phone keeps its own copy, and you pull it when you need it",
- "n-p": "While streaming, the capture app writes the same encoded frames to the phone's local storage — no extra encoder, no extra camera session. Segment length, quota, high/low-water rotation, retention and index reporting intervals are all pushed by the server; the center holds only the index, the video itself stays on the device. You decide where playback lives, which is exactly what separates a distributed NVR from a mere offline buffer.",
+ "n-p": "While streaming, the capture app writes the same encoded frames to the device's local storage — no extra encoder, no extra camera session. Segment length, quota, high/low-water rotation, retention and index reporting intervals are all pushed by the server; the center holds only the index, the video itself stays on the device. You decide where playback lives, which is exactly what separates a distributed NVR from a mere offline buffer. The capture app is an Android app that needs Android 7.0+ and a camera the system exposes; old phones are the common case, and tablets, all-in-ones and dev boards run the same package as a site too — verified on phones, other forms still untested.",
  "n-m1h": "Copy to center (default)",
  "n-m1a": "Tap \"pull\" on any on-device segment and the device uploads it into a normal central recording: playback, timeline, thumbnails, capacity rotation and retention all reuse the same machinery — nothing new to learn.",
  "n-m1b": "It uses central capacity and obeys the cap and retention policy; nothing is uploaded until you ask — pulling is explicit, not an auto-sync.",
@@ -929,7 +929,7 @@
  "n-f2b": "Upload drops, local recording continues",
  "n-f2p": ": writing to disk doesn't depend on the network, so recording keeps going when the stream dies; when quota runs out it seals the segment and stops, re-checking the budget before each new one, and orphaned half-written parts are swept on startup.",
  "n-f3b": "A spare phone becomes a site with storage",
- "n-f3p": ": no dedicated NVR bay needed — a retired Android with the capture app becomes a camera that records locally. On-device segments are video-only (no audio track), and the files can also be copied off with a file manager.",
+ "n-f3p": ": no dedicated NVR bay needed — a retired Android with the capture app becomes a camera that records locally. Phones are the common case; tablets, all-in-ones and dev boards work too as long as the system exposes a camera and the app installs (verified on phones, other forms still untested). On-device segments are video-only (no audio track), and the files can also be copied off with a file manager.",
  "n-f4b": "Limits, stated plainly",
  "n-f4p": ": if the phone is off or offline, that segment can't be fetched; \"stream from device\" saves central disk rather than writing zero bytes (the center must hold one complete cache to play it); automatic backfill of offline periods isn't built yet, so pulling needs the device online.",
  "pc-title": "Hawkeye capture app",
@@ -1045,6 +1045,6 @@
   applyTheme(localStorage.getItem('he-theme') || 'dark');
   applyLang(localStorage.getItem('he-lang') || 'zh');
 </script>
-<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.7 · 2026-12-24 21:22</span></div><!--HKY-VER-END-->
+<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.7 · 2026-12-24 21:47</span></div><!--HKY-VER-END-->
 </body>
 </html>
