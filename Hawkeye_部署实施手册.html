@@ -32,6 +32,16 @@ figure { margin: 10pt 0 12pt; text-align: center; page-break-inside: avoid; }
 figure img { max-width: 100%; max-height: 148mm; border: 0.7pt solid #d8d2c4;
              border-radius: 4pt; }
 figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: center; }
+/* 目录：只给"要查某一节"的长文档加（见 want_toc 判据）。两列排布让 30+ 条
+   一级/二级标题也能落在一页内，不至于目录本身先占掉两页。 */
+nav.toc { margin: 10pt 0 14pt; padding: 9pt 12pt 10pt; background: #faf7f1;
+          border: 0.7pt solid #e2d9c6; border-radius: 4pt; page-break-inside: avoid;
+          page-break-after: always; }
+nav.toc .toc-h { font-weight: 700; color: #B97B1F; font-size: 11pt; margin-bottom: 6pt; }
+nav.toc ol { margin: 0; padding: 0; list-style: none; column-count: 2; column-gap: 16pt; }
+nav.toc li { margin: 1.6pt 0; font-size: 9.2pt; line-height: 1.45; }
+nav.toc li.sub { padding-left: 10pt; color: #6B675E; font-size: 8.7pt; }
+nav.toc a { color: inherit; text-decoration: none; }
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E"><link rel="stylesheet" href="promo/style.css"><style>body{background:#0C0E12}.paper{max-width:860px;margin:24px auto 48px;background:#FBFAF6;color:#2a2620;border-radius:14px;padding:40px 48px;box-shadow:0 24px 60px rgba(0,0,0,.4)}@media(max-width:720px){.paper{margin:0;border-radius:0;padding:22px 18px}}.doclinks{max-width:860px;margin:0 auto 40px;padding:14px 18px;background:#12151B;border:1px solid #262C36;border-radius:12px;color:#98948B;font-size:13px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}.doclinks b{color:#E8A33D;font-weight:700}.doclinks a{color:#E9E6E0}.doclinks a:hover{color:#E8A33D;text-decoration:underline}body[data-theme='light'] .doclinks{background:#FBFAF6;border-color:#DDD6C6;color:#6B675E}body[data-theme='light'] .doclinks b{color:#B97B1F}body[data-theme='light'] .doclinks a{color:#1E2430}body[data-theme='light'] .doclinks a:hover{color:#B97B1F}</style><meta name="description" content="Hawkeye 部署实施手册：从零到上线：校验交付包、配好必改项、接流媒体、激活、常驻、接第一路摄像头，15 分钟走完。">
 <link rel="canonical" href="https://shanjunmei.github.io/hawkeye/Hawkeye_部署实施手册.html">
 <meta property="og:type" content="website">
@@ -48,22 +58,23 @@ figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: cent
 </head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署实施手册_v1.11_2026-12-25.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 部署实施手册</h1>
 <blockquote><p><strong>对外发布版</strong> · v1.11 · 2026-12-25 适用：客户自有服务器实施、渠道实施方现场部署。 本文负责"从一台空白机器到能看画面"。验收口径见《部署验收标准》，上线后的备份／升级／排障见《运维与升级指南》，授权与换机见《激活与授权手册》。</p></blockquote>
 <hr>
-<h3>一、部署前先回答两个问题</h3>
-<h4>1. 装在哪</h4>
+<nav class="toc"><div class="toc-h">目录</div><ol><li><a href="#toc-1">一、部署前先回答两个问题</a></li><li class="sub"><a href="#toc-2">1. 装在哪</a></li><li class="sub"><a href="#toc-3">2. 一台机器能带多少路</a></li><li><a href="#toc-4">二、现场准备清单</a></li><li><a href="#toc-5">三、路径 A：交付包直装（Linux，推荐）</a></li><li class="sub"><a href="#toc-6">第 1 步 上传并校验</a></li><li class="sub"><a href="#toc-7">第 2 步 一键安装（推荐）</a></li><li class="sub"><a href="#toc-8">第 3 步 手工安装（不用脚本时）</a></li><li class="sub"><a href="#toc-9">第 4 步 首次登录</a></li><li class="sub"><a href="#toc-10">第 5 步 激活</a></li><li class="sub"><a href="#toc-11">第 6 步 接入第一路摄像头</a></li><li class="sub"><a href="#toc-12">国标（GB28181）通道的前置条件</a></li><li class="sub"><a href="#toc-13">第 7 步 手机端（Android App）：先放开三项系统权限</a></li><li class="sub"><a href="#toc-14">第 8 步 验收</a></li><li><a href="#toc-15">四、路径 B：Docker（NAS／服务器）</a></li><li><a href="#toc-16">五、路径 C：Windows（仅功能体验）</a></li><li><a href="#toc-17">六、端口与防火墙</a></li><li><a href="#toc-18">七、反向代理与 HTTPS（可选）</a></li><li><a href="#toc-19">八、排障速查</a></li><li><a href="#toc-20">九、部署完成后交接什么</a></li><li><a href="#toc-21">附：文档版本</a></li></ol></nav>
+<h3 id="toc-1">一、部署前先回答两个问题</h3>
+<h4 id="toc-2">1. 装在哪</h4>
 <p>判据只有一条：<strong>操作系统在支持矩阵内</strong>，不看是物理机还是别的承载方式。</p>
 <table class="keep"><thead><tr><th>承载方式</th><th>适用</th><th>说明</th></tr></thead><tbody><tr><td>Linux 服务器／工控机</td><td>推荐</td><td>Debian 12、Ubuntu 22.04+；x86_64 与 ARM64 服务器同形态支持，交付包各自内置对应架构的流媒体服务</td></tr><tr><td>云主机</td><td>可用</td><td>需能播放 WebRTC（UDP 10000-10010）或走内置中继</td></tr><tr><td>NAS（Docker）</td><td>可用</td><td>需支持 Docker Compose；x86_64 机型</td></tr><tr><td>Windows</td><td><strong>仅体验</strong></td><td>无 AI 推理、无硬件编码加速</td></tr></tbody></table>
 <p>不同承载方式只影响磁盘带宽与硬件加速设备直通（容器需映射 <code>/dev/dri</code>），不影响安装步骤本身。</p>
-<h4>2. 一台机器能带多少路</h4>
+<h4 id="toc-3">2. 一台机器能带多少路</h4>
 <p>详见《部署硬件要求》的性能基线。经验值：4 核 8G 的 x86_64 小主机，纯运动检测约 60–90 路（1 fps 检测）、开 AI 人形检测约 8–16 路（2s 间隔）。通道授权上限与硬件上限是两件事，取小者。ARM64 服务器按同核数折算，AI 场景再上浮一档（同核数下单帧耗时约为 x86 + 核显的 1.5–3 倍）。</p>
 <hr>
-<h3>二、现场准备清单</h3>
+<h3 id="toc-4">二、现场准备清单</h3>
 <p>动手前把这些拿到手，缺一项就会在安装中途停住：</p>
 <table><thead><tr><th>项目</th><th>要求</th><th>备注</th></tr></thead><tbody><tr><td>服务器访问</td><td>SSH + sudo</td><td>root 直连也可</td></tr><tr><td>磁盘</td><td>系统盘外单独数据盘更佳</td><td>录像 1 路 1080p 约 1.2–2 GB/天（按 7 天保留估算）</td></tr><tr><td>网络</td><td>服务器与摄像头同网段或可达</td><td>跨网段需放通 RTSP/ONVIF</td></tr><tr><td>摄像头</td><td>ONVIF 或 RTSP 地址、账号密码</td><td>GB28181 需平台侧 20 位国标编号</td></tr><tr><td>交付包</td><td><code>hawkeye-&lt;版本&gt;-linux-amd64.tar.gz</code></td><td>含二进制、示例配置、<strong>一键部署脚本 <code>scripts/deploy.sh</code></strong>、<strong>内置流媒体 <code>third_party/zlmediakit/</code></strong>、全部文档 PDF、<code>SHA256SUMS</code></td></tr><tr><td>授权申请信息</td><td>装机后 <code>hawkeye-activate request</code> 打印的 12 位机器码</td><td>激活时才需要，见第三节第 5 步</td></tr><tr><td>端口规划</td><td>见第六节</td><td>有防火墙／安全组时按表放通</td></tr></tbody></table>
 <p>服务器侧依赖：<code>ffmpeg</code>（仅 USB 摄像头、测试源、部分转码需要；纯 RTSP 接入可不装）、<code>curl</code>、<code>tar</code>。</p>
 <hr>
-<h3>三、路径 A：交付包直装（Linux，推荐）</h3>
+<h3 id="toc-5">三、路径 A：交付包直装（Linux，推荐）</h3>
 <p>预计 10 分钟（一键安装本身约 1 分钟），激活往返邮件的时间另计。</p>
-<h4>第 1 步 上传并校验</h4>
+<h4 id="toc-6">第 1 步 上传并校验</h4>
 <pre>mkdir -p /opt &amp;&amp; cd /opt
 tar xzf hawkeye-&lt;版本&gt;-linux-amd64.tar.gz
 cd hawkeye-&lt;版本&gt;-linux-amd64
@@ -76,7 +87,7 @@ sha256sum -c SHA256SUMS</pre>
 <pre>openssl dgst -sha256 -fingerprint -noout SHA256SUMS.pub.pem</pre>
 <p>指纹不作为固定值写进本手册——它随密钥轮换而变，写死在公开文档里，旧版本会把人引向一个已作废的值。取值的唯一权威渠道是<strong>本次交付的发版说明与签约邮件</strong>（两处必须一致）。</p>
 <p><strong>为什么必须比指纹</strong>：包里的公钥只能证明"这份文件清单没被改过"，证明不了"这份包是我们发出的"——任何人都能自己生成一对密钥、改包、重签。真实性只由指纹比对保证；指纹对不上，一律视为包被替换，不要继续装。</p>
-<h4>第 2 步 一键安装（推荐）</h4>
+<h4 id="toc-7">第 2 步 一键安装（推荐）</h4>
 <p>包内自带 <code>scripts/deploy.sh</code>。它按 8 个阶段推进：前置检查 → 校验和 → 落盘 → 生成配置（<strong>随机初始密码</strong>、<strong>随机 zlm api_secret</strong>）→ 运行用户 → systemd → 起服务 → 自检并生成授权申请，最后写一份安装报告。</p>
 <pre>sudo bash scripts/deploy.sh install</pre>
 <p>默认即：装到 <code>/opt/hawkeye</code>、控制面 8080、用包内自带流媒体（ZLM 内置）、建 <code>hawkeye</code> 系统用户、装 systemd 并立刻启动。</p>
@@ -108,7 +119,7 @@ sudo systemctl restart hawkeye      # 让新口令立即生效</pre>
 sudo bash scripts/deploy.sh status               # 看进程态、端口、版本、机器码、最近错误
 bash scripts/deploy.sh machine-code              # 只取机器码（申请授权时用）</pre>
 <p><code>uninstall</code> 只按 systemd 单元停服务。若当初用 <code>--no-systemd</code> 装、服务是手工前台起的，脚本会打印「检测到仍在运行的进程：&lt;pid&gt;」并提示 <code>kill &lt;pid&gt;</code> —— 按提示停掉即可，否则端口仍被占用（重装会报 8080 被占）。<code>status</code> 同样会把这类前台进程列出来。</p>
-<h4>第 3 步 手工安装（不用脚本时）</h4>
+<h4 id="toc-8">第 3 步 手工安装（不用脚本时）</h4>
 <p>脚本做的每一步都能手工完成，现场需要绕过它时按这里来。</p>
 <pre># 1. 落盘
 sudo mkdir -p /opt/hawkeye/data
@@ -143,13 +154,13 @@ sudo cp scripts/hawkeye.service.example /etc/systemd/system/hawkeye.service
 sudo sed -i &quot;s#__ROOT__#/opt/hawkeye#g; s#__USER__#hawkeye#g&quot; /etc/systemd/system/hawkeye.service
 sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now hawkeye</pre>
 <p>模板里的 <code>WorkingDirectory</code>／<code>ExecStart</code> 按源码仓库布局写，手工部署到交付包目录时务必核对这两行指向 <code>/opt/hawkeye</code>（<code>deploy.sh</code> 会自动改写，手工安装则要自己确认）。<code>SupplementaryGroups=video render</code> 里的组在目标机不存在时 systemd 会拒绝启动，按实际存在的组删减。</p>
-<h4>第 4 步 首次登录</h4>
+<h4 id="toc-9">第 4 步 首次登录</h4>
 <p>浏览器打开 <code>http://&lt;服务器IP&gt;:8080</code>，账号 <code>admin</code>，密码取 <code>install-report.txt</code> 里的初始密码（手工安装则是你在 <code>server.default_password</code> 里填的值）。登录后立刻改密。</p>
 <p>登不上先分辨是哪种情况：口令错会返回 401（连续 5 次失败锁 60 秒）；返回 403 <code>password_change_required</code> 说明账号还带着「首登必须改密」标记，按提示走改密页即可；如果确认输入无误、报告里的口令却始终登不上，多半是这套库在建库之后改过密——用上面第 2 步的 <code>-reset-password</code> 重置，不要删库。</p>
 <p>网页客户端就在服务端进程里，<strong>不需要另装 Nginx 之外的任何 Web 容器、不需要部署前端产物</strong>——同一份交付包里内嵌了界面，打开地址即是登录页：</p>
 <figure><img src="img/web-login.png" alt="网页客户端登录页：与手机 App 同一个账号体系，页面从哪台服务端取就默认登录哪台"><figcaption>网页客户端登录页：与手机 App 同一个账号体系，页面从哪台服务端取就默认登录哪台</figcaption></figure>
 <p>Windows 版、Linux 版行为一致；端口沿用 8080，反代时与 API 同一个上游。此时未授权，媒体面是关闭状态（预览会返回 403），属正常，下一步激活。</p>
-<h4>第 5 步 激活</h4>
+<h4 id="toc-10">第 5 步 激活</h4>
 <pre>./hawkeye-activate request                    # 生成 activation.req，并打印本机机器码
 # 把 activation.req 发到 445052471@qq.com（或微信 445052471），换回已授权版本的 hawkeye 二进制
 ./hawkeye-activate carry --from ./hawkeye --to ./hawkeye.new   # 同机升级时搬授权块</pre>
@@ -158,11 +169,11 @@ sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now hawkeye</pre
 <pre>./hawkeye -version        # 末行「机器码」应与签发时记录的一致</pre>
 <p>一致说明授权绑的就是这台机器；不一致说明申请文件是在别的机器（常见于在办公电脑上生成）上生成的，需要在服务器上重新 <code>request</code>。</p>
 <p>完整三步（申请 → 签发 → 换回）与换机规则见《激活与授权手册》。激活后媒体面立即恢复，不需要重启。</p>
-<h4>第 6 步 接入第一路摄像头</h4>
+<h4 id="toc-11">第 6 步 接入第一路摄像头</h4>
 <p>登录后进「通道管理」→ 新增通道，三种填法任选：</p>
 <ul><li><strong>ONVIF</strong>：填 IP、账号密码，点扫描，选中设备自动带出 RTSP 地址。</li><li><strong>RTSP</strong>：直接填 <code>rtsp://user:pass@ip:554/Streaming/Channels/101</code> 这类地址。</li><li><strong>GB28181</strong>：填 20 位国标编号与平台侧参数。</li><li><strong>手机当摄像头</strong>：装采集端 APK，扫码绑定后由 App 推流（见《使用手册》第 5 章）。</li></ul>
 <p>保存后回到预览页，画面在 3–10 秒内出现（取决于关键帧间隔）。出现即完成，不必等验收。</p>
-<h4>国标（GB28181）通道的前置条件</h4>
+<h4 id="toc-12">国标（GB28181）通道的前置条件</h4>
 <p>国标通道不是"填个编号就能出画面"——它依赖 ZLM 的 SIP 信令先开启。这一步没做，通道会一直停在未在线状态，且没有明显报错，所以先讲清楚。</p>
 <p>Hawkeye 用的是 ZLMediaKit 原生 GB28181 能力（SIP 信令 + RTP/PS 收流），自身只做「发现 + 映射 + 消费」：设备注册后 ZLM 会出现 <code>app=rtp, stream={20 位国标编码}</code> 的流，Hawkeye 把它与通道绑定，快照/播放/录像/AI 取帧与普通通道完全同用。不自研 SIP、不建拉流代理。</p>
 <p><strong>① 开启 SIP（按你的部署方式二选一）</strong></p>
@@ -196,7 +207,7 @@ enable_hls_fmp4=0</pre>
 <p><strong>⑤ 端口</strong></p>
 <p>SIP 信令 UDP/TCP 5060，RTP 收流 UDP 10000。跨网部署要在防火墙放过这两个端口（与 8554/8555/10000-10010 一起规划）。</p>
 <p><strong>当前边界（MVP）</strong>：国标链路需要在真实国标设备上联调，无设备环境没有验证过 REGISTER/INVITE 全链路；按需 INVITE 的具体表现（viewer 请求时是否自动建流、设备离线时的状态）依 ZLM 版本而定，以现场实测为准。国标通道的录像落盘在 <code>record/rtp/{国标编码}/{日期}/</code>（普通通道是 <code>record/live/ch{id}/</code>），服务端扫描已对齐。改国标编码等于换设备，旧会话由设备侧与 ZLM 管理，服务端不强制关闭。</p>
-<h4>第 7 步 手机端（Android App）：先放开三项系统权限</h4>
+<h4 id="toc-13">第 7 步 手机端（Android App）：先放开三项系统权限</h4>
 <p>这一节只在客户要用<strong>手机收告警</strong>时才需要。跳过它，画面照样能看，但"该响的时候没响"的投诉基本都出在这里。装的是交付包 <code>dist/android/</code> 里那支已签名的 APK（装机前先核对签名，见交付单）。</p>
 <p>装好、登录、在「设置 → 告警提醒」打开<strong>后台告警守护</strong>之后，逐项确认系统侧三件事：</p>
 <table class="keep"><thead><tr><th>项</th><th>在哪里开（国产 ROM 路径大同小异）</th><th>没开的后果</th></tr></thead><tbody><tr><td><strong>通知权限</strong></td><td>系统设置 → 应用 → Hawkeye → 通知 → 允许</td><td>守护在跑，但一条通知都弹不出来</td></tr><tr><td><strong>锁屏通知显示</strong></td><td>系统设置 → 通知与状态栏 → 锁屏通知 → 显示通知内容（不要选"不显示"）</td><td>锁屏上什么都没有；部分 ROM 即使全开也不展示，属该机型策略</td></tr><tr><td><strong>后台运行 / 电池不限制</strong></td><td>系统设置 → 应用 → Hawkeye → 电池 → 不限制（另可在"自启动/后台运行"里放开）</td><td>灭屏一段时间后守护被系统清掉，告警延迟或只在重新打开 App 后补看</td></tr></tbody></table>
@@ -205,11 +216,11 @@ enable_hls_fmp4=0</pre>
 <p>两条必须向客户讲清的边界，写进交付说明里：</p>
 <ul><li><strong>手机重启后守护不会自动起来</strong>（应用未注册开机自启）。打开一次 App 即恢复，不需要再去设置页动开关。</li><li><strong>锁屏是否显示通知由该机型决定</strong>。实测某品牌 Android 16 机型在锁屏通知全开时仍不展示卡片，解锁进通知中心可见，通知未丢。对"必须锁屏可见"的客户，改走 Webhook 到企业 IM，或把 App 常驻前台使用。</li></ul>
 <p>开关打开后如果下面出现红字「守护未启动」，说明系统拒绝了后台服务（多为后台运行被限制），按上表放开后重开开关即可；App 下次启动也会自动重试。</p>
-<h4>第 8 步 验收</h4>
+<h4 id="toc-14">第 8 步 验收</h4>
 <p>按《部署验收标准》逐项打勾。最低限度六条：</p>
 <ol><li>至少一路画面可预览，刷新后仍在。</li><li>触发一次移动，事件列表能看到记录 + 快照。</li><li>回放能拖到 10 分钟前并播放。</li><li>断网 30 秒恢复后，画面自动重连（不需要人工干预）。</li><li><code>hawkeye -version</code>、<code>systemctl status</code> 输出与交付单一致。</li><li>要用手机收告警的：退到桌面能收到一条通知，且设置页开关下方没有红色「守护未启动」。</li></ol>
 <hr>
-<h3>四、路径 B：Docker（NAS／服务器）</h3>
+<h3 id="toc-15">四、路径 B：Docker（NAS／服务器）</h3>
 <p><strong>现状须说清</strong>：Docker 镜像目前<strong>在现场用源码构建</strong>，我们不发布公共镜像仓库。因此这条路径要求部署机上有源码树（由我方或渠道提供）与构建工具链，或者由我方预先构建好镜像 tar 交付。</p>
 <pre># 1. 准备 AI 运行库与模型（一次性；x86_64）
 bash scripts/docker-prep.sh
@@ -224,13 +235,13 @@ docker compose logs -f hawkeye | head -40</pre>
 <ul><li><code>host</code> 网络是刻意的：WebRTC 的 UDP 端口段（10000-10010）与 RTSP/RTMP 端口直通，容器内再做端口映射会破坏 ICE 候选。</li><li>容器内指纹取宿主机 DMI 与磁盘序列号，需要只读挂载 <code>/sys/class/dmi</code> 与 <code>/sys/block</code>；容器网卡（veth）、容器网桥、隧道一律不参与指纹，所以重建容器不会掉授权。挂不上时启动会明确报错，按提示加挂载即可。</li><li>升级：换镜像 tag → <code>docker compose up -d</code>；授权跟着二进制走，不随容器重建丢失（前提是同一个已授权二进制）。</li><li>无 NVIDIA/Intel 显卡直通时 AI 走 CPU；要核显加速需映射 <code>/dev/dri</code>。</li></ul>
 <p>备份：容器内数据在 <code>server/data</code>（挂载卷）与数据库文件，备份方法同《运维与升级指南》第六节。</p>
 <hr>
-<h3>五、路径 C：Windows（仅功能体验）</h3>
+<h3 id="toc-16">五、路径 C：Windows（仅功能体验）</h3>
 <p>解压 zip，<code>hawkeye.exe</code> 双击或命令行启动，浏览器访问 8080。<strong>Windows 版不含 AI 推理与硬件编码</strong>，仅用于功能确认与演示，不作为生产部署。</p>
 <hr>
-<h3>六、端口与防火墙</h3>
+<h3 id="toc-17">六、端口与防火墙</h3>
 <table><thead><tr><th>端口</th><th>协议</th><th>用途</th><th>是否必须对外</th></tr></thead><tbody><tr><td>8080</td><td>TCP</td><td>Web 控制台与 API</td><td>是（或经反代）</td></tr><tr><td>18080</td><td>TCP</td><td>ZLMediaKit HTTP API</td><td>仅本机／内网</td></tr><tr><td>8554</td><td>TCP</td><td>RTSP（拉流、录像回放源）</td><td>内网</td></tr><tr><td>8556</td><td>TCP</td><td>RTMP 推流入口</td><td>内网（采集端推流时需可达）</td></tr><tr><td>8555</td><td>TCP</td><td>WebRTC 信令／TCP 兜底</td><td>客户端可达</td></tr><tr><td>10000-10010</td><td>UDP</td><td>WebRTC 媒体</td><td>客户端可达</td></tr><tr><td>10000</td><td>TCP</td><td>RTP 代理</td><td>内网</td></tr><tr><td>9080</td><td>TCP</td><td>node 角色内部接口</td><td>仅 core 可达</td></tr></tbody></table>
 <p>安全组只放必要项：8080（建议加 IP 白名单或反代 HTTPS）与 8555／10000-10010。</p>
-<h3>七、反向代理与 HTTPS（可选）</h3>
+<h3 id="toc-18">七、反向代理与 HTTPS（可选）</h3>
 <p>Nginx 只代理 8080，流媒体端口直连：</p>
 <pre>location / {
     proxy_pass http://127.0.0.1:8080;
@@ -241,13 +252,13 @@ docker compose logs -f hawkeye | head -40</pre>
 }</pre>
 <p><code>proxy_read_timeout</code> 不放大，事件推送会在 60 秒空闲后断流；<code>proxy_buffering</code> 不关，手机端后台告警守护会"连上了但一条也不来"。WebRTC 的 UDP 端口不能走 HTTP 反代，客户端要能直连服务器 IP。</p>
 <hr>
-<h3>八、排障速查</h3>
+<h3 id="toc-19">八、排障速查</h3>
 <table><thead><tr><th>现象</th><th>先查</th><th>处理</th></tr></thead><tbody><tr><td>启动即退出</td><td>前台跑一次看报错</td><td>多为 <code>data_dir</code> 无写权限或配置 YAML 缩进错误</td></tr><tr><td>8080 起不来</td><td><code>ss -lntp | grep 8080</code></td><td>端口被占，改 <code>server.listen</code></td></tr><tr><td>登录页打不开但进程在</td><td>防火墙／安全组</td><td>放通 8080</td></tr><tr><td>预览 403「授权不可用」</td><td>是否已激活</td><td>未激活媒体面本就关闭，见第 5 步</td></tr><tr><td>预览黑屏、日志说 ZLM 401</td><td><code>zlm.api_secret</code> 与 ZLM 不一致</td><td>两边对齐后重启</td></tr><tr><td>有画面但录像无文件</td><td><code>record.dir</code> 与 <code>record.zlm_record_dir</code></td><td>两处路径都要 ZLM 进程可写</td></tr><tr><td>日志「AI 模型加载失败」</td><td><code>detect.ai_model_dir</code> 与模型文件</td><td>缺模型自动降级为纯运动检测；补装模型后重启</td></tr><tr><td>事件有记录但不推送</td><td><code>push.webhook_url</code> 与模板</td><td>企微/钉钉/飞书需 <code>webhook_template</code> 对应；HTTP 200 也可能是拒收，日志会记原因</td></tr><tr><td>手机 App 连不上</td><td>8555／10000-10010</td><td>WebRTC 需要 UDP 可达，或启用中继</td></tr></tbody></table>
 <p>排障要的第一条信息永远是 <code>./hawkeye -version</code> 与最近 50 行日志，请在提问时一并提供。</p>
 <hr>
-<h3>九、部署完成后交接什么</h3>
+<h3 id="toc-20">九、部署完成后交接什么</h3>
 <table class="keep"><thead><tr><th>交付物</th><th>内容</th></tr></thead><tbody><tr><td>交付单</td><td>版本号、证书指纹、12 位机器码、授权通道数、激活日期、服务器 IP 与端口</td></tr><tr><td>账号</td><td>管理员账号（已改密）与密码保管方式</td></tr><tr><td>文档</td><td>本手册、《使用手册》《运维与升级指南》《激活与授权手册》《部署验收标准》</td></tr><tr><td>备份约定</td><td>备份范围、频率、恢复演练时间</td></tr><tr><td>支持入口</td><td>邮箱与微信（见交付单），以及提问时要附的信息</td></tr></tbody></table>
 <hr>
-<h3>附：文档版本</h3>
-<p>本手册随产品版本发布。文档清单与最新版本以交付包 <code>docs/</code> 目录和官网文档中心为准，包内只保留每份文档的最高版本。</p><div class='footer'>Hawkeye 部署实施手册 · 版本 v1.11 · 2026-12-25 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.8 · 2026-12-25 12:27</span></div><!--HKY-VER-END-->
+<h3 id="toc-21">附：文档版本</h3>
+<p>本手册随产品版本发布。文档清单与最新版本以交付包 <code>docs/</code> 目录和官网文档中心为准，包内只保留每份文档的最高版本。</p><div class='footer'>Hawkeye 部署实施手册 · 版本 v1.11 · 2026-12-25 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.8 · 2026-12-25 12:42</span></div><!--HKY-VER-END-->
 </body></html>
