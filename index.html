@@ -452,7 +452,7 @@
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li1">WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择；视频编码可选 H.264 / H.265，同画质更省带宽</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li2">分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li3">凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li4">端上录像（分布式 NVR）：同一份已编码画面旁路存进手机自身存储，按段轮转、配额与保留天数由中心下发；存储归属可选——「取回中心」把那段落成普通录像（占中心盘、受轮转与保留天数管），或「直接从设备取流」点开就向手机取这一段播（中心只留可删的播放缓存、不占容量账，关键段可一键钉住留在中心）。取回是显式动作，不点就不上传</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li4">端上录像（分布式 NVR）：推流同时把同一份已编码画面存进手机自身存储，中心只留索引。回看是点开即播——中心建会话、下发指令，手机按 1x 从本地录像回推，中心不落盘、不占容量账</span></li>
         </ul>
       </div>
       <div class="phone-frame reveal">
@@ -483,22 +483,22 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker" data-i18n="n-kicker">分布式 NVR · 端上录像</div>
-      <h2 data-i18n="n-h2">录像不一定要全堆在中心：手机自己存一份，要用时再取</h2>
-      <p data-i18n="n-p">采集端在推流的同时，把同一份已编码画面写进设备本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。存储归属由你定，这正是「分布式」与「断网缓存」的区别。采集端是 Android App，只要求 Android 7.0+ 与系统可用的相机，旧手机是最常见的形态，平板、一体机、开发板装同一个包同样能当点位——手机已实测，其他形态待实测。</p>
+      <h2 data-i18n="n-h2">录像不一定要全堆在中心：手机自己存一份，要用时点开即播</h2>
+      <p data-i18n="n-p">采集端在推流的同时，把同一份已编码画面写进设备本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。要看的时候点开即播：中心建会话、把指令下发到那台手机，手机按 1 倍速回推，中心不落盘。采集端是 Android App，只要求 Android 7.0+ 与系统可用的相机，旧手机是最常见的形态，平板、一体机、开发板装同一个包同样能当点位——手机已实测，其他形态待实测。</p>
     </div>
     <div class="fit-grid">
       <div class="fit-col yes reveal">
-        <h3 data-i18n="n-m1h">取回中心（默认）</h3>
+        <h3 data-i18n="n-m1h">点开即播：设备按 1x 回推</h3>
         <ul>
-          <li data-i18n="n-m1a">在监控端点某一段「取回」，设备上传后落成一条普通中心录像：回放、时间轴、缩略图、容量轮转、保留天数全部复用同一套，不用再学一个新入口。</li>
-          <li data-i18n="n-m1b">占中心容量，受容量上限与保留天数管；不点就不上传——取回是显式动作，不是自动同步。</li>
+          <li data-i18n="n-m1a">中心建会话、把指令下发到那台手机，手机从本地录像的指定位置按 1 倍速实时回推到中心播放。不写录像目录、不登记、不占容量，监控盘与 NAS 都不必为它留位置。</li>
+          <li data-i18n="n-m1b">起播等 2~4 秒（等采集端下一轮轮询 + 建 RTMP 连接）；拖动或换位置等于关旧会话、按新位置重建会话，重新等一次。</li>
         </ul>
       </div>
       <div class="fit-col yes reveal">
-        <h3 data-i18n="n-m2h">直接从设备取流</h3>
+        <h3 data-i18n="n-m2h">中心零副本</h3>
         <ul>
-          <li data-i18n="n-m2a">点开就向那台手机要这一段直接播，中心只留一份可删的播放缓存（按 TTL 与总量上限自清），不登记、不计中心录像容量。</li>
-          <li data-i18n="n-m2b">想长期留的证据点「钉住」，走一次取回落成中心正式录像——省盘和留存不冲突。</li>
+          <li data-i18n="n-m2a">回推的流只在播放时存在：不写录像目录、不登记、不占容量账。代价说清楚：这是看设备上的文件，不是中心多了一份备份，设备离线就播不了。</li>
+          <li data-i18n="n-m2b">要长期留住某一段，只能用中心自己的通道录像（摄像头源，或手机推流时同时开中心录制），或者把设备上的文件导出走——端上录像不承担备份职责。</li>
         </ul>
       </div>
     </div>
@@ -506,7 +506,7 @@
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f1b">能存几天，当场算给你看</b><span data-i18n="n-f1p">：留存 ≈ 容量 ÷（码率 × 86400）。实测同机型 800×600@15 约 0.72 Mbps，128 GB 存 16.5 天；1440×1080@24 是 5.65 Mbps，约 2.1 天。系统不设容量门槛，只给建议档位，选多大由你的盘和画质要求定。</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f2b">上行断了，本地照录</b><span data-i18n="n-f2p">：写盘不依赖网络，推流断了录像仍在继续；配额用尽即封段停录、切段前二次校验，不留半截文件占着配额（孤儿段启动时自动清理）。</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f3b">闲置手机变成带存储的点位</b><span data-i18n="n-f3p">：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头——旧手机最常见，平板、一体机、开发板只要系统有可用相机、能装这个包，同样是点位（手机已实测，其他形态待实测）。端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。</span></span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f4b">边界如实写在这里</b><span data-i18n="n-f4p">：设备关机或离线，那段就取不到；「直接从设备取流」省的是中心盘、不是零字节（中心要攥一份完整缓存才能播）；断网期间的自动补传还没做，取回要靠设备在线时点一下。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f4b">边界如实写在这里</b><span data-i18n="n-f4p">：设备关机或离线，那段就播不了；端上录像不是备份——设备丢盘、坏机或端上轮转掉这段，它就此永久丢失，断网期间录的也不会自动补传；跨公网只要求设备能出站连到中心，不必同网段。</span></span></div>
     </div>
   </div>
 </section>
@@ -606,7 +606,7 @@
           <li data-i18n="fit-y2">已经有摄像头（ONVIF / RTSP / GB28181），或者旧手机想拿来当摄像头</li>
           <li data-i18n="fit-y3">在意录像留在自己内网，而且要长期留存：30 / 90 / 180 天自己定，不加价</li>
           <li data-i18n="fit-y4">想接自己的模型，或需要 API 做二次开发、定制对接</li>
-          <li data-i18n="fit-y5">想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发；回看可「取回中心」落成普通录像，也可「直接从设备取流」点开就看——后者不占中心录像容量，但要求那台手机在线</li>
+          <li data-i18n="fit-y5">想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发；回看是点开即播（手机按 1x 回推，中心不落盘），但要求那台手机在线</li>
         </ul>
       </div>
       <div class="fit-col no">
@@ -616,7 +616,7 @@
           <li data-i18n="fit-n2">要求"扫码就能看、完全不用看文档"，出了问题只想打电话等人上门</li>
           <li data-i18n="fit-n3">需要运营商级 SLA、7×24 值守，或把等保 / 公安备案这类合规背书当成采购前提</li>
           <li data-i18n="fit-n4">要的是云端 AI：以文搜图、跨镜 ReID、自动事件摘要——这些不在产品范围内</li>
-          <li data-i18n="fit-n5">要的是"手机录像自动同步进中心"：我们做的是显式取回——你点哪段才传哪段，没点的仍在手机上，断网自动补传也还没做</li>
+          <li data-i18n="fit-n5">要的是「手机录像自动同步进中心」：我们不做自动同步——端上录像留在手机上，看的时候实时回推，中心不留副本，断网期间录的也不会自动补传</li>
         </ul>
       </div>
     </div>
@@ -766,17 +766,17 @@
  "phone-li1": "WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择；视频编码可选 H.264 / H.265，同画质更省带宽",
  "phone-li2": "分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐",
  "phone-li3": "凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发",
- "phone-li4": "端上录像（分布式 NVR）：推流同时把同一份已编码画面存进手机自身存储，中心只留索引。存储归属两模式见下一节——「取回中心」落成普通录像，「直接从设备取流」中心只留可删缓存、关键段可一键钉住",
+ "phone-li4": "端上录像（分布式 NVR）：推流同时把同一份已编码画面存进手机自身存储，中心只留索引。回看是点开即播——中心建会话、下发指令，手机按 1x 从本地录像回推，中心不落盘、不占容量账",
  "phone-svg": "目标检测 · 人形",
  "n-kicker": "分布式 NVR · 端上录像",
- "n-h2": "录像不一定要全堆在中心：手机自己存一份，要用时再取",
- "n-p": "采集端在推流的同时，把同一份已编码画面写进设备本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。存储归属由你定，这正是「分布式」与「断网缓存」的区别。采集端是 Android App，只要求 Android 7.0+ 与系统可用的相机，旧手机是最常见的形态，平板、一体机、开发板装同一个包同样能当点位——手机已实测，其他形态待实测。",
- "n-m1h": "取回中心（默认）",
- "n-m1a": "在监控端点某一段「取回」，设备上传后落成一条普通中心录像：回放、时间轴、缩略图、容量轮转、保留天数全部复用同一套，不用再学一个新入口。",
- "n-m1b": "占中心容量，受容量上限与保留天数管；不点就不上传——取回是显式动作，不是自动同步。",
- "n-m2h": "直接从设备取流",
- "n-m2a": "点开就向那台手机要这一段直接播，中心只留一份可删的播放缓存（按 TTL 与总量上限自清），不登记、不计中心录像容量。",
- "n-m2b": "想长期留的证据点「钉住」，走一次取回落成中心正式录像——省盘和留存不冲突。",
+ "n-h2": "录像不一定要全堆在中心：手机自己存一份，要用时点开即播",
+ "n-p": "采集端在推流的同时，把同一份已编码画面写进设备本地——不额外开编码器、不额外占相机。分段秒数、配额、水位轮转、保留天数与索引上报间隔都由中心下发；中心只留索引，视频本体留在设备上。要看的时候点开即播：中心建会话、把指令下发到那台手机，手机按 1 倍速回推，中心不落盘。采集端是 Android App，只要求 Android 7.0+ 与系统可用的相机，旧手机是最常见的形态，平板、一体机、开发板装同一个包同样能当点位——手机已实测，其他形态待实测。",
+ "n-m1h": "点开即播：设备按 1x 回推",
+ "n-m1a": "中心建会话、把指令下发到那台手机，手机从本地录像的指定位置按 1 倍速实时回推到中心播放。不写录像目录、不登记、不占容量，监控盘与 NAS 都不必为它留位置。",
+ "n-m1b": "起播等 2~4 秒（等采集端下一轮轮询 + 建 RTMP 连接）；拖动或换位置等于关旧会话、按新位置重建会话，重新等一次。",
+ "n-m2h": "中心零副本",
+ "n-m2a": "回推的流只在播放时存在：不写录像目录、不登记、不占容量账。代价说清楚：这是看设备上的文件，不是中心多了一份备份，设备离线就播不了。",
+ "n-m2b": "要长期留住某一段，只能用中心自己的通道录像（摄像头源，或手机推流时同时开中心录制），或者把设备上的文件导出走——端上录像不承担备份职责。",
  "n-f1b": "能存几天，当场算给你看",
  "n-f1p": "：留存 ≈ 容量 ÷（码率 × 86400）。实测同机型 800×600@15 约 0.72 Mbps，128 GB 存 16.5 天；1440×1080@24 是 5.65 Mbps，约 2.1 天。系统不设容量门槛，只给建议档位，选多大由你的盘和画质要求定。",
  "n-f2b": "上行断了，本地照录",
@@ -784,7 +784,7 @@
  "n-f3b": "闲置手机变成带存储的点位",
  "n-f3p": "：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头——旧手机最常见，平板、一体机、开发板只要系统有可用相机、能装这个包，同样是点位（手机已实测，其他形态待实测）。端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。",
  "n-f4b": "边界如实写在这里",
- "n-f4p": "：设备关机或离线，那段就取不到；「直接从设备取流」省的是中心盘、不是零字节（中心要攥一份完整缓存才能播）；断网期间的自动补传还没做，取回要靠设备在线时点一下。",
+ "n-f4p": "：设备关机或离线，那段就播不了；端上录像不是备份——设备丢盘、坏机或端上轮转掉这段，它就此永久丢失，断网期间录的也不会自动补传；跨公网只要求设备能出站连到中心，不必同网段。",
  "pc-title": "Hawkeye 采集端",
  "pc-l1": "推流中 · WebRTC",
  "pc-l2": "编码器健康 240/240 · 帧率锁定",
@@ -851,13 +851,13 @@
     "fit-y2": "已经有摄像头（ONVIF / RTSP / GB28181），或者旧手机想拿来当摄像头",
     "fit-y3": "在意录像留在自己内网，而且要长期留存：30 / 90 / 180 天自己定，不加价",
     "fit-y4": "想接自己的模型，或需要 API 做二次开发、定制对接",
-    "fit-y5": "想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发；回看可「取回中心」落成普通录像，也可「直接从设备取流」点开就看——后者不占中心录像容量，但要求那台手机在线",
+    "fit-y5": "想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发；回看是点开即播（手机按 1x 回推，中心不落盘），但要求那台手机在线",
     "fit-n-h": "不适合你，如果",
     "fit-n1": "一台常开的机器都没有，也不想维护任何主机——云托管更合适",
     "fit-n2": "要求“扫码就能看、完全不用看文档”，出了问题只想打电话等人上门",
     "fit-n3": "需要运营商级 SLA、7×24 值守，或把等保 / 公安备案这类合规背书当成采购前提",
     "fit-n4": "要的是云端 AI：以文搜图、跨镜 ReID、自动事件摘要——这些不在产品范围内",
- "fit-n5": "要的是“手机录像自动同步进中心”：我们做的是显式取回——你点哪段才传哪段，没点的仍在手机上，断网自动补传也还没做",
+ "fit-n5": "要的是「手机录像自动同步进中心」：我们不做自动同步——端上录像留在手机上，看的时候实时回推，中心不留副本，断网期间录的也不会自动补传",
     "fit-foot": "两边都沾一点？别听我们下结论——用你自己的点位跑一遍更靠得住。",
  "cta-h2": "十分钟跑起来",
  "cta-p": "Linux 一键安装脚本或 Docker Compose；Windows 参考 allinone 快速启动。",
@@ -913,17 +913,17 @@
  "phone-li1": "WebRTC / RTMP / RTSP stacks, chosen automatically at startup by encoder health; H.264 / H.265 selectable, less bandwidth at the same quality",
  "phone-li2": "Resolution / framerate enumerated from real camera capabilities, unlocking full hardware encoding throughput",
  "phone-li3": "Credential QR import, automatic reconnect with backoff, remote optical zoom / exposure control",
- "phone-li4": "On-device recording (distributed NVR): the same encoded frames are written to the phone's own storage while streaming, and the center keeps only the index. Two storage modes, detailed in the next section — copy-to-center lands a clip as a normal recording; stream-from-device keeps just a disposable cache on the server and lets you pin key clips in one tap",
+ "phone-li4": "On-device recording (distributed NVR): the same already-encoded picture is written into the phone own storage while streaming, and the center keeps only the index. Playback is on demand: the center opens a session and issues the command, the phone streams the clip back at 1x from its local file, and nothing is written or counted at the center",
  "phone-svg": "Detection · person",
  "n-kicker": "Distributed NVR · on-device recording",
- "n-h2": "Recordings don't all have to pile up centrally: the phone keeps its own copy, and you pull it when you need it",
- "n-p": "While streaming, the capture app writes the same encoded frames to the device's local storage — no extra encoder, no extra camera session. Segment length, quota, high/low-water rotation, retention and index reporting intervals are all pushed by the server; the center holds only the index, the video itself stays on the device. You decide where playback lives, which is exactly what separates a distributed NVR from a mere offline buffer. The capture app is an Android app that needs Android 7.0+ and a camera the system exposes; old phones are the common case, and tablets, all-in-ones and dev boards run the same package as a site too — verified on phones, other forms still untested.",
- "n-m1h": "Copy to center (default)",
- "n-m1a": "Tap \"pull\" on any on-device segment and the device uploads it into a normal central recording: playback, timeline, thumbnails, capacity rotation and retention all reuse the same machinery — nothing new to learn.",
- "n-m1b": "It uses central capacity and obeys the cap and retention policy; nothing is uploaded until you ask — pulling is explicit, not an auto-sync.",
- "n-m2h": "Stream from device",
- "n-m2a": "Play on demand straight off that phone; the center keeps only a disposable playback cache (self-clearing by TTL and total size), registers nothing and counts nothing against recording capacity.",
- "n-m2b": "When a clip must be kept as evidence, tap \"pin\" — one pull lands it as a formal central recording. Saving disk and keeping evidence don't conflict.",
+ "n-h2": "Recordings do not have to pile up at the center: the phone keeps its own copy and plays it on demand",
+ "n-p": "While streaming, the capture app writes the same already-encoded picture into device storage - no second encoder and no extra claim on the camera. Segment length, quota, water-level rotation, retention days and index reporting intervals are all set by the center; the center keeps only the index and the video itself stays on the device. To watch a clip, tap it: the center opens a session and hands the command to that phone, which streams the clip back at 1x with nothing written at the center. The capture app is an Android app and needs only Android 7.0+ with a system-usable camera; old phones are the common case, and tablets, all-in-ones and dev boards running the same package are equally usable as a point (phones verified, other forms still untested).",
+ "n-m1h": "Play on demand: the device streams back at 1x",
+ "n-m1a": "The center opens a session and hands the command to that phone; the phone streams from the chosen position in its local file back to the center in real time at 1x. Nothing is written to the recording directory, nothing registered, nothing counted - the disks stay free for the recordings you keep.",
+ "n-m1b": "Startup takes 2-4 seconds (the next device poll plus the RTMP handshake); dragging or jumping to another position closes the old session and opens a new one, so the wait repeats.",
+ "n-m2h": "Zero copy at the center",
+ "n-m2a": "The stream exists only while you watch: nothing written to the recording directory, nothing registered, nothing counted. Be clear about the trade: this plays a file on the device, it is not a second copy at the center, and an offline device cannot play it.",
+ "n-m2b": "To keep a clip for good, use the center own channel recording (a camera source, or center recording enabled on the phone channel as well), or export the file from the device - on-device recording is not a backup.",
  "n-f1b": "How many days you get, worked out on the spot",
  "n-f1p": ": retention ≈ capacity ÷ (bitrate × 86400). Measured on the same handset: 800×600@15 ≈ 0.72 Mbps, so 128 GB holds 16.5 days; 1440×1080@24 is 5.65 Mbps, about 2.1 days. The system sets no capacity floor — we only suggest presets, and you pick what your disk and picture quality allow.",
  "n-f2b": "Upload drops, local recording continues",
@@ -931,7 +931,7 @@
  "n-f3b": "A spare phone becomes a site with storage",
  "n-f3p": ": no dedicated NVR bay needed — a retired Android with the capture app becomes a camera that records locally. Phones are the common case; tablets, all-in-ones and dev boards work too as long as the system exposes a camera and the app installs (verified on phones, other forms still untested). On-device segments are video-only (no audio track), and the files can also be copied off with a file manager.",
  "n-f4b": "Limits, stated plainly",
- "n-f4p": ": if the phone is off or offline, that segment can't be fetched; \"stream from device\" saves central disk rather than writing zero bytes (the center must hold one complete cache to play it); automatic backfill of offline periods isn't built yet, so pulling needs the device online.",
+ "n-f4p": ": an offline or powered-off device cannot play that clip; on-device recording is not a backup - a lost disk, a dead phone or on-device rotation destroys the clip for good, and periods recorded while offline are never backfilled; across the internet the device only needs outbound access to the center, the same subnet is not required.",
  "pc-title": "Hawkeye capture app",
  "pc-l1": "Streaming · WebRTC",
  "pc-l2": "Encoder health 240/240 · framerate locked",
@@ -998,13 +998,13 @@
     "fit-y2": "You already have cameras (ONVIF / RTSP / GB28181), or an idle phone you want to turn into one",
     "fit-y3": "Footage must stay on your own network, and you want long retention — 30 / 90 / 180 days at no extra cost",
     "fit-y4": "You want to plug in your own models, or need the API for integration and custom work",
-    "fit-y5": "You want the idle phone to keep its own copy so footage survives a dropped link or a host shutdown: on-device recording rotates by segment under a pushed quota, and playback can either copy a clip to the center as a normal recording or stream it straight off the phone — the latter costs no central recording capacity but needs that phone online",
+    "fit-y5": "You want an old phone to keep its own copy so the footage survives a network cut or a powered-off host: on-device recording rotates by segment with the quota set by the center; playback is on demand (the phone streams back at 1x, nothing written at the center), which requires that phone to be online",
     "fit-n-h": "A poor fit if",
     "fit-n1": "You have no always-on machine and do not want to maintain a host — hosted cloud is the better answer",
     "fit-n2": "You expect \"scan a code and watch\", no docs, and a phone line with someone dispatched on site",
     "fit-n3": "You need carrier-grade SLA, 24/7 staffing, or compliance sign-off (MLPS / police filing) as a purchase prerequisite",
     "fit-n4": "You want cloud AI: text-to-image search, cross-camera ReID, automatic incident summaries — outside this product's scope",
- "fit-n5": "You need phone recordings to sync into the server automatically: ours is an explicit pull — a clip is uploaded only when you ask, anything you did not pull stays on the phone, and automatic backfill after an outage is not built yet",
+ "fit-n5": "What you want is phone recordings syncing into the center automatically: we do not do automatic sync - on-device recordings stay on the phone, playback streams them back live, the center keeps no copy, and periods recorded while offline are never backfilled",
     "fit-foot": "Somewhere in between? Do not take our word for it — run it on your own cameras.",
  "cta-h2": "Up and running in ten minutes",
  "cta-p": "One-line installer on Linux or Docker Compose; on Windows see the allinone quick start.",
@@ -1045,6 +1045,6 @@
   applyTheme(localStorage.getItem('he-theme') || 'dark');
   applyLang(localStorage.getItem('he-lang') || 'zh');
 </script>
-<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.8 · 2026-12-25 12:42</span></div><!--HKY-VER-END-->
+<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.9 · 2026-12-25 15:03</span></div><!--HKY-VER-END-->
 </body>
 </html>
