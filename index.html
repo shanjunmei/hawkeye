@@ -446,7 +446,7 @@
         <div class="sec-head" style="margin-bottom: 0;">
           <div class="kicker" data-i18n="p-kicker">差异化亮点</div>
           <h2><span data-i18n="p-h2a">旧手机别吃灰，</span><br><span data-i18n="p-h2b">装上 App 就是一路摄像头</span></h2>
-          <p data-i18n="p-p">专用采集端 App：调用手机相机硬件编码直推（H.264 / H.265 可选），推流栈按设备能力自适配。设备凭据 + 一次性推流密钥鉴权，服务端强制校验。</p>
+          <p data-i18n="p-p">专用采集端 App：调用手机相机硬件编码直推（H.264 / H.265 可选），推流栈按设备能力自适配。设备凭据可设有效期、可随时吊销并踢下线，服务端强制校验。</p>
         </div>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="phone-li1">WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择；视频编码可选 H.264 / H.265，同画质更省带宽</span></li>
@@ -506,7 +506,7 @@
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f1b">能存几天，当场算给你看</b><span data-i18n="n-f1p">：留存 ≈ 容量 ÷（码率 × 86400）。实测同机型 800×600@15 约 0.72 Mbps，128 GB 存 16.5 天；1440×1080@24 是 5.65 Mbps，约 2.1 天。系统不设容量门槛，只给建议档位，选多大由你的盘和画质要求定。</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f2b">上行断了，本地照录</b><span data-i18n="n-f2p">：写盘不依赖网络，推流断了录像仍在继续；配额用尽即封段停录、切段前二次校验，不留半截文件占着配额（孤儿段启动时自动清理）。</span></span></div>
       <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f3b">闲置手机变成带存储的点位</b><span data-i18n="n-f3p">：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头——旧手机最常见，平板、一体机、开发板只要系统有可用相机、能装这个包，同样是点位（手机已实测，其他形态待实测）。端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。</span></span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f4b">边界如实写在这里</b><span data-i18n="n-f4p">：设备关机或离线，那段就播不了；端上录像不是备份——设备丢盘、坏机或端上轮转掉这段，它就此永久丢失，断网期间录的也不会自动补传；跨公网只要求设备能出站连到中心，不必同网段。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="n-f4b">边界如实写在这里</b><span data-i18n="n-f4p">：设备关机或离线，那段就播不了；端上录像不是备份——设备丢盘、坏机或端上轮转掉这段，它就此永久丢失（索引会在设备重新联网后补齐、时间轴可见，但视频文件不搬进中心）；跨公网只要求设备能出站连到中心，不必同网段。</span></span></div>
     </div>
   </div>
 </section>
@@ -560,15 +560,15 @@
     <div class="sec-head reveal">
       <div class="kicker" data-i18n="ops-kicker">可运维性</div>
       <h2 data-i18n="ops-h2">出了问题不用猜：谁在跑旧版本、瓶颈卡在哪一层</h2>
-      <p data-i18n="ops-p">运维里最贵的不是硬件，是找不到原因的那几个小时。版本、过载、事件延迟、库写耗时固定落在同一组本地接口上，判读口径写进运维文档，不依赖任何第三方监控账号。</p>
+      <p data-i18n="ops-p">运维里最贵的不是硬件，是找不到原因的那几个小时。版本、过载、事件延迟、库写耗时都在同一处可查，判读口径写进运维文档，不依赖任何第三方监控账号。</p>
     </div>
     <div class="sec-box reveal">
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o1b">版本台账</b><span data-i18n="o1p">：stats 接口的 clients 段按「端 · 版本 · 平台」聚合，一眼看出谁还在旧版本；节点心跳上报 v0.5.0 或 v0.5.0+dirty，节点列表给出实际在跑的二进制版本——这是运行时值，配置文件里写不出来。</span></span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o2b">启动即打印</b><span data-i18n="o2p">：每次启动输出版本号、git 提交、构建时间、Go 版本、操作系统与进程号——客户报障的第一句话就能对齐到底跑的是哪个构建。</span></span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o3b">过载可见</b><span data-i18n="o3p">：检测节拍丢弃数、AI 队列积压、事件降级与丢弃计数逐项暴露；过载是一条看得见的曲线，不是"偶发卡一下"的玄学。</span></span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o4b">发生时刻与处理时刻分离</b><span data-i18n="o4p">：多路同时告警时排队处理，事件上仍记录真实发生时间与端到端延迟，事后回看不会把"处理晚"误读成"发生晚"。</span></span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o5b">库写路径耗时</b><span data-i18n="o5p">：事件写入的 P95、慢写次数单独计数，直接回答"是不是数据库拖慢了链路"；实测单条写入 0.44 ms（约 2,280 条/秒），远高于实际事件负载。</span></span></div>
-      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o6b">离线可查</b><span data-i18n="o6p">：全部指标由本地 HTTP 接口给出，不上报、不回传、不需要注册监控平台；纯内网部署同样可查。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o1b">版本台账</b><span data-i18n="o1p">：运营中心把节点与各客户端的实际运行版本汇总到一处——一眼看出谁还在旧版本、实际在跑的是哪个构建，不用翻配置也不用人去问。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o2b">启动即打印</b><span data-i18n="o2p">：每次启动打印版本号与构建时间——客户报障的第一句话就能对齐到同一个构建，不用先猜装的是哪一版。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o3b">过载可见</b><span data-i18n="o3p">：处理不过来时能看出是哪一层在堵，每一处都有自己的数字——过载是一条看得见的曲线，不是「偶发卡一下」的玄学。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o4b">发生时刻与处理时刻分离</b><span data-i18n="o4p">：多路同时告警，事件仍记录真实发生时间与端到端延迟——事后回看不会把「处理晚了」误读成「发生晚了」。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o5b">库写路径耗时</b><span data-i18n="o5p">：写入变慢时能直接看出是不是存储这一层在拖，不用另起一套监控去猜。</span></span></div>
+      <div class="item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b data-i18n="o6b">离线可查</b><span data-i18n="o6p">：指标只在你自己机器上可查——不上报、不回传、不接任何第三方监控账号，纯内网部署一样看得到。</span></span></div>
     </div>
   </div>
 </section>
@@ -606,17 +606,17 @@
           <li data-i18n="fit-y2">已经有摄像头（ONVIF / RTSP / GB28181），或者旧手机想拿来当摄像头</li>
           <li data-i18n="fit-y3">在意录像留在自己内网，而且要长期留存：30 / 90 / 180 天自己定，不加价</li>
           <li data-i18n="fit-y4">想接自己的模型，或需要 API 做二次开发、定制对接</li>
-          <li data-i18n="fit-y5">想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发；回看是点开即播（手机按 1x 回推，中心不落盘），但要求那台手机在线</li>
+          <li data-i18n="fit-y5">想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发，索引自动上报，监控端时间轴上能看见这段；回看时手机按 1x 实时回推（中心不存视频文件），要求那台手机在线</li>
         </ul>
       </div>
       <div class="fit-col no">
         <h3 data-i18n="fit-n-h">不适合你，如果</h3>
         <ul>
           <li data-i18n="fit-n1">一台常开的机器都没有，也不想维护任何主机——云托管更合适</li>
-          <li data-i18n="fit-n2">要求"扫码就能看、完全不用看文档"，出了问题只想打电话等人上门</li>
-          <li data-i18n="fit-n3">需要运营商级 SLA、7×24 值守，或把等保 / 公安备案这类合规背书当成采购前提</li>
-          <li data-i18n="fit-n4">要的是云端 AI：以文搜图、跨镜 ReID、自动事件摘要——这些不在产品范围内</li>
-          <li data-i18n="fit-n5">要的是「手机录像自动同步进中心」：我们不做自动同步——端上录像留在手机上，看的时候实时回推，中心不留副本，断网期间录的也不会自动补传</li>
+          <li data-i18n="fit-n2">要求"扫码就能看、完全不用看文档"——扫码导入凭据已经能用（监控端出码、采集端扫一下就填好地址与凭据），但装 App、建通道、配网络仍要看一遍文档；出问题只想打电话等人上门，我们只提供文档、工单与远程协助</li>
+          <li data-i18n="fit-n3">需要运营商级 SLA、7×24 值守——SLA 取决于你自己的机房；等保 / 公安备案需以你方主体办理，我们配合提供部署与配置说明</li>
+          <li data-i18n="fit-n4">现在就要云端 AI 服务：以文搜图、跨镜 ReID、大模型事件叙述——我们做的是设备侧本地推理（人形 / 车辆 / 人脸），事件摘要按规则生成（时间 · 通道 · 类型 · 数量 / 身份）；语义检索与多事件合并叙述在路线图内</li>
+          <li data-i18n="fit-n5">要把手机录像整段搬进中心：端上录像只上报索引、不搬视频文件（省的是中心盘）；设备联网后索引自动补齐，回看时手机按 1x 实时回推，因此要求那台手机在线</li>
         </ul>
       </div>
     </div>
@@ -762,7 +762,7 @@
  "p-kicker": "差异化亮点",
  "p-h2a": "旧手机别吃灰，",
  "p-h2b": "装上 App 就是一路摄像头",
- "p-p": "专用采集端 App：调用手机相机硬件编码直推（H.264 / H.265 可选），推流栈按设备能力自适配。设备凭据 + 一次性推流密钥鉴权，服务端强制校验。",
+ "p-p": "专用采集端 App：调用手机相机硬件编码直推（H.264 / H.265 可选），推流栈按设备能力自适配。设备凭据可设有效期、可随时吊销并踢下线，服务端强制校验。",
  "phone-li1": "WebRTC / RTMP / RTSP 三栈，启动时按硬件编码器健康自动选择；视频编码可选 H.264 / H.265，同画质更省带宽",
  "phone-li2": "分辨率 / 帧率按相机真实能力动态枚举，可解锁硬件完整编码吞吐",
  "phone-li3": "凭据二维码扫码导入，断线自动重连退避，光学变焦 / 曝光远程下发",
@@ -784,7 +784,7 @@
  "n-f3b": "闲置手机变成带存储的点位",
  "n-f3p": "：不用专门买 NVR 硬盘位，淘汰的 Android 装上采集端就是一路「带本地录像」的摄像头——旧手机最常见，平板、一体机、开发板只要系统有可用相机、能装这个包，同样是点位（手机已实测，其他形态待实测）。端上段是纯视频（无音轨），设备侧文件也可用文件管理器直接取走。",
  "n-f4b": "边界如实写在这里",
- "n-f4p": "：设备关机或离线，那段就播不了；端上录像不是备份——设备丢盘、坏机或端上轮转掉这段，它就此永久丢失，断网期间录的也不会自动补传；跨公网只要求设备能出站连到中心，不必同网段。",
+ "n-f4p": "：设备关机或离线，那段就播不了；端上录像不是备份——设备丢盘、坏机或端上轮转掉这段，它就此永久丢失（索引会在设备重新联网后补齐、时间轴可见，但视频文件不搬进中心）；跨公网只要求设备能出站连到中心，不必同网段。",
  "pc-title": "Hawkeye 采集端",
  "pc-l1": "推流中 · WebRTC",
  "pc-l2": "编码器健康 240/240 · 帧率锁定",
@@ -821,19 +821,19 @@
  "s6p": "：录像、事件、人脸特征全部留在你的服务器",
  "ops-kicker": "可运维性",
  "ops-h2": "出了问题不用猜：谁在跑旧版本、瓶颈卡在哪一层",
- "ops-p": "运维里最贵的不是硬件，是找不到原因的那几个小时。版本、过载、事件延迟、库写耗时固定落在同一组本地接口上，判读口径写进运维文档，不依赖任何第三方监控账号。",
+ "ops-p": "运维里最贵的不是硬件，是找不到原因的那几个小时。版本、过载、事件延迟、库写耗时都在同一处可查，判读口径写进运维文档，不依赖任何第三方监控账号。",
  "o1b": "版本台账",
- "o1p": "：stats 接口的 clients 段按「端 · 版本 · 平台」聚合，一眼看出谁还在旧版本；节点心跳上报 v0.5.0 或 v0.5.0+dirty，节点列表给出实际在跑的二进制版本——这是运行时值，配置文件里写不出来。",
+ "o1p": "：运营中心把节点与各客户端的实际运行版本汇总到一处——一眼看出谁还在旧版本、实际在跑的是哪个构建，不用翻配置也不用人去问。",
  "o2b": "启动即打印",
- "o2p": "：每次启动输出版本号、git 提交、构建时间、Go 版本、操作系统与进程号——客户报障的第一句话就能对齐到底跑的是哪个构建。",
+ "o2p": "：每次启动打印版本号与构建时间——客户报障的第一句话就能对齐到同一个构建，不用先猜装的是哪一版。",
  "o3b": "过载可见",
- "o3p": "：检测节拍丢弃数、AI 队列积压、事件降级与丢弃计数逐项暴露；过载是一条看得见的曲线，不是「偶发卡一下」的玄学。",
+ "o3p": "：处理不过来时能看出是哪一层在堵，每一处都有自己的数字——过载是一条看得见的曲线，不是「偶发卡一下」的玄学。",
  "o4b": "发生时刻与处理时刻分离",
- "o4p": "：多路同时告警时排队处理，事件上仍记录真实发生时间与端到端延迟，事后回看不会把「处理晚」误读成「发生晚」。",
+ "o4p": "：多路同时告警，事件仍记录真实发生时间与端到端延迟——事后回看不会把「处理晚了」误读成「发生晚了」。",
  "o5b": "库写路径耗时",
- "o5p": "：事件写入的 P95、慢写次数单独计数，直接回答「是不是数据库拖慢了链路」；实测单条写入 0.44 ms（约 2,280 条/秒），远高于实际事件负载。",
+ "o5p": "：写入变慢时能直接看出是不是存储这一层在拖，不用另起一套监控去猜。",
  "o6b": "离线可查",
- "o6p": "：全部指标由本地 HTTP 接口给出，不上报、不回传、不需要注册监控平台；纯内网部署同样可查。",
+ "o6p": "：指标只在你自己机器上可查——不上报、不回传、不接任何第三方监控账号，纯内网部署一样看得到。",
  "c-kicker": "客户端",
  "c-h2": "一套代码，装进口袋与桌面",
  "c-p": "一套代码覆盖手机与桌面双端，中英双语 + 亮暗主题跟随系统；通用手势层贯穿直播与回放。",
@@ -851,13 +851,13 @@
     "fit-y2": "已经有摄像头（ONVIF / RTSP / GB28181），或者旧手机想拿来当摄像头",
     "fit-y3": "在意录像留在自己内网，而且要长期留存：30 / 90 / 180 天自己定，不加价",
     "fit-y4": "想接自己的模型，或需要 API 做二次开发、定制对接",
-    "fit-y5": "想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发；回看是点开即播（手机按 1x 回推，中心不落盘），但要求那台手机在线",
+    "fit-y5": "想让旧手机自己存一份、断网或主机关机时那段画面还在：端上录像按段轮转、配额由中心下发，索引自动上报，监控端时间轴上能看见这段；回看时手机按 1x 实时回推（中心不存视频文件），要求那台手机在线",
     "fit-n-h": "不适合你，如果",
     "fit-n1": "一台常开的机器都没有，也不想维护任何主机——云托管更合适",
-    "fit-n2": "要求“扫码就能看、完全不用看文档”，出了问题只想打电话等人上门",
-    "fit-n3": "需要运营商级 SLA、7×24 值守，或把等保 / 公安备案这类合规背书当成采购前提",
-    "fit-n4": "要的是云端 AI：以文搜图、跨镜 ReID、自动事件摘要——这些不在产品范围内",
- "fit-n5": "要的是「手机录像自动同步进中心」：我们不做自动同步——端上录像留在手机上，看的时候实时回推，中心不留副本，断网期间录的也不会自动补传",
+    "fit-n2": "要求"扫码就能看、完全不用看文档"——扫码导入凭据已经能用（监控端出码、采集端扫一下就填好地址与凭据），但装 App、建通道、配网络仍要看一遍文档；出问题只想打电话等人上门，我们只提供文档、工单与远程协助",
+    "fit-n3": "需要运营商级 SLA、7×24 值守——SLA 取决于你自己的机房；等保 / 公安备案需以你方主体办理，我们配合提供部署与配置说明",
+    "fit-n4": "You need cloud AI services today: text-to-image search, cross-camera ReID, LLM-written incident narratives — we ship on-device inference (person / vehicle / face) and rule-based event summaries (time · channel · type · count/identity); semantic search and multi-event narration sit on the roadmap",
+ "fit-n5": "要把手机录像整段搬进中心：端上录像只上报索引、不搬视频文件（省的是中心盘）；设备联网后索引自动补齐，回看时手机按 1x 实时回推，因此要求那台手机在线",
     "fit-foot": "两边都沾一点？别听我们下结论——用你自己的点位跑一遍更靠得住。",
  "cta-h2": "十分钟跑起来",
  "cta-p": "Linux 一键安装脚本或 Docker Compose；Windows 参考 allinone 快速启动。",
@@ -909,7 +909,7 @@
  "p-kicker": "Standout",
  "p-h2a": "Don't let old phones collect dust —",
  "p-h2b": "install the app and it is a camera",
- "p-p": "The dedicated capture app pushes from the phone camera with hardware encoding (H.264 / H.265 selectable), auto-selecting the streaming stack. Device credentials plus one-time streaming keys, enforced server-side.",
+ "p-p": "The dedicated capture app pushes from the phone camera with hardware encoding (H.264 / H.265 selectable), auto-selecting the streaming stack. Device credentials carry an optional expiry, can be revoked and kicked off the wire at any time, enforced server-side.",
  "phone-li1": "WebRTC / RTMP / RTSP stacks, chosen automatically at startup by encoder health; H.264 / H.265 selectable, less bandwidth at the same quality",
  "phone-li2": "Resolution / framerate enumerated from real camera capabilities, unlocking full hardware encoding throughput",
  "phone-li3": "Credential QR import, automatic reconnect with backoff, remote optical zoom / exposure control",
@@ -931,7 +931,7 @@
  "n-f3b": "A spare phone becomes a site with storage",
  "n-f3p": ": no dedicated NVR bay needed — a retired Android with the capture app becomes a camera that records locally. Phones are the common case; tablets, all-in-ones and dev boards work too as long as the system exposes a camera and the app installs (verified on phones, other forms still untested). On-device segments are video-only (no audio track), and the files can also be copied off with a file manager.",
  "n-f4b": "Limits, stated plainly",
- "n-f4p": ": an offline or powered-off device cannot play that clip; on-device recording is not a backup - a lost disk, a dead phone or on-device rotation destroys the clip for good, and periods recorded while offline are never backfilled; across the internet the device only needs outbound access to the center, the same subnet is not required.",
+ "n-f4p": ": an offline or powered-off device cannot play that clip; on-device recording is not a backup - a lost disk, a dead phone or on-device rotation destroys the clip for good (the index is reconciled once the device is back online and the timeline shows it, but the video file is never copied to the center); across the internet the device only needs outbound access to the center, the same subnet is not required.",
  "pc-title": "Hawkeye capture app",
  "pc-l1": "Streaming · WebRTC",
  "pc-l2": "Encoder health 240/240 · framerate locked",
@@ -968,19 +968,19 @@
  "s6p": ": recordings, events and face features all stay on your own server",
  "ops-kicker": "Operability",
  "ops-h2": "When something breaks, stop guessing which build is running or where the bottleneck is",
- "ops-p": "The expensive part of operations is the hours spent locating a cause, not the hardware. Versions, overload, event latency and database write cost all land on one set of local endpoints, with read-out guidance in the operations guide and no third-party monitoring account.",
+ "ops-p": "The expensive part of operations is the hours spent locating a cause, not the hardware. Versions, overload, event latency and database write cost are all readable in one place, with read-out guidance in the operations guide and no third-party monitoring account.",
  "o1b": "Version ledger",
- "o1p": ": the clients section of the stats endpoint aggregates by side · version · platform, so you can see at a glance who is still on an old build; node heartbeats report v0.5.0 or v0.5.0+dirty and the node list shows the binary actually running — a runtime value the config file cannot fake.",
+ "o1p": ": the console brings the versions actually running on every node and client together in one place — see at a glance who is still on an old build and which build is really running, without reading config files or asking around.",
  "o2b": "Version printed at boot",
- "o2p": ": every start prints version, git commit, build time, Go version, OS and PID — the first line of a support ticket already pins the build.",
+ "o2p": ": every start prints the version and build time — the first line of a support ticket already pins the same build, no guessing about what was installed.",
  "o3b": "Overload is visible",
- "o3p": ": dropped detection ticks, AI queue backlog, event degradation and drop counters are each exposed; overload becomes a curve you can read, not an occasional stutter.",
+ "o3p": ": when the box cannot keep up you can see which layer is stuck, each with its own number — overload becomes a curve you can read, not an occasional stutter.",
  "o4b": "Occurrence time kept apart from processing time",
- "o4p": ": when many channels alarm at once the work queues up, while each event still records when it really happened plus end-to-end lag — reviewing later will not mistake a late processing step for a late event.",
+ "o4p": ": when many channels alarm at once, each event still records when it really happened plus end-to-end lag — reviewing later will not mistake a late processing step for a late event.",
  "o5b": "Database write cost",
- "o5p": ": event write P95 and slow-write counts are counted separately, answering \"is the database slowing the pipeline down\" directly; a single write measured 0.44 ms (~2,280 writes/s), far above the real event load.",
+ "o5p": ": when writes slow down it shows whether the storage layer is the drag, with no separate monitoring stack to guess from.",
  "o6b": "Readable offline",
- "o6p": ": all metrics come from local HTTP endpoints — no reporting out, no callback, no monitoring platform account; a fully air-gapped deployment can read them too.",
+ "o6p": ": metrics are readable only on your own machine — nothing reported out, nothing called back, no third-party monitoring account; a fully air-gapped deployment reads them just the same.",
  "c-kicker": "Clients",
  "c-h2": "One codebase, in your pocket and on your desk",
  "c-p": "One codebase covers phone and desktop, bilingual (EN/中文) with light/dark themes following the system; a shared gesture layer spans live view and playback.",
@@ -998,13 +998,13 @@
     "fit-y2": "You already have cameras (ONVIF / RTSP / GB28181), or an idle phone you want to turn into one",
     "fit-y3": "Footage must stay on your own network, and you want long retention — 30 / 90 / 180 days at no extra cost",
     "fit-y4": "You want to plug in your own models, or need the API for integration and custom work",
-    "fit-y5": "You want an old phone to keep its own copy so the footage survives a network cut or a powered-off host: on-device recording rotates by segment with the quota set by the center; playback is on demand (the phone streams back at 1x, nothing written at the center), which requires that phone to be online",
+    "fit-y5": "You want an old phone to keep its own copy so the footage survives a network cut or a powered-off host: on-device recording rotates by segment with the quota set by the center, and its index is reported automatically so the timeline shows the segment; playback streams back from the phone at 1x (no video file stored at the center), which requires that phone to be online",
     "fit-n-h": "A poor fit if",
     "fit-n1": "You have no always-on machine and do not want to maintain a host — hosted cloud is the better answer",
-    "fit-n2": "You expect \"scan a code and watch\", no docs, and a phone line with someone dispatched on site",
-    "fit-n3": "You need carrier-grade SLA, 24/7 staffing, or compliance sign-off (MLPS / police filing) as a purchase prerequisite",
-    "fit-n4": "You want cloud AI: text-to-image search, cross-camera ReID, automatic incident summaries — outside this product's scope",
- "fit-n5": "What you want is phone recordings syncing into the center automatically: we do not do automatic sync - on-device recordings stay on the phone, playback streams them back live, the center keeps no copy, and periods recorded while offline are never backfilled",
+    "fit-n2": "You expect "scan a code and watch" with no docs — QR credential import already works (the console shows a code and the capture app fills in address and token after scanning), but installing the app, creating a channel and sorting out the network still needs a read-through; and if you want a phone line with someone dispatched on site, we only offer docs, tickets and remote help",
+    "fit-n3": "You need carrier-grade SLA or 24/7 staffing — SLA is decided by your own machine room; MLPS / police filing must be filed under your own entity, we provide the deployment and configuration notes to support it",
+    "fit-n4": "You need cloud AI services today: text-to-image search, cross-camera ReID, automatic incident summaries — we ship on-device inference (person / vehicle / face); semantic search and auto summaries are not available yet and sit on the roadmap",
+ "fit-n5": "You want phone recordings moved into the center in full: on-device recordings report an index only and never the video file (that is what saves center disk); the index is reconciled once the device is back online, and playback streams back from the phone at 1x, so that phone must be online",
     "fit-foot": "Somewhere in between? Do not take our word for it — run it on your own cameras.",
  "cta-h2": "Up and running in ten minutes",
  "cta-p": "One-line installer on Linux or Docker Compose; on Windows see the allinone quick start.",
@@ -1045,6 +1045,6 @@
   applyTheme(localStorage.getItem('he-theme') || 'dark');
   applyLang(localStorage.getItem('he-lang') || 'zh');
 </script>
-<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.9 · 2026-12-25 15:03</span></div><!--HKY-VER-END-->
+<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.9 · 2026-12-25 21:08</span></div><!--HKY-VER-END-->
 </body>
 </html>

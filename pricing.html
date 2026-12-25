@@ -173,7 +173,7 @@
     </div>
     <div class="b2b">
       <h3 data-i18n="opsb-t">运维这块不加价，但它决定故障时你多快问到点子上</h3>
-      <p data-i18n="opsb-b">可运维性不是付费模块，也不单独售卖——它包含在所有档位里（个人版 ¥399 买断同样有）。版本台账把服务端、节点、监控端、采集端按「端 · 版本 · 平台」聚合，出问题第一句就能对上构建，不用靠回忆；每次启动打印版本、git 提交与构建时间；过载与库写路径耗时有数字（丢拍计数、事件写入 P95、慢写次数），先判断瓶颈在哪一层，再决定要不要加机器。这些数字全部出自本机 HTTP 接口，不上报、不回传，纯内网照样可查。</p>
+      <p data-i18n="opsb-b">可运维性不是付费模块，也不单独售卖——它包含在所有档位里（个人版 ¥399 买断同样有）。版本台账把服务端、节点、监控端、采集端的实际运行版本汇总到一处，出问题第一句就能对上到底是哪个构建，不用靠回忆；每次启动都写明版本与构建时间；处理不过来、写入变慢时也都有数字可查，先判断瓶颈在哪一层，再决定要不要加机器。这些信息全部在你自己的机器上自查，不上报、不回传，纯内网照样可查。</p>
     </div>
     <div class="b2b">
       <h3 data-i18n="pdf-t">打印版下载</h3>
@@ -192,7 +192,7 @@
       <a class="contact" style="margin-left:8px;" href="Hawkeye_部署实施手册.html" data-i18n="view-online">在线版</a>
       <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_运维与升级指南_v1.11_2026-12-25.pdf" data-i18n="pdf-l7">运维与升级指南（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_运维与升级指南.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_API参考_v1.8_2026-12-18.pdf" data-i18n="pdf-l8">API 参考（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_API参考_v1.9_2026-12-25.pdf" data-i18n="pdf-l8">API 参考（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_API参考.html" data-i18n="view-online">在线版</a>
       <a class="contact" style="margin-left:14px;" href="contracts/index.html" data-i18n="pdf-l5">合同模板（7 类）</a>
     </div>
@@ -374,7 +374,7 @@
       "b2b-link": "填写联系表单 →",
       "b2b-wx": "微信 445052471",
       "opsb-t": "运维这块不加价，但它决定故障时你多快问到点子上",
-      "opsb-b": "可运维性不是付费模块，也不单独售卖——它包含在所有档位里（个人版 ¥399 买断同样有）。版本台账把服务端、节点、监控端、采集端按「端 · 版本 · 平台」聚合，出问题第一句就能对上构建，不用靠回忆；每次启动打印版本、git 提交与构建时间；过载与库写路径耗时有数字（丢拍计数、事件写入 P95、慢写次数），先判断瓶颈在哪一层，再决定要不要加机器。这些数字全部出自本机 HTTP 接口，不上报、不回传，纯内网照样可查。",
+      "opsb-b": "可运维性不是付费模块，也不单独售卖——它包含在所有档位里（个人版 ¥399 买断同样有）。版本台账把服务端、节点、监控端、采集端的实际运行版本汇总到一处，出问题第一句就能对上到底是哪个构建，不用靠回忆；每次启动都写明版本与构建时间；处理不过来、写入变慢时也都有数字可查，先判断瓶颈在哪一层，再决定要不要加机器。这些信息全部在你自己的机器上自查，不上报、不回传，纯内网照样可查。",
       "pdf-t": "打印版下载", "pdf-b": "完整价目与部署规格的 PDF 版本，可直接转发、打印或归档：",
       "pdf-l1": "产品与服务定价（PDF）", "pdf-l2": "部署硬件要求（PDF）", "pdf-l3": "部署验收标准（PDF）", "pdf-l4": "售后支持说明（PDF）", "pdf-l6": "使用手册（PDF）", "pdf-l9": "部署实施手册（PDF）", "pdf-l7": "运维与升级指南（PDF）", "pdf-l8": "API 参考（PDF）", "view-online": "在线版", "pdf-l5": "合同模板（7 类）→",
       "t-tag": "成本对比", "t-title": "三年总持有成本：按场景算，不拿最低档比价",
@@ -441,7 +441,7 @@
       "b2b-link": "Fill in the contact form →",
       "b2b-wx": "WeChat: 445052471",
       "opsb-t": "Operability costs nothing extra — but it decides how fast you ask the right question",
-      "opsb-b": "Operability is not an add-on and is never sold separately: it ships in every tier, the ¥399 perpetual personal licence included. The version ledger aggregates server, nodes, viewer and publisher by client · version · platform, so the first message of a support thread already pins the exact build instead of relying on memory; every start-up prints version, git commit and build time; overload and database write latency are plain numbers (dropped ticks, event-write p95, slow-write count), so you learn which layer is the bottleneck before spending on hardware. All of it is served by a local HTTP endpoint — nothing is uploaded, nothing phones home, and it works on a fully offline intranet.",
+      "opsb-b": "Operability is not an add-on and is never sold separately: it ships in every tier, the ¥399 perpetual personal licence included. The version ledger brings server, node, viewer and publisher builds together in one place, so the first message of a support thread already pins the exact build instead of relying on memory; every start-up states its version and build time; when the box cannot keep up or writes slow down there are numbers to look at, so you learn which layer is the bottleneck before spending on hardware. All of it is checked on your own machine — nothing is uploaded, nothing phones home, and it works on a fully offline intranet.",
       "pdf-t": "Printable downloads", "pdf-b": "The full price list and deployment specs as PDF — easy to forward, print or archive:",
       "pdf-l1": "Pricing (PDF)", "pdf-l2": "Hardware requirements (PDF)", "pdf-l3": "Deployment acceptance (PDF)", "pdf-l4": "Support & SLA (PDF)", "pdf-l6": "User manual (PDF)", "pdf-l7": "Ops & upgrade guide (PDF)", "pdf-l8": "API reference (PDF)", "view-online": "Read online", "pdf-l5": "Contract templates (7) →",
       "t-tag": "COST", "t-title": "Three-year total cost, by scenario — not against a stripped-down tier",
@@ -540,6 +540,6 @@
   });
 })();
 </script>
-<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.9 · 2026-12-25 15:03</span></div><!--HKY-VER-END-->
+<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.9 · 2026-12-25 21:08</span></div><!--HKY-VER-END-->
 </body>
 </html>
