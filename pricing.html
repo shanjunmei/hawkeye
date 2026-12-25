@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hawkeye 定价 · 明码实价</title>
+<title>Hawkeye 定价 · 授权买断与年度服务</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E12'/%3E%3Cpath d='M4 16s5-8 12-8 12 8 12 8-5 8-12 8-12-8-12-8z' fill='none' stroke='%23E8A33D' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E8A33D'/%3E%3C/svg%3E">
 <!-- 设计系统共享自 promo/style.css（主样式基准）；下方仅本页特有组件 -->
 <link rel="stylesheet" href="promo/style.css">
@@ -46,6 +46,8 @@
   .svc th, .svc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
   .svc th { color: var(--text-2); font-size: 13px; font-weight: 600; }
   .svc td.price { font-weight: 700; white-space: nowrap; color: var(--gold); }
+  /* 仅短名称行不换行：A4 打印时首列过窄会把「设备适配 · 标准」拆成「标/准」 */
+  .svc td.nw { white-space: nowrap; }
   @media (max-width: 640px) { .svc table, .svc thead, .svc tbody, .svc tr { display: block; } .svc td { display: block; border: none; padding: 2px 0; } .svc th { display: none; } }
 
   .tco-foot { margin-top: 12px; font-size: 12px; color: var(--text-2); }
@@ -72,18 +74,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hawkeye">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="Hawkeye 定价 · 明码实价">
+<meta property="og:title" content="Hawkeye 定价 · 授权买断与年度服务">
 <meta property="og:description" content="Hawkeye 全部价目公开：个人版 / 企业版 / 政企买断的授权价与年度服务费，含路数与留存核算口径。软件一次买断、永久使用，只有服务按年。">
 <meta property="og:url" content="https://shanjunmei.github.io/hawkeye/pricing.html">
 <meta property="og:image" content="https://shanjunmei.github.io/hawkeye/promo/img/business.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hawkeye 定价 · 明码实价">
+<meta name="twitter:title" content="Hawkeye 定价 · 授权买断与年度服务">
 <meta name="twitter:description" content="Hawkeye 全部价目公开：个人版 / 企业版 / 政企买断的授权价与年度服务费，含路数与留存核算口径。软件一次买断、永久使用，只有服务按年。">
 <meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/business.jpg">
 </head>
 <body>
 
-<nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Hawkeye</span></a><div class="nav-links"><a href="index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a><a href="index.html#features"><span class="zh-only">核心能力</span><span class="en-only">Capabilities</span></a><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><details class="nav-more"><summary><span class="zh-only">更多</span><span class="en-only">More</span></summary><div class="nav-more-menu"><a href="index.html#phone"><span class="zh-only">手机变摄像头</span><span class="en-only">Phone as camera</span></a><a href="index.html#deploy"><span class="zh-only">部署形态</span><span class="en-only">Deployment</span></a><a href="index.html#security"><span class="zh-only">安全与隐私</span><span class="en-only">Security</span></a><a href="index.html#ops"><span class="zh-only">可运维性</span><span class="en-only">Operability</span></a><div class="sep"></div><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a></div></details><a class="nav-cta" href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div><div class="nav-ctl">
+<nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Hawkeye</span></a><div class="nav-links"><a href="index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a><a href="index.html#features"><span class="zh-only">核心能力</span><span class="en-only">Capabilities</span></a><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">定价</span><span class="en-only">Pricing</span></a><details class="nav-more"><summary><span class="zh-only">更多</span><span class="en-only">More</span></summary><div class="nav-more-menu"><a href="index.html#phone"><span class="zh-only">手机变摄像头</span><span class="en-only">Phone as camera</span></a><a href="index.html#deploy"><span class="zh-only">部署形态</span><span class="en-only">Deployment</span></a><a href="index.html#security"><span class="zh-only">安全与隐私</span><span class="en-only">Security</span></a><a href="index.html#ops"><span class="zh-only">可运维性</span><span class="en-only">Operability</span></a><div class="sep"></div><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a></div></details><a class="nav-cta" href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div><div class="nav-ctl">
     <button class="ctl" id="langToggle" title="语言：中文"><span id="langLabel">中</span></button>
     <button class="ctl" id="thToggle" title="主题"><span id="thIcon"></span></button>
   </div></div></nav>
@@ -91,9 +93,9 @@
 <!-- 价格 -->
 <section id="price">
   <div class="wrap">
-    <div class="tag" data-i18n="p-tag">Pricing</div>
-    <h1 class="sec-title" data-i18n="p-title">明码实价 · 授权买断，服务按年</h1>
-    <p class="sub" data-i18n="p-sub">软件授权一次买断、永久使用，授权没有到期日；按年收的只有服务费（更新与工单），不续也照常运行。无月费套路、无隐藏费用、不靠停服逼单。数据全部留在你的机器上。</p>
+    <div class="tag" data-i18n="p-tag">Pricing · all tiers and rates listed</div>
+    <h1 class="sec-title" data-i18n="p-title">授权买断，服务按年</h1>
+    <p class="sub" data-i18n="p-sub">软件授权一次买断、永久使用，授权没有到期日；按年收的只有服务费（更新与工单），不续也照常运行。没有月费与隐藏费用；更新订阅可选，不续不影响运行。数据全部留在你的机器上。</p>
     <div class="demo-note" data-i18n="demo-n">💡 <b>先试点再决定：</b>30 天试点验证按项目受理——需先确认应用场景、点位规模与验收口径，签署试点确认单后签发；功能无限制，到期停止服务，转正后原地恢复，录像数据不受影响。</div>
     <p class="ai-note" data-i18n="ai-note">AI 能力（人形/人脸识别 + 白名单/名单告警）全档位统一提供，不按档位分级收费——默认内置无许可风险的开源模型（YOLOX / YuNet / SFace，Apache-2.0/MIT，免费商用、开箱即用）；如选配第三方预训练模型（如 insightface / YOLOv8），其许可由用户自行确认。支持接入自带 ONNX 模型（自训/买断/开源均可，不限导出框架与版本，类别可映射到人形/车辆/宠物参与事件判定），全档位免费、不改代码不重新编译，权重许可由客户自行确认。（AI 仅 Linux 交付；模型缺失自动降级为纯运动检测）</p>
     <p class="ai-note" data-i18n="bound-note">📌 所有价格均为<b>软件授权与人力服务费用</b>：不含任何硬件设备（服务器/硬盘/摄像头默认自备，部署规格见文档），<b>不含源码</b>——交付物为可运行软件 + 授权文件 + 文档。需要整机也可以买<b>认证套包</b>：由硬件合作方按同一份规格供货、出厂预装好并写好授权，硬件价由他们定、他们开票质保，我们不碰硬件差价。</p>
@@ -110,7 +112,7 @@
         </ul>
       </div>
       <div class="card">
-        <div class="edition" data-i18n="p2-k">个人无忧版 · Personal Care</div>
+        <div class="edition" data-i18n="p2-k">个人支持包 · Personal Support</div>
         <div class="price">¥699 <small data-i18n="p2-u">/ 年 · 限量发售</small></div>
         <div class="desc" data-i18n="p2-d">不想自己动手的用户 · 需搭配个人版</div>
         <ul>
@@ -131,10 +133,10 @@
       </div>
     </div>
 
-    <!-- 升级与附加服务（明码完整价目） -->
+    <!-- 升级与附加服务（完整价目） -->
     <div class="svc">
       <div class="tag" data-i18n="sv-tag">Add-ons</div>
-      <h2 style="font-size:22px;" data-i18n="sv-title">附加服务与年度服务 · 明码完整价目</h2>
+      <h2 style="font-size:22px;" data-i18n="sv-title">附加服务与年度服务 · 完整价目</h2>
       <p class="sub" data-i18n="sv-sub">以下为完整价目，无任何隐藏费用；均为人工签发，付款后 24h 内交付。</p>
       <table>
         <thead><tr>
@@ -144,12 +146,15 @@
           <tr><td data-i18n="sv0-n">企业年度服务（授权价 20%）</td><td class="price" data-i18n="sv0-p">¥2,000 / ¥6,000 每年</td><td data-i18n="sv0-d">企业基础 / 企业标准；含后续更新 + 工单 + 升级指导。不续不影响已购软件运行；多年预付 3 年 9 折、5 年 85 折；老客户续费 9 折、连满 2 年后终身 85 折（均只作用于服务费）</td></tr>
           <tr><td data-i18n="sv1-n">更新订阅（个人版可选续）</td><td class="price" data-i18n="sv1-p">¥99/年</td><td data-i18n="sv1-d">继续获得全部更新 + 工单支持；不续无惩罚，当前版本永久可用</td></tr>
           <tr><td data-i18n="sv2-n">优先支持（企业加购）</td><td class="price" data-i18n="sv2-p">¥9,000/年</td><td data-i18n="sv2-d">工作日电话直达、2 小时响应、季度健康巡检</td></tr>
-          <tr><td data-i18n="sv3-n">部署实施服务</td><td class="price" data-i18n="sv3-p">¥3,000/人天 起</td><td data-i18n="sv3-d">面向企业与渠道套包（容量规划/批量接入/验收）；个人线一律远程，走无忧服务包</td></tr>
+          <tr><td data-i18n="sv3-n">部署实施服务</td><td class="price" data-i18n="sv3-p">¥3,000/人天 起</td><td data-i18n="sv3-d">面向企业与渠道套包（容量规划/批量接入/验收）；个人线一律远程，走支持服务包</td></tr>
           <tr><td data-i18n="sv4-n">授权换绑（换机/重装）</td><td class="price" data-i18n="sv4-p">每 12 个月 3 次免费</td><td data-i18n="sv4-d">重新签发授权文件；自首次签发日起每 12 个月为一个周期，周期内 3 次免费；硬件自然故障更换同样免费</td></tr>
           <tr><td data-i18n="sv5-n">年度巡检（单独购买）</td><td class="price" data-i18n="sv5-p">¥3,000/次</td><td data-i18n="sv5-d">存储、节点、版本、录像完整性全量体检 + 报告</td></tr>
           <tr><td data-i18n="sv6-n">运维培训</td><td class="price" data-i18n="sv6-p">¥3,000/场</td><td data-i18n="sv6-d">面向客户 IT 人员（2–3 小时，远程）</td></tr>
           <tr><td data-i18n="sv7-n">定制开发</td><td class="price" data-i18n="sv7-p">¥30,000 起</td><td data-i18n="sv7-d">功能定制/第三方对接；交付可运行版本（不含源码）；低于 10 人天的需求引导至标准档位</td></tr>
           <tr><td data-i18n="sv8-n">自带模型代适配</td><td class="price" data-i18n="sv8-p">¥2,000 / 模型</td><td data-i18n="sv8-d">你提供 ONNX 权重，我方改写解码与类别映射并跑通，出验收结论（约 1 人天，含 30 天问题响应）；自己按文档填 YAML 跑通则不收此项</td></tr>
+          <tr><td class="nw" data-i18n="sv9-n">设备适配 · 标准</td><td class="price" data-i18n="sv9-p">¥3,299 / 型号</td><td data-i18n="sv9-d">把一个机型纳入已验证清单：相机与编码器探测、推流与端上录像联调、回归与报告，含 30 天问题响应；清单内型号不收费。不改产品代码——要改代码属定制开发</td></tr>
+          <tr><td class="nw" data-i18n="sv10-n">设备适配 · 深度</td><td class="price" data-i18n="sv10-p">¥9,999 / 型号</td><td data-i18n="sv10-d">服务端平台或跨端组合：ARM64 板卡、发行版与内核、GPU / VPU 编码后端、USB 采集卡与视频源兼容；含 3 人日联调与回归</td></tr>
+          <tr><td class="nw" data-i18n="sv11-n">设备适配 · 批次</td><td class="price" data-i18n="sv11-p">¥1,999 / 型号</td><td data-i18n="sv11-d">同一客户一次下单 5 个型号及以上，复用同一份配置模板；该型号后续其他客户不再重复收费</td></tr>
         </tbody>
       </table>
     </div>
@@ -173,19 +178,19 @@
     <div class="b2b">
       <h3 data-i18n="pdf-t">打印版下载</h3>
       <p data-i18n="pdf-b">完整价目与部署规格的 PDF 版本，可直接转发、打印或归档：</p>
-      <a class="contact" href="pdf/Hawkeye_产品与服务定价_v1.15_2026-12-20.pdf" data-i18n="pdf-l1">产品与服务定价（PDF）</a>
+      <a class="contact" href="pdf/Hawkeye_产品与服务定价_v1.19_2026-12-25.pdf" data-i18n="pdf-l1">产品与服务定价（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_产品与服务定价.html" data-i18n="view-online">在线版</a>
       <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_部署硬件要求_v1.15_2026-12-20.pdf" data-i18n="pdf-l2">部署硬件要求（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_部署硬件要求.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_部署验收标准_v1.8_2026-12-17.pdf" data-i18n="pdf-l3">部署验收标准（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_部署验收标准_v1.10_2026-12-25.pdf" data-i18n="pdf-l3">部署验收标准（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_部署验收标准.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_售后支持说明_v1.6_2026-12-17.pdf" data-i18n="pdf-l4">售后支持说明（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_售后支持说明_v1.8_2026-12-25.pdf" data-i18n="pdf-l4">售后支持说明（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_售后支持说明.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_使用手册_v2.6_2026-12-24.pdf" data-i18n="pdf-l6">使用手册（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_使用手册_v2.7_2026-12-25.pdf" data-i18n="pdf-l6">使用手册（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_使用手册.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_部署实施手册_v1.10_2026-12-18.pdf" data-i18n="pdf-l9">部署实施手册（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_部署实施手册_v1.11_2026-12-25.pdf" data-i18n="pdf-l9">部署实施手册（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_部署实施手册.html" data-i18n="view-online">在线版</a>
-      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_运维与升级指南_v1.10_2026-12-18.pdf" data-i18n="pdf-l7">运维与升级指南（PDF）</a>
+      <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_运维与升级指南_v1.11_2026-12-25.pdf" data-i18n="pdf-l7">运维与升级指南（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_运维与升级指南.html" data-i18n="view-online">在线版</a>
       <a class="contact" style="margin-left:14px;" href="pdf/Hawkeye_API参考_v1.8_2026-12-18.pdf" data-i18n="pdf-l8">API 参考（PDF）</a>
       <a class="contact" style="margin-left:8px;" href="Hawkeye_API参考.html" data-i18n="view-online">在线版</a>
@@ -235,8 +240,8 @@
       </table>
     </div>
     <div class="cmp-notes">
-      <p><b data-i18n="c-n1h">我们不硬吹“一定更便宜”。</b><span data-i18n="c-n1b">小规模、短留存、只要录像，云通常更省——4K 点位多时硬件一次投入大，纯存储口径云确实更低。</span></p>
-      <p><b data-i18n="c-n2h">含 AI 就基本打平，而且越用越偏我们。</b><span data-i18n="c-n2b">云侧 AI 按次计费（0.002 元/次，免费额度 10 次/天，事件越多越贵）；我们本地推理不限次，接入自有模型也不加钱。</span></p>
+      <p><b data-i18n="c-n1h">不做“一定更便宜”的笼统承诺。</b><span data-i18n="c-n1b">小规模、短留存、只要录像，云通常更省——4K 点位多时硬件一次投入大，纯存储口径云确实更低。</span></p>
+      <p><b data-i18n="c-n2h">含 AI 后基本打平，使用年限越长越倾向自建。</b><span data-i18n="c-n2b">云侧 AI 按次计费（0.002 元/次，免费额度 10 次/天，事件越多越贵）；我们本地推理不限次，接入自有模型也不加钱。</span></p>
       <p><b data-i18n="c-n3h">时间越长、留存越久、越要数据不出内网，自建越划算。</b><span data-i18n="c-n3b">第五年起云订阅还在付，自建只剩电费；授权一次买断、不续服务也照常运行。</span></p>
     </div>
     <p class="tco-foot" data-i18n="t-foot">注：云方案含网络存储与多端查看等托管能力；Hawkeye 是自托管软件，需要你有一台机器（Linux / NAS Docker）。硬件与电费为区间估算，按现场核算可替换。</p>
@@ -254,7 +259,7 @@
       <div class="step">
         <div class="no">1</div>
         <h3 data-i18n="s1-t">付款下单</h3>
-        <p data-i18n="s1-b">选择档位，转账付款（明码实价，无平台抽成）。</p>
+        <p data-i18n="s1-b">选择档位，转账付款（不经平台，无抽成）。</p>
       </div>
       <div class="step">
         <div class="no">2</div>
@@ -280,7 +285,7 @@
   <div class="wrap" style="text-align:center;">
     <div class="tag" data-i18n="g-tag">Community</div>
     <h2 data-i18n="g-title">加入技术交流群</h2>
-    <p class="sub" style="margin: 0 auto;" data-i18n="g-sub">QQ 群 257924005 · 版本更新、已知问题、补丁公告与技术互助都在群里发布。免费交流互助，深度支持按明码服务收费。</p>
+    <p class="sub" style="margin: 0 auto;" data-i18n="g-sub">QQ 群 257924005 · 版本更新、已知问题、补丁公告与技术互助都在群里发布。免费交流互助，深度支持按公开价目收费。</p>
   </div>
 </section>
 
@@ -292,7 +297,7 @@
     <div class="faq">
       <details>
         <summary data-i18n="q1-t">是订阅制吗？以后会不会涨价/扣费？</summary>
-        <p data-i18n="q1-b">不是订阅制。软件授权是买断的：个人版 ¥399、企业版 ¥9,999 起，一次付清、永久使用，授权没有到期日。按年收的只有服务费（个人 ¥99/年 可选；企业为授权价 20%，即 ¥2,000 或 ¥6,000 起），完全自愿——不续服务软件照常运行，只是不再获得新版本与工单支持。价格明码公示，只赚明钱。</p>
+        <p data-i18n="q1-b">不是订阅制。软件授权是买断的：个人版 ¥399、企业版 ¥9,999 起，一次付清、永久使用，授权没有到期日。按年收的只有服务费（个人 ¥99/年 可选；企业为授权价 20%，即 ¥2,000 或 ¥6,000 起），完全自愿——不续服务软件照常运行，只是不再获得新版本与工单支持。价格全部公开。</p>
       </details>
       <details>
         <summary data-i18n="q2-t">以后路数不够了怎么办？</summary>
@@ -304,7 +309,7 @@
       </details>
       <details>
         <summary data-i18n="q2s-t">买了部署实施服务，服务期从什么时候算？</summary>
-        <p data-i18n="q2s-b">先发施工期临时授权供进场调试，验收签字后免费换签正式授权，1 年服务期从验收日起算，施工期不占用服务期；该换签不计入每 12 个月 3 次免费换绑额度。授权本身永久有效，与服务期起算日无关。硬件与现场条件由客户或硬件 / 施工方准备，我们不做硬件级施工，条件就绪后才进场。详见《Hawkeye 部署验收标准》。</p>
+        <p data-i18n="q2s-b">先发施工期试点授权供进场调试，验收签字后免费换签正式授权，1 年服务期从验收日起算，施工期不占用服务期；该换签不计入每 12 个月 3 次免费换绑额度。授权本身永久有效，与服务期起算日无关。硬件与现场条件由客户或硬件 / 施工方准备，不提供硬件级施工，条件就绪后才进场。详见《Hawkeye 部署验收标准》。</p>
       </details>
       <details>
         <summary data-i18n="q3-t">换机器/换硬盘，授权会失效吗？</summary>
@@ -316,7 +321,7 @@
       </details>
       <details>
         <summary data-i18n="q5-t">有技术支持吗？</summary>
-        <p data-i18n="q5-b">文档 + 工单支持随授权附赠（个人版 48 小时内响应）。不想自己动手可加购个人无忧版（¥699/年，限量发售，含远程协助与升级代操作）；企业可加购优先支持（¥9,000/年，工作日 2 小时响应）。</p>
+        <p data-i18n="q5-b">文档 + 工单支持随授权附赠（个人版 48 小时内响应）。不想自己动手可加购个人支持包（¥699/年，限量发售，含远程协助与升级代操作）；企业可加购优先支持（¥9,000/年，工作日 2 小时响应）。</p>
       </details>
       <details>
         <summary data-i18n="q6-t">我是渠道/硬件商，合作怎么谈？</summary>
@@ -327,8 +332,8 @@
 </section>
 
 <footer>
-  <div class="wrap" data-i18n="foot">Hawkeye · 轻量视频监控 · 明码实价，数据自有</div>
-<div class="foot-links"><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">明码定价</span><span class="en-only">Pricing</span></a><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a><a href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div></footer>
+  <div class="wrap" data-i18n="foot">Hawkeye · 轻量视频监控 · 价格公开，数据自有</div>
+<div class="foot-links"><a href="promo/index.html"><span class="zh-only">按需选型</span><span class="en-only">Plans</span></a><a href="pricing.html"><span class="zh-only">定价</span><span class="en-only">Pricing</span></a><a href="documents.html"><span class="zh-only">文档中心</span><span class="en-only">Documents</span></a><a href="contracts/index.html"><span class="zh-only">合同模板</span><span class="en-only">Contracts</span></a><a href="contact.html"><span class="zh-only">联系我们</span><span class="en-only">Contact</span></a></div></footer>
 
 <script>
 (function () {
@@ -336,29 +341,32 @@
   var BRAND = window.HAWKEYE_BRAND || { name: "Hawkeye", webTitle: "Hawkeye" };
   var I18N = {
     zh: {
-      "p-tag": "定价", "p-title": "明码实价 · 授权买断，服务按年",
-      "p-sub": "软件授权一次买断、永久使用，授权没有到期日；按年收的只有服务费（更新与工单），不续也照常运行。无月费套路、无隐藏费用、不靠停服逼单。数据全部留在你的机器上。",
+      "p-tag": "定价 · 档位与价目全部公开", "p-title": "授权买断，服务按年",
+      "p-sub": "软件授权一次买断、永久使用，授权没有到期日；按年收的只有服务费（更新与工单），不续也照常运行。没有月费与隐藏费用；更新订阅可选，不续不影响运行。数据全部留在你的机器上。",
       "demo-n": "💡 <b>先试点再决定：</b>30 天试点验证按项目受理——需先确认应用场景、点位规模与验收口径，签署试点确认单后签发；功能无限制，到期停止服务，转正后原地恢复，录像数据不受影响。",
       "ai-note": "AI 能力（人形/人脸识别 + 白名单/名单告警）全档位统一提供，不按档位分级收费——默认内置无许可风险的开源模型（YOLOX / YuNet / SFace，Apache-2.0/MIT，免费商用、开箱即用）；如选配第三方预训练模型（如 insightface / YOLOv8），其许可由用户自行确认。支持接入自带 ONNX 模型（自训/买断/开源均可，不限导出框架与版本，类别可映射到人形/车辆/宠物参与事件判定），全档位免费、不改代码不重新编译，权重许可由客户自行确认。（AI 仅 Linux 交付；模型缺失自动降级为纯运动检测）",
       "bound-note": "📌 <b>所有价格均为软件授权与人力服务费用：</b>不含任何硬件设备（服务器/硬盘/摄像头默认自备），不含源码——交付物为可运行软件 + 授权文件 + 文档。需要整机也可以买<b>认证套包</b>：由硬件合作方按同一份规格供货、出厂预装好并写好授权，硬件价由他们定、他们开票质保，我们不碰硬件差价。",
       "client-note": "📱 <b>全部档位均含全平台客户端：</b>监控端（Android App + 浏览器网页，桌面直接打开）+ 采集端 App（手机 / 平板变摄像头）+ Web 控制台，中英双语、亮暗主题，随版本持续更新。",
       "p1-k": "个人版 · Personal", "p1-u": "买断 · 永久使用", "p1-d": "≤16 路通道 · ≤2 节点 · 家庭与进阶玩家",
       "p1-a": "本地录像 + 事件 + 移动侦测", "p1-b": "WebRTC 低延迟直播（手机/PC）", "p1-c": "含 1 年更新 + 工单支持（48h 响应）",
-      "p2-k": "个人无忧版 · Personal Care", "p2-u": "/ 年 · 限量发售", "p2-d": "不想自己动手的用户 · 需搭配个人版",
+      "p2-k": "个人支持包 · Personal Support", "p2-u": "/ 年 · 限量发售", "p2-d": "不想自己动手的用户 · 需搭配个人版",
       "p2-a": "每年 3 次远程协助（部署/排障）", "p2-b": "大版本升级代操作", "p2-c": "优先工单，24 小时内响应",
       "p3-k": "企业基础 · Business", "p3-u": "买断 · 永久使用", "p3-d": "≤64 路通道 · ≤4 节点 · 商用授权 · 含 1 年服务",
       "p3-a": "首年全部更新 + 工单支持", "p3-b": "多角色权限 + 边缘采集/中心汇聚", "p3-c": "年度服务 ¥2,000/年（可选续，不续不停机）",
-      "sv-tag": "附加服务", "sv-title": "附加服务与年度服务 · 明码完整价目", "sv-sub": "以下为完整价目，无任何隐藏费用；均为人工签发，付款后 24h 内交付。",
+      "sv-tag": "附加服务", "sv-title": "附加服务与年度服务 · 完整价目", "sv-sub": "以下为完整价目，无任何隐藏费用；均为人工签发，付款后 24h 内交付。",
       "sv-h1": "项目", "sv-h2": "价格", "sv-h3": "说明",
       "sv0-n": "企业年度服务（授权价 20%）", "sv0-p": "¥2,000 / ¥6,000 每年", "sv0-d": "企业基础 / 企业标准；含后续更新 + 工单 + 升级指导。不续不影响已购软件运行；多年预付 3 年 9 折、5 年 85 折；老客户续费 9 折、连满 2 年后终身 85 折（均只作用于服务费）",
       "sv1-n": "更新订阅（个人版可选续）", "sv1-p": "¥99/年", "sv1-d": "继续获得全部更新 + 工单支持；不续无惩罚，当前版本永久可用",
       "sv2-n": "优先支持（企业加购）", "sv2-p": "¥9,000/年", "sv2-d": "工作日电话直达、2 小时响应、季度健康巡检",
-      "sv3-n": "部署实施服务", "sv3-p": "¥3,000/人天 起", "sv3-d": "面向企业与渠道套包（容量规划/批量接入/验收）；个人线一律远程，走无忧服务包",
+      "sv3-n": "部署实施服务", "sv3-p": "¥3,000/人天 起", "sv3-d": "面向企业与渠道套包（容量规划/批量接入/验收）；个人线一律远程，走支持服务包",
       "sv4-n": "授权换绑（换机/重装）", "sv4-p": "每 12 个月 3 次免费", "sv4-d": "重新签发授权文件；自首次签发日起每 12 个月为一个周期，周期内 3 次免费；硬件自然故障更换同样免费",
       "sv5-n": "年度巡检（单独购买）", "sv5-p": "¥3,000/次", "sv5-d": "存储、节点、版本、录像完整性全量体检 + 报告",
       "sv6-n": "运维培训", "sv6-p": "¥3,000/场", "sv6-d": "面向客户 IT 人员（2–3 小时，远程）",
       "sv7-n": "定制开发", "sv7-p": "¥30,000 起", "sv7-d": "功能定制/第三方对接；交付可运行版本（不含源码）；低于 10 人天的需求引导至标准档位",
     "sv8-n": "自带模型代适配", "sv8-p": "¥2,000 / 模型", "sv8-d": "你提供 ONNX 权重，我方改写解码与类别映射并跑通，出验收结论（约 1 人天，含 30 天问题响应）；自己按文档填 YAML 跑通则不收此项",
+    "sv9-n": "设备适配 · 标准", "sv9-p": "¥3,299 / 型号", "sv9-d": "把一个机型纳入已验证清单：相机与编码器探测、推流与端上录像联调、回归与报告，含 30 天问题响应；清单内型号不收费。不改产品代码——要改代码属定制开发",
+    "sv10-n": "设备适配 · 深度", "sv10-p": "¥9,999 / 型号", "sv10-d": "服务端平台或跨端组合：ARM64 板卡、发行版与内核、GPU / VPU 编码后端、USB 采集卡与视频源兼容；含 3 人日联调与回归",
+    "sv11-n": "设备适配 · 批次", "sv11-p": "¥1,999 / 型号", "sv11-d": "同一客户一次下单 5 个型号及以上，复用同一份配置模板；该型号后续其他客户不再重复收费",
       "ext-t": "企业标准 / 企业旗舰 · 规模与总持有",
       "ext-b": "企业标准 ¥29,999 买断（≤256 路 / ≤16 节点，中型园区与连锁）+ 年度服务 ¥6,000/年；企业旗舰（大型多节点集群）¥69,999 起，服务面议。以企业基础为例的总持有：3 年 ¥15,999、5 年 ¥19,999、10 年 ¥29,999——自托管成本不随年限上升，第 3–5 年后才真正体现优势，我们把这条曲线如实摆在这里。所有授权一次签发永久有效，授权数据写在程序文件里，不需要联网激活、不依赖授权服务器。",
       "b2b-t": "渠道与 OEM 合作",
@@ -376,39 +384,39 @@
       "c-a1": "¥0.62–0.87 万", "c-b1": "¥0.96 万", "c-c1": "¥1.80 万", "c-v1": "自建省 10%~36%",
       "c-a2": "¥3.32–3.52 万", "c-b2": "¥3.84 万", "c-c2": "¥7.20 万", "c-v2": "省 8%~14%，几乎打平",
       "c-a3": "¥9.4–13.4 万", "c-b3": "¥6.0 万", "c-c3": "¥11.25 万", "c-v3": "纯录像云更省；含 AI 打平；5 年起自建更省",
-      "c-n1h": "我们不硬吹“一定更便宜”。", "c-n1b": "小规模、短留存、只要录像，云通常更省——4K 点位多时硬件一次投入大，纯存储口径云确实更低。",
-      "c-n2h": "含 AI 就基本打平，而且越用越偏我们。", "c-n2b": "云侧 AI 按次计费（0.002 元/次，免费额度 10 次/天，事件越多越贵）；我们本地推理不限次，接入自有模型也不加钱。",
+      "c-n1h": "不做“一定更便宜”的笼统承诺。", "c-n1b": "小规模、短留存、只要录像，云通常更省——4K 点位多时硬件一次投入大，纯存储口径云确实更低。",
+      "c-n2h": "含 AI 后基本打平，使用年限越长越倾向自建。", "c-n2b": "云侧 AI 按次计费（0.002 元/次，免费额度 10 次/天，事件越多越贵）；我们本地推理不限次，接入自有模型也不加钱。",
       "c-n3h": "时间越长、留存越久、越要数据不出内网，自建越划算。", "c-n3b": "第五年起云订阅还在付，自建只剩电费；授权一次买断、不续服务也照常运行。",
       "t-foot": "注：云方案含网络存储与多端查看等托管能力；Hawkeye 是自托管软件，需要你有一台机器（Linux / NAS Docker）。硬件与电费为区间估算，按现场核算可替换。",
       "f-tag": "激活", "f-title": "激活流程 · 四步，全部离线",
       "f-sub": "无需联网激活服务器：授权绑定本机、离线写入二进制，交付即可运行。",
-      "s1-t": "付款下单", "s1-b": "选择档位，转账付款（明码实价，无平台抽成；收款方式联系获取，转账备注档位即可）。",
+      "s1-t": "付款下单", "s1-b": "选择档位，转账付款（不经平台，无抽成；收款方式联系获取，转账备注档位即可）。",
       "s2-t": "生成申请文件", "s2-b": "在安装机上运行 hawkeye-activate request，把生成的 activation.req 发给我们。",
       "s3-t": "签发并写入授权", "s3-b": "我们根据申请文件离线签发，并把授权写入二进制尾部，无需重编译（付款后 24h 内）。",
       "s4-t": "交付运行", "s4-b": "交付已授权二进制，解压运行即可，无需任何授权配置。",
       "q-tag": "FAQ", "q-title": "常见问题",
       "g-tag": "Community", "g-title": "加入技术交流群",
-      "g-sub": "QQ 群 257924005：版本更新、已知问题、补丁公告与技术互助都在群里发布。免费交流互助，深度支持按明码服务收费。",
-      "q1-t": "是订阅制吗？以后会不会涨价/扣费？", "q1-b": "不是订阅制。软件授权是买断的：个人版 ¥399、企业版 ¥9,999 起，一次付清、永久使用，授权没有到期日。按年收的只有服务费（个人 ¥99/年 可选；企业为授权价 20%，即 ¥2,000 或 ¥6,000 起），完全自愿——不续服务软件照常运行，只是不再获得新版本与工单支持。价格明码公示，只赚明钱。",
+      "g-sub": "QQ 群 257924005：版本更新、已知问题、补丁公告与技术互助都在群里发布。免费交流互助，深度支持按公开价目收费。",
+      "q1-t": "是订阅制吗？以后会不会涨价/扣费？", "q1-b": "不是订阅制。软件授权是买断的：个人版 ¥399、企业版 ¥9,999 起，一次付清、永久使用，授权没有到期日。按年收的只有服务费（个人 ¥99/年 可选；企业为授权价 20%，即 ¥2,000 或 ¥6,000 起），完全自愿——不续服务软件照常运行，只是不再获得新版本与工单支持。价格全部公开。",
       "q2-t": "以后路数不够了怎么办？", "q2-b": "个人版支持 ≤16 路 / ≤2 节点；超出即为企业场景，升级企业基础（≤64 路 / ≤4 节点）。原授权按已使用年限折抵：第 1 年内抵 70%、第 2 年抵 50%、第 3 年抵 30%、满 3 年不再折抵（个人版 ¥399 第 1 年内可抵 ¥279）。数据与配置不受影响。",
       "q2u-t": "企业套餐中途升级怎么算？", "q2u-b": "按已使用年限折抵原授权价，补差 = 目标档位授权价 − 原授权价 × 折抵比例（第 1 年内 70%、第 2 年 50%、第 3 年 30%、满 3 年 0%）。年度服务费自升级日起按目标档标准计，原档已付服务费按剩余月数折算抵扣。不支持降级，也不提供“加油包”式按路加购——路数超限只能升档。数据与配置不受影响。",
-      "q2s-t": "买了部署实施服务，服务期从什么时候算？", "q2s-b": "先发施工期临时授权供进场调试，验收签字后免费换签正式授权，1 年服务期从验收日起算，施工期不占用服务期；该换签不计入每 12 个月 3 次免费换绑额度。授权本身永久有效，与服务期起算日无关。硬件与现场条件由客户或硬件 / 施工方准备，我们不做硬件级施工，条件就绪后才进场。详见《Hawkeye 部署验收标准》。",
+      "q2s-t": "买了部署实施服务，服务期从什么时候算？", "q2s-b": "先发施工期试点授权供进场调试，验收签字后免费换签正式授权，1 年服务期从验收日起算，施工期不占用服务期；该换签不计入每 12 个月 3 次免费换绑额度。授权本身永久有效，与服务期起算日无关。硬件与现场条件由客户或硬件 / 施工方准备，不提供硬件级施工，条件就绪后才进场。详见《Hawkeye 部署验收标准》。",
       "q3-t": "换机器/换硬盘，授权会失效吗？", "q3-b": "授权绑定安装时的本机环境。换机、重装后重新生成申请文件发回即可重签，<b>每年 3 次内免费</b>；设备自然故障更换同样免费。数据不受影响，重签后恢复使用。",
       "q4-t": "录像和 AI 数据存在哪里？", "q4-b": "全部本地。录像为开放 MP4 分段、事件与索引存 SQLite，你拥有全部数据，随时可导出。",
-      "q5-t": "有技术支持吗？", "q5-b": "文档 + 工单支持随授权附赠（个人版 48 小时内响应）。不想自己动手可加购个人无忧版（¥699/年，限量发售，含远程协助与升级代操作）；企业可加购优先支持（¥9,000/年，工作日 2 小时响应）。",
+      "q5-t": "有技术支持吗？", "q5-b": "文档 + 工单支持随授权附赠（个人版 48 小时内响应）。不想自己动手可加购个人支持包（¥699/年，限量发售，含远程协助与升级代操作）；企业可加购优先支持（¥9,000/年，工作日 2 小时响应）。",
       "q6-t": "我是渠道/硬件商，合作怎么谈？", "q6-b": "欢迎 NAS/硬盘/整机渠道商、集成商洽谈转介绍与分销合作（佣金与返点规则透明，项目报备锁价）；OEM 贴牌一事一议。邮件 445052471@qq.com 或微信 445052471 联系。",
-      "foot": "Hawkeye · 轻量视频监控 · 明码实价，数据自有"
+      "foot": "Hawkeye · 轻量视频监控 · 价格公开，数据自有"
     },
     en: {
-      "p-tag": "Pricing", "p-title": "Transparent pricing: perpetual license, annual service",
-      "p-sub": "The software license is bought once and never expires. Only the service fee is annual (updates and tickets) — stop paying it and the system keeps running. No hidden fees, no forced renewal blackmail. All data stays on your machine.",
+      "p-tag": "Pricing · all tiers and rates listed", "p-title": "License buyout, annual service",
+      "p-sub": "The software license is bought once and never expires. Only the service fee is annual (updates and tickets) — stop paying it and the system keeps running. No hidden fees; the update subscription is optional and the system keeps running without it. All data stays on your machine.",
       "demo-n": "💡 <b>Pilot first:</b> a 30-day pilot is reviewed per project (scope, site count and acceptance criteria confirmed, pilot confirmation signed). No feature limits; service stops at expiry and restores in place after purchase, recordings untouched.",
       "ai-note": "AI (person/face recognition + allowlist/watchlist alerts) is included in all editions at no tier difference — risk-free open-source models ship by default (YOLOX / YuNet / SFace, Apache-2.0 / MIT, free for commercial use, ready out of the box); optional third-party pretrained models (e.g. insightface / YOLOv8) require users to confirm their own licensing. Bring your own ONNX models (self-trained, purchased or open-source, any export version) at no extra cost — classes can map to person/vehicle/animal and feed the event pipeline, no code change or rebuild; weights licensing stays with the customer (AI is Linux-delivery only; falls back to motion-only detection when models are missing).",
       "bound-note": "📌 <b>All prices cover software licensing and human services only:</b> no hardware included (server/drives/cameras are user-provided by default) and no source code — deliverables are the running software + license file + documentation. If you want the whole box, a <b>certified kit</b> from a hardware partner is also available: same spec, pre-installed with the software and the license already written in; they price it, invoice it and warrant it, and we take no hardware margin.",
       "client-note": "📱 <b>All editions include the full multi-platform clients:</b> monitoring (Android app + any desktop browser) + capture app (turn phones/tablets into cameras) + web console — bilingual (zh/en), light/dark themes, updated with every release.",
       "p1-k": "Personal", "p1-u": "one-time · use forever", "p1-d": "Up to 16 channels · 2 nodes · home & power users",
       "p1-a": "Local recording + events + motion detection", "p1-b": "WebRTC low-latency live (mobile/PC)", "p1-c": "1 year of updates + ticket support (48h response) included",
-      "p2-k": "Personal Care", "p2-u": "/ year · limited slots", "p2-d": "For hands-off users · requires Personal edition",
+      "p2-k": "Personal Support", "p2-u": "/ year · limited slots", "p2-d": "For hands-off users · requires Personal edition",
       "p2-a": "3 remote-assist sessions per year (setup/troubleshooting)", "p2-b": "Major-version upgrades done for you", "p2-c": "Priority tickets, 24h response",
       "p3-k": "Business · Starter", "p3-u": "one-time · use forever", "p3-d": "Up to 64 channels · 4 nodes · commercial use · 1 year of service included",
       "p3-a": "All updates + ticket support in year one", "p3-b": "Multi-role access + edge capture/aggregation", "p3-c": "Annual service ¥2,000/year (optional; system keeps running if you stop)",
@@ -417,12 +425,15 @@
       "sv0-n": "Business annual service (20% of license)", "sv0-p": "¥2,000 / ¥6,000 per year", "sv0-d": "Business Starter / Standard; ongoing updates + tickets + upgrade guidance. Letting it lapse does not stop the software you bought; prepay 3 years for 10% off, 5 years for 15% off; returning customers keep 10% off on renewals and lock 15% off for life after two consecutive renewals (service fee only)",
       "sv1-n": "Update subscription (optional, Personal)", "sv1-p": "¥99/year", "sv1-d": "Keep getting all updates + ticket support; no penalty if you stop — the version you have keeps working forever",
       "sv2-n": "Priority support (business add-on)", "sv2-p": "¥9,000/year", "sv2-d": "Direct phone line on weekdays, 2-hour response, quarterly health checks",
-      "sv3-n": "Deployment & implementation", "sv3-p": "from ¥3,000/day", "sv3-d": "For business lines and channel bundles (capacity planning / batch onboarding / acceptance); personal deployments are remote only, via Personal Care",
+      "sv3-n": "Deployment & implementation", "sv3-p": "from ¥3,000/day", "sv3-d": "For business lines and channel bundles (capacity planning / batch onboarding / acceptance); personal deployments are remote only, via Personal Support",
       "sv4-n": "License re-issue (new machine/reinstall)", "sv4-p": "3 free per 12 months", "sv4-d": "We re-sign the license file; cycles run 12 months from the first issue date with 3 free re-issues per cycle; natural hardware failure replacement is free too",
       "sv5-n": "Annual health check (standalone)", "sv5-p": "¥3,000/visit", "sv5-d": "Full inspection of storage, nodes, versions and recording integrity + report",
       "sv6-n": "Ops training", "sv6-p": "¥3,000/session", "sv6-d": "For customer IT staff (2–3 hours, remote)",
       "sv7-n": "Custom development", "sv7-p": "from ¥30,000", "sv7-d": "Feature customization / third-party integration; delivers a running build (no source code); requests under 10 person-days are guided to standard editions",
     "sv8-n": "Bring-your-own model adaptation", "sv8-p": "¥2,000/model", "sv8-d": "You supply the ONNX weights; we rewire the decode and class mapping, get it running and hand over an acceptance note (about one person-day, with 30 days of issue response). Nothing is charged if you follow the docs, fill in the YAML yourself and it runs.",
+    "sv9-n": "Device adaptation · Standard", "sv9-p": "¥3,299/model", "sv9-d": "Adds one device model to the verified list: camera and encoder probing, streaming and on-device recording bring-up, regression and a report, with 30 days of issue response. Models already on the list are not charged. No product code is changed — if code must change, that is custom development.",
+    "sv10-n": "Device adaptation · Deep", "sv10-p": "¥9,999/model", "sv10-d": "Server platform or cross-end combination: ARM64 boards, distribution and kernel, GPU / VPU encoder backends, USB capture cards and video-source compatibility; includes three person-days of bring-up and regression.",
+    "sv11-n": "Device adaptation · Batch", "sv11-p": "¥1,999/model", "sv11-d": "Five or more models in a single order, reusing one configuration template; later customers of that model are not charged again.",
       "ext-t": "Business Standard / Flagship · scale and total cost",
       "ext-b": "Business Standard ¥29,999 perpetual (up to 256 channels / 16 nodes, mid-size sites and chains) + ¥6,000/year annual service; Business Flagship (large multi-node clusters) from ¥69,999, service quoted on demand. Total cost of ownership for Business Starter: ¥15,999 over 3 years, ¥19,999 over 5 years, ¥29,999 over 10 years — self-hosted costs do not grow with time, so the advantage shows up from year 3–5 onward, and we put that curve here as it is. Every license is issued once and stays perpetual, embedded in the program binary — no online activation, no licence server.",
       "b2b-t": "Channel & OEM partnership",
@@ -440,13 +451,13 @@
       "c-a1": "¥6.2k–8.7k", "c-b1": "¥9.6k", "c-c1": "¥18.0k", "c-v1": "Self-hosted saves 10–36%",
       "c-a2": "¥33.2k–35.2k", "c-b2": "¥38.4k", "c-c2": "¥72.0k", "c-v2": "Saves 8–14%, close to break-even",
       "c-a3": "¥94k–134k", "c-b3": "¥60k", "c-c3": "¥112.5k", "c-v3": "Cloud storage wins; break-even with AI; self-hosted wins from year 5",
-      "c-n1h": "We are not going to claim we are always cheaper.", "c-n1b": " Small sites with short retention that only need recording are usually cheaper on the cloud — with many 4K cameras the hardware bill is real, and storage-only cloud pricing is genuinely lower.",
-      "c-n2h": "Add AI and it roughly breaks even, and the longer you run the more it tilts to us.", "c-n2b": " Cloud AI bills per call (¥0.002 each, 10 free per day — the more events, the higher the bill); our inference is local and unlimited, and plugging in your own model costs nothing extra.",
+      "c-n1h": "No blanket claim that it is always cheaper.", "c-n1b": " Small sites with short retention that only need recording are usually cheaper on the cloud — with many 4K cameras the hardware bill is real, and storage-only cloud pricing is genuinely lower.",
+      "c-n2h": "Add AI and the two roughly break even; the longer you run it, the more the numbers favour self-hosting.", "c-n2b": " Cloud AI bills per call (¥0.002 each, 10 free per day — the more events, the higher the bill); our inference is local and unlimited, and plugging in your own model costs nothing extra.",
       "c-n3h": "The longer you run it, the longer the retention, the stronger the reason to keep data in your own network.", "c-n3b": " From year five the cloud keeps charging while self-hosting only pays electricity; the license is bought once and keeps working without renewals.",
       "t-foot": "Note: cloud plans include hosted storage and multi-device viewing; Hawkeye is self-hosted software and needs a machine of yours (Linux / NAS Docker). Hardware and power are estimated ranges — replace them with your own quote.",
       "f-tag": "Activation", "f-title": "Four offline steps",
       "f-sub": "No activation server needed: the license is bound to this machine, written into the binary offline — ready to run on delivery.",
-      "s1-t": "Pay & order", "s1-b": "Pick a tier and transfer payment (transparent, no platform cut; payment method on request — note the tier for reconciliation).",
+      "s1-t": "Pay & order", "s1-b": "Pick a tier and transfer payment (direct, no platform cut; payment method on request — note the tier for reconciliation).",
       "s2-t": "Generate request file", "s2-b": "Run hawkeye-activate request on the target machine and send us the generated activation.req file.",
       "s3-t": "License signed & embedded", "s3-b": "We sign from the request file and embed the license into the binary — no recompilation (within 24h of payment).",
       "s4-t": "Delivered & running", "s4-b": "Receive the licensed binary and run it — no license configuration required.",
@@ -456,12 +467,12 @@
       "q1-t": "Is it a subscription? Will prices go up?", "q1-b": "No. The software license is perpetual: Personal ¥399, Business from ¥9,999, paid once and usable forever — the license has no expiry date. Only the service fee is annual (Personal ¥99/year optional; Business 20% of the license, i.e. from ¥2,000 or ¥6,000), and it is entirely optional — skip it and the software keeps running, you just stop receiving new versions and ticket support. Prices are public — transparent money only.",
       "q2-t": "What if I need more channels later?", "q2-b": "Personal covers up to 16 channels / 2 nodes. Beyond that is business territory — upgrade to Business Starter (up to 64 channels / 4 nodes). Your existing license is credited by age: 70% within year 1, 50% in year 2, 30% in year 3, nothing after 3 years (Personal ¥399 is credited ¥279 within year 1). Data and config stay untouched.",
       "q2u-t": "Can I upgrade my business tier mid-term?", "q2u-b": "Your existing license is credited by age, so the difference = target tier license price − current license price × credit ratio (70% within year 1, 50% in year 2, 30% in year 3, 0% after 3 years). The annual service fee switches to the target tier from the upgrade date, with any prepaid service prorated by remaining months. Downgrades and per-channel add-on packs are not offered — going over your channel limit means moving up a tier. Data and configuration stay untouched.",
-      "q2s-t": "When does the service term start if I add deployment service?", "q2s-b": "We first issue a temporary license covering the setup period. After acceptance sign-off, we reissue the full license at no charge and the one-year service term starts from acceptance — setup time does not eat into it. That reissue does not count toward the 3 free rebinds per year. The license itself is perpetual and unrelated to the service start date. Hardware and site conditions are prepared by you or your hardware/vendor partner; we do not perform hardware-level work and begin only after conditions are confirmed. See the Hawkeye Deployment Acceptance Standard.",
+      "q2s-t": "When does the service term start if I add deployment service?", "q2s-b": "We first issue a setup-period pilot license. After acceptance sign-off, we reissue the full license at no charge and the one-year service term starts from acceptance — setup time does not eat into it. That reissue does not count toward the 3 free rebinds per year. The license itself is perpetual and unrelated to the service start date. Hardware and site conditions are prepared by you or your hardware/vendor partner; we do not perform hardware-level work and begin only after conditions are confirmed. See the Hawkeye Deployment Acceptance Standard.",
       "q3-t": "Does the license break on new hardware?", "q3-b": "The license is bound to the machine environment at installation. After a machine change or reinstall, generate a new request file and send it back for re-issue — <b>free up to 3 times a year</b>; natural device failure replacement is free too. Your data is untouched and access resumes after re-issue.",
       "q4-t": "Where do recordings and AI data live?", "q4-b": "All local. Recordings are open MP4 segments, events and indexes in SQLite. You own everything and can export anytime.",
-      "q5-t": "Is there technical support?", "q5-b": "Docs + ticket support are included (Personal: 48h response). Hands-off users can add Personal Care (¥699/year, limited slots, includes remote assist and done-for-you upgrades); businesses can add Priority Support (¥9,000/year, 2-hour response on weekdays).",
+      "q5-t": "Is there technical support?", "q5-b": "Docs + ticket support are included (Personal: 48h response). Hands-off users can add Personal Support (¥699/year, limited slots, includes remote assist and done-for-you upgrades); businesses can add Priority Support (¥9,000/year, 2-hour response on weekdays).",
       "q6-t": "I'm a reseller / hardware vendor. How do we partner?", "q6-b": "We welcome NAS/drive/appliance resellers and integrators for referral and distribution programs (transparent commission and rebates, deal registration with price protection); OEM/white-label is quoted case by case. Email 445052471@qq.com or WeChat 445052471.",
-      "foot": "Hawkeye · Lightweight video surveillance · Transparent pricing, your data stays yours"
+      "foot": "Hawkeye · Lightweight video surveillance · Published pricing, your data stays yours"
     }
   };
 
@@ -492,8 +503,8 @@
     var dict = I18N[lang] || I18N.zh;
     document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
     document.title = lang === "en"
-        ? BRAND.name + " Pricing · One-time, transparent"
-        : BRAND.name + " 定价 · 明码实价";
+        ? BRAND.name + " Pricing · License buyout and annual service"
+        : BRAND.name + " 定价 · 授权买断与年度服务";
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
       // 含 <b> 的条目走 innerHTML（字典是我们自己写的静态文案，不含用户输入）；
@@ -529,6 +540,6 @@
   });
 })();
 </script>
-<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.7 · 2026-12-24 21:47</span></div><!--HKY-VER-END-->
+<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.8 · 2026-12-25 12:27</span></div><!--HKY-VER-END-->
 </body>
 </html>

@@ -12,6 +12,8 @@ blockquote { margin: 8pt 0; padding: 7pt 10pt; background: #faf4ea; border-left:
              color: #5a4a33; font-size: 9.5pt; border-radius: 3pt; }
 blockquote p { margin: 2pt 0; }
 table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside: auto; }
+/* 小表（≤6 行）整表不拆页：跨页只剩一行的断表最难读，宁可整体推到下一页 */
+table.keep { page-break-inside: avoid; }
 th, td { border: 0.7pt solid #d8d2c4; padding: 5pt 7pt; text-align: left; vertical-align: top; }
 th { background: #f7f0e0; font-weight: 700; white-space: nowrap; }
 tr { page-break-inside: avoid; }
@@ -43,8 +45,8 @@ figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: cent
 <meta name="twitter:title" content="Hawkeye · 部署验收标准">
 <meta name="twitter:description" content="Hawkeye 部署验收标准：逐条可勾选的验收清单，签收前对照一遍，避免「装完了但不算完」。">
 <meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
-</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署验收标准_v1.8_2026-12-17.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 部署验收标准</h1>
-<blockquote><p><strong>对外发布版</strong> · v1.8 · 2026-12-17 本目录（<code>docs/public/</code>）为唯一对外发布文档来源。 适用：购买部署实施服务，或由多方联合实施的客户。软件授权与价格见《产品与服务定价》，硬件条件见《部署硬件要求》。</p></blockquote>
+</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署验收标准_v1.10_2026-12-25.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 部署验收标准</h1>
+<blockquote><p><strong>对外发布版</strong> · v1.10 · 2026-12-25 本目录（<code>docs/public/</code>）为唯一对外发布文档来源。 适用：购买部署实施服务，或由多方联合实施的客户。软件授权与价格见《产品与服务定价》，硬件条件见《部署硬件要求》。</p></blockquote>
 <hr>
 <h3>一、三条原则</h3>
 <ol><li><strong>谁的地盘谁负责</strong>：客户 / 硬件方负责硬件与现场条件，我们负责软件配置、调试与软件侧验收指标；联合实施时施工方负责其安装部分。</li><li><strong>谁的原因谁买单</strong>：因一方原因产生的等待、返工、延期，由该方承担自身增加成本，不转嫁他方。</li><li><strong>客户不被踢皮球</strong>：多方实施时必须指定唯一对接人，验收单由多方签字或授权一方代签。</li></ol>
@@ -74,24 +76,29 @@ figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: cent
 <p><strong>验收单</strong>：双方签署《部署验收单》（模板见第六节），载明接入路数、容量核算、远程形态、抽检结果、遗留项与处理时限。签字日 = 完工日。</p>
 <p><strong>质保期</strong>：软件侧交付缺陷（配置错误、与验收指标不符）在验收签字日起 <strong>30 天内</strong>免费返工；这是实施服务的质量担保，与服务期相互独立。硬件级故障、运营商与摄像头问题不在软件侧质保范围。支持期按所购服务执行，详见《售后支持说明》第四节。</p>
 <p><strong>视同通过</strong>：客户无正当理由拒签时，我们以书面形式通知并列明已达成的指标，5 个工作日内无书面异议的，视同验收通过。此条款以指标提前书面列明、客户已收到通知为前提。</p>
+<h4>设备适配的验收口径（单独签服务时适用，不混入部署验收）</h4>
+<p>设备适配是独立服务，不在本单完工判定内，单独出一份《设备适配报告》验收。指标四条，全部达成才算通过：</p>
+<ol><li><strong>连续 30 分钟推流无中断</strong>（采集端保持前台，服务端在线率可查）。</li><li><strong>端上分段可播</strong>：至少 1 段被服务端索引，按所选存储归属（center_copy / proxy）能播放完整时长。</li><li><strong>断网 60 秒自愈</strong>：断网点恢复后 60 秒内重新出流，无需人工重启。</li><li><strong>无持续降频掉帧</strong>：适配期内未出现因热降频导致的持续帧率下滑（偶发单次不计）。</li></ol>
+<p>报告须写明：机型与系统版本、CPU/编码器、实测分辨率与码率、建议码率与可存天数折算、已知缺陷与规避方式、结论（通过 / 有条件通过 / 不具备条件）。结论为不具备条件的，按《售后支持说明》第五节退 50%。</p>
+<p>不属适配验收范围：厂商锁死前台服务或自启动、无硬件 H.264/H.265 编码、非官方固件或破解机——这三类在受理前即拒接，不进入验收。</p>
 <hr>
 <h3>五、多方联合实施</h3>
-<table><thead><tr><th>形态</th><th>我们的责任</th><th>客户 / 硬件方的责任</th><th>施工方的责任</th></tr></thead><tbody><tr><td>我们单独实施</td><td>软件配置、调试、软件侧验收指标</td><td>硬件就绪与现场条件</td><td>不适用</td></tr><tr><td>硬件 / 施工方主导</td><td>软件配置与调试，对软件侧指标负责</td><td>硬件与安装合格</td><td>布线、上架、网络与硬件安装合格</td></tr><tr><td>联合实施</td><td>同上，按责任矩阵</td><td>同上</td><td>同上，多方共同对客户交付</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>形态</th><th>我们的责任</th><th>客户 / 硬件方的责任</th><th>施工方的责任</th></tr></thead><tbody><tr><td>我们单独实施</td><td>软件配置、调试、软件侧验收指标</td><td>硬件就绪与现场条件</td><td>不适用</td></tr><tr><td>硬件 / 施工方主导</td><td>软件配置与调试，对软件侧指标负责</td><td>硬件与安装合格</td><td>布线、上架、网络与硬件安装合格</td></tr><tr><td>联合实施</td><td>同上，按责任矩阵</td><td>同上</td><td>同上，多方共同对客户交付</td></tr></tbody></table>
 <ul><li><strong>唯一对接人</strong>：客户指定一名对接人，各方不得绕过对接人直接向客户主张验收或变更。</li><li><strong>验收签字</strong>：联合实施时验收单由客户与参与各方签字；客户可书面授权其中一方代签，授权范围须写明。</li><li><strong>付款</strong>：各方按各自合同直接向客户收取费用，不互相代收；渠道捆绑套包按《产品与服务定价》渠道条款执行。</li><li><strong>延期</strong>：任一方原因导致的延期由该方承担自身成本，不向其他方转嫁；客户侧原因导致的等待按第三节处理。</li></ul>
 <hr>
 <h3>六、部署验收单模板（可复制填写）</h3>
 <table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>客户名称</td><td></td></tr><tr><td>项目名称 / 合同编号</td><td></td></tr><tr><td>实施形态</td><td>单独 / 硬件方主导 / 联合实施</td></tr><tr><td>参与方</td><td></td></tr><tr><td>进场条件确认日期</td><td></td></tr><tr><td>接入路数（折算标准路）</td><td></td></tr><tr><td>存储容量与保留天数</td><td></td></tr><tr><td>远程访问形态</td><td></td></tr><tr><td>抽检结果（3 路 / 近 7 天）</td><td></td></tr><tr><td>手机告警验收（机型 / 通知与后台权限 / 桌面弹通知 / 锁屏可见性实测）</td><td></td></tr><tr><td>试运行起止</td><td></td></tr><tr><td>遗留项与处理时限</td><td></td></tr><tr><td>验收结论</td><td>□ 通过 □ 有条件通过 □ 不通过</td></tr><tr><td>客户签字 / 日期</td><td></td></tr><tr><td>我方签字 / 日期</td><td></td></tr><tr><td>其他参与方签字 / 日期</td><td></td></tr></tbody></table>
 <hr>
 <h3>七、异常与责任划分</h3>
-<table><thead><tr><th>情形</th><th>处理</th></tr></thead><tbody><tr><td>我方配置问题</td><td>免费修复，不计客户人天</td></tr><tr><td>客户环境 / 网络问题</td><td>我们协助定位，另行计费；不计入软件侧验收失败</td></tr><tr><td>硬件不达标</td><td>不属于软件侧验收范围，由客户 / 硬件方整改；我们不核验、不担保客户硬件合格</td></tr><tr><td>客户施工后自行变更硬件</td><td>改用 SMR 盘、缩减容量、拆除 RAID 或变更网络 / 码率导致的录像掉速、保留天数缩短或数据丢失，由客户自行承担；我方可协助定位，另计人天</td></tr><tr><td>客观因素</td><td>等待期双方不计费，互不追责</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>情形</th><th>处理</th></tr></thead><tbody><tr><td>我方配置问题</td><td>免费修复，不计客户人天</td></tr><tr><td>客户环境 / 网络问题</td><td>我们协助定位，另行计费；不计入软件侧验收失败</td></tr><tr><td>硬件不达标</td><td>不属于软件侧验收范围，由客户 / 硬件方整改；我们不核验、不担保客户硬件合格</td></tr><tr><td>客户施工后自行变更硬件</td><td>改用 SMR 盘、缩减容量、拆除 RAID 或变更网络 / 码率导致的录像掉速、保留天数缩短或数据丢失，由客户自行承担；我方可协助定位，另计人天</td></tr><tr><td>客观因素</td><td>等待期双方不计费，互不追责</td></tr></tbody></table>
 <p><strong>遗留项</strong>：允许「有条件通过」，但须在验收单列明责任方与处理时限；未列明的遗留项不自动转为我们的免费工单。</p>
 <hr>
 <h3>八、服务期起算与换签</h3>
 <p><strong>授权买断、服务按年</strong>：授权自签发起永久有效，与验收日期无关；只有"1 年服务期"的起算点需要按验收日确定。</p>
 <p>购买部署实施服务的客户：</p>
-<ul><li>先签发<strong>临时授权</strong>（有效期覆盖施工期 + 30 天），供进场调试使用。</li><li>验收签字后<strong>免费换签</strong>正式授权（买断、无有效期），<strong>1 年服务期自验收签字日起算</strong>。</li><li>该换签为实施交付流程的一部分，<strong>不计入</strong>换绑额度（自授权首次签发日起每 12 个月为一个周期，周期内 3 次免费）。</li></ul>
+<ul><li>先签发<strong>施工期试点授权</strong>（有效期覆盖施工期 + 30 天），供进场调试使用。</li><li>验收签字后<strong>免费换签</strong>正式授权（买断、无有效期），<strong>1 年服务期自验收签字日起算</strong>。</li><li>该换签为实施交付流程的一部分，<strong>不计入</strong>换绑额度（自授权首次签发日起每 12 个月为一个周期，周期内 3 次免费）。</li></ul>
 <p>未购买部署实施服务的客户：1 年服务期自授权签发日起算。</p>
 <hr>
 <p>联系方式</p>
-<p>邮件 445052471@qq.com / 微信 445052471</p><div class='footer'>Hawkeye 部署验收标准 · 版本 v1.8 · 2026-12-17 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.7 · 2026-12-24 21:47</span></div><!--HKY-VER-END-->
+<p>邮件 445052471@qq.com / 微信 445052471</p><div class='footer'>Hawkeye 部署验收标准 · 版本 v1.10 · 2026-12-25 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.8 · 2026-12-25 12:27</span></div><!--HKY-VER-END-->
 </body></html>

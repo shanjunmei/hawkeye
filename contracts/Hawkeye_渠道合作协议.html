@@ -12,6 +12,8 @@ blockquote { margin: 8pt 0; padding: 7pt 10pt; background: #faf4ea; border-left:
              color: #5a4a33; font-size: 9.5pt; border-radius: 3pt; }
 blockquote p { margin: 2pt 0; }
 table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside: auto; }
+/* 小表（≤6 行）整表不拆页：跨页只剩一行的断表最难读，宁可整体推到下一页 */
+table.keep { page-break-inside: avoid; }
 th, td { border: 0.7pt solid #d8d2c4; padding: 5pt 7pt; text-align: left; vertical-align: top; }
 th { background: #f7f0e0; font-weight: 700; white-space: nowrap; }
 tr { page-break-inside: avoid; }
@@ -43,13 +45,13 @@ figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: cent
 <meta name="twitter:title" content="Hawkeye · 渠道合作协议">
 <meta name="twitter:description" content="渠道合作协议（合同模板）：在线预览与 PDF 下载，可直接打印签署前核对。">
 <meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
-</head><body><nav><div class="nav-inner"><a class="logo" href="../index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="Hawkeye_渠道合作协议_v1.3_2026-12-16.pdf">下载 PDF</a><a href="../index.html">首页</a><a href="../index.html#features">核心能力</a><a href="../promo/index.html">按需选型</a><a href="../pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="../index.html#phone">手机变摄像头</a><a href="../index.html#deploy">部署形态</a><a href="../index.html#security">安全与隐私</a><a href="../index.html#ops">可运维性</a><div class="sep"></div><a href="../documents.html">文档中心</a><a href="../contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="../contact.html">联系我们</a></div></div></nav><div class="paper"><h1>渠道合作协议</h1>
-<blockquote><p><strong>对外发布版</strong> · v1.3 · 2026-12-16 合同模板：签署前填写双方信息与空白时限（<code>____</code>），未填写的时限以双方书面补充协议为准；正式签署前建议法务审查。 本协议遵循责任对称、计价透明、双方救济对等原则。</p></blockquote>
+</head><body><nav><div class="nav-inner"><a class="logo" href="../index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="Hawkeye_渠道合作协议_v1.4_2026-12-25.pdf">下载 PDF</a><a href="../index.html">首页</a><a href="../index.html#features">核心能力</a><a href="../promo/index.html">按需选型</a><a href="../pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="../index.html#phone">手机变摄像头</a><a href="../index.html#deploy">部署形态</a><a href="../index.html#security">安全与隐私</a><a href="../index.html#ops">可运维性</a><div class="sep"></div><a href="../documents.html">文档中心</a><a href="../contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="../contact.html">联系我们</a></div></div></nav><div class="paper"><h1>渠道合作协议</h1>
+<blockquote><p><strong>对外发布版</strong> · v1.4 · 2026-12-25 合同模板：签署前填写双方信息与空白时限（<code>____</code>），未填写的时限以双方书面补充协议为准；正式签署前建议法务审查。 本协议遵循责任对称、计价透明、双方救济对等原则。</p></blockquote>
 <p>甲方（渠道方）：__________　统一社会信用代码：__________</p>
 <p>乙方（软件方）：Hawkeye　联系：445052471@qq.com / 微信 445052471</p>
 <hr>
 <h3>一、合作模式（勾选）</h3>
-<table><thead><tr><th>模式</th><th>结构</th></tr></thead><tbody><tr><td>□ 转介绍</td><td>甲方按零售价代售，乙方签发授权并提供部署支持；甲方赚硬件差价 + 软件销售额 <strong>15%</strong> 佣金</td></tr><tr><td>□ 分销</td><td>签分销协议，授权文件批量签发；拿货价 = 零售价 × <strong>60%</strong>（个人版授权）/ × <strong>70%</strong>（企业授权首单）；企业年度服务由乙方直收，详见第四节；年返点按累计进货额 3%–5%</td></tr><tr><td>□ 生态预装 / 上架</td><td>按激活结算分成，乙方净得不低于零售价 50%；适配排期一事一议</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>模式</th><th>结构</th></tr></thead><tbody><tr><td>□ 转介绍</td><td>甲方按零售价代售，乙方签发授权并提供部署支持；甲方赚硬件差价 + 软件销售额 <strong>15%</strong> 佣金</td></tr><tr><td>□ 分销</td><td>签分销协议，授权文件批量签发；拿货价 = 零售价 × <strong>60%</strong>（个人版授权）/ × <strong>70%</strong>（企业授权首单）；企业年度服务由乙方直收，详见第四节；年返点按累计进货额 3%–5%</td></tr><tr><td>□ 生态预装 / 上架</td><td>按激活结算分成，乙方净得不低于零售价 50%；适配排期一事一议</td></tr></tbody></table>
 <h3>二、报备与价格保护</h3>
 <ul><li>企业项目实行<strong>报备制</strong>：甲方报备后锁价 30 天，防渠道内卷。</li><li>价格调整时拿货价按约定折扣比例同步重算；甲方已进货未售出的授权文件不作追溯。</li><li>零售价与渠道价锚定公开价目，甲方不得私自降价击穿价格锚。</li></ul>
 <h3>三、双方权利义务</h3>
@@ -58,12 +60,12 @@ figcaption { margin-top: 4pt; color: #6B675E; font-size: 8.5pt; text-align: cent
 <p><strong>乙方</strong>：</p>
 <ul><li>按约签发授权文件，保证其有效可用；</li><li>提供公开的部署文档与支持规则，不隐瞒档位边界；</li><li>对甲方报备并在保护期内的项目，<strong>不绕开甲方直接成交</strong>；如乙方直接成交，仍按约定向甲方支付佣金。</li></ul>
 <h3>四、年度服务与返点</h3>
-<ul><li><strong>授权与服务分开结算</strong>：企业授权为一次性买断，甲方按首单拿货价结算；企业<strong>年度服务费由乙方直收</strong>（服务由乙方交付，属持续人力成本，不走渠道差价），乙方按实收额向甲方返点 <strong>10%</strong>；客户关系归甲方的，甲方不参与续费动作也享有该返点。</li><li>个人版更新订阅（¥99/年）渠道价可按公开折扣持续代售。</li><li>年返点阶梯按累计进货额（含授权与服务实收）年末结算：≥ ¥20,000 → 3%；≥ ¥50,000 → 4%；≥ ¥100,000 → 5%。</li><li>甲方不得向终端客户承诺"服务到期软件停用"——服务到期不影响软件运行，这是对外统一口径。</li></ul>
+<ul><li><strong>授权与服务分开结算</strong>：企业授权为一次性买断，甲方按首单拿货价结算；企业<strong>年度服务费由乙方直收</strong>（服务由乙方交付，属持续人力成本，不走渠道差价），乙方按实收额向甲方返点 <strong>10%</strong>；客户关系归甲方的，甲方不参与续费动作也享有该返点。</li><li>个人版更新订阅（¥99/年）渠道价可按公开折扣持续代售。</li><li>年返点阶梯按累计进货额（含授权与服务实收）年末结算：≥ ¥20,000 → 3%；≥ ¥50,000 → 4%；≥ ¥100,000 → 5%。</li><li>甲方不得向终端客户承诺"服务到期软件停用"——服务到期不影响软件运行，这是对外统一口径。</li><li><strong>设备适配服务不设渠道拿货价</strong>：该项为乙方直营的人力服务，按《产品与服务定价》明码全价成交，甲方可代为发起需求并协助现场联调，但<strong>不得加价、不得拆单零卖批次价、不得以"已含在套包内"为由另行收费</strong>；该笔实收金额计入甲方年度进货额，参与 3%–5% 年返阶梯。原因：标准档定价已压至人力底线，任何渠道折扣都会使我方以亏本人力履约，最终伤害终端交付质量。</li></ul>
 <h3>五、违约与终止（对等）</h3>
 <ul><li>甲方击穿价格锚、串货或超范围承诺的，乙方有权暂停供货并要求纠正；造成客户损失的由承诺方承担。</li><li>乙方无正当理由停止供货或绕开报备客户的，应赔偿甲方因此产生的直接损失。</li><li>任一方严重违约经书面催告后 ____ 日内未纠正的，另一方可解除协议。</li><li>协议终止后，已售出的授权文件继续有效；未完成订单按已付款比例交付或退款。</li></ul>
 <h3>六、争议解决</h3>
 <p>友好协商；协商不成，提交被告所在地有管辖权人民法院。</p>
 <h3>签署</h3>
 <p>甲方：__________　乙方：__________</p>
-<p>日期：__________　日期：__________</p><div class='footer'>合同模板 · 版本 v1.3 · 2026-12-16 · 签署前填写双方信息并建议法务审查 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="../Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="../Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="../Hawkeye_部署验收标准.html">部署验收标准</a><a href="../Hawkeye_售后支持说明.html">售后支持说明</a><a href="../Hawkeye_使用手册.html">使用手册</a><a href="../Hawkeye_部署实施手册.html">部署实施手册</a><a href="../Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="../Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="../Hawkeye_API参考.html">API 参考</a><a href="../contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="../promo/index.html">按需选型</a><a href="../pricing.html">明码定价</a><a href="../documents.html">文档中心</a><a href="../contracts/index.html">合同模板</a><a href="../contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.7 · 2026-12-24 21:47</span></div><!--HKY-VER-END-->
+<p>日期：__________　日期：__________</p><div class='footer'>合同模板 · 版本 v1.4 · 2026-12-25 · 签署前填写双方信息并建议法务审查 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="../Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="../Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="../Hawkeye_部署验收标准.html">部署验收标准</a><a href="../Hawkeye_售后支持说明.html">售后支持说明</a><a href="../Hawkeye_使用手册.html">使用手册</a><a href="../Hawkeye_部署实施手册.html">部署实施手册</a><a href="../Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="../Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="../Hawkeye_API参考.html">API 参考</a><a href="../contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="../promo/index.html">按需选型</a><a href="../pricing.html">明码定价</a><a href="../documents.html">文档中心</a><a href="../contracts/index.html">合同模板</a><a href="../contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.8 · 2026-12-25 12:27</span></div><!--HKY-VER-END-->
 </body></html>
