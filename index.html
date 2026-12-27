@@ -349,16 +349,16 @@
     <h1><span data-i18n="h1a">自托管视频监控系统</span><br><span class="grad" data-i18n="h1b">NVR 与 AI，私有化部署就位</span></h1>
     <p class="lead" data-i18n="lead">流媒体引擎不转码直传，低 CPU 占用、自托管部署，数据不出内网。WebRTC 低延迟预览、AI 检测与人脸识别、录像回放与事件告警，从家里几路摄像头到 100+ 路 4K 集群，同一套架构覆盖。</p>
     <div class="hero-actions">
-      <a class="btn btn-gold" href="#start">快速开始
+      <a class="btn btn-gold" href="#start"><span data-i18n="nav-start">快速开始</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="btn btn-ghost" href="#features">了解能力</a>
+      <a class="btn btn-ghost" href="#features"><span data-i18n="cta-explore">了解能力</span></a>
     </div>
     <div class="metrics">
       <div class="metric"><b>110~150ms</b><span data-i18n="m1s">完整端到端延迟（采集→播放）局域网真机实测</span></div>
       <div class="metric"><b>H.265</b><span data-i18n="m5s">手机硬编 → 零转码直传 → WebRTC 直解，全链路打通</span></div>
-      <div class="metric"><b>16 分屏</b><span data-i18n="m2s">一主多副 + 等分网格自由切换</span></div>
-      <div class="metric"><b>25~50 路</b><span data-i18n="m3s">单节点承载（720p 档）；1080p 按上行带宽核算</span></div>
+      <div class="metric"><b data-i18n="m2v">16 分屏</b><span data-i18n="m2s">一主多副 + 等分网格自由切换</span></div>
+      <div class="metric"><b data-i18n="m3v">25~50 路</b><span data-i18n="m3s">单节点承载（720p 档）；1080p 按上行带宽核算</span></div>
     </div>
   </div>
 </header>
@@ -727,6 +727,9 @@
  "nav-security": "安全与隐私",
  "nav-ops": "可运维性",
  "nav-start": "快速开始",
+  "cta-explore": "了解能力",
+  "m2v": "16 分屏",
+  "m3v": "25~50 路",
  "hero-badge": "自托管部署 · 数据不出内网 · 无云依赖",
  "h1a": "自托管视频监控系统",
  "h1b": "NVR 与 AI，私有化部署就位",
@@ -752,7 +755,7 @@
  "f5t": "人脸识别",
  "f5p": "本地人脸特征识别，人脸库分组管理；布控告警 / 白名单忽略 / 全量记录按通道配置。",
  "f6t": "录像与回放",
- "f6p": "持续录像自动分片落盘，24h 时间轴可视化回放；事件详情按真实录像分段判定可回看窗口。",
+ "f6p": "持续录像自动分片落盘，24h 时间轴可视化回放；事件按真实分段回看，磁盘快满自动停录告警、恢复自动续录。",
  "f7t": "事件与告警",
  "f7p": "未读事件墙 + 分类红点，Webhook 推送、布防时段过滤、设备离线看门狗自动生成事件。",
  "f8t": "多协议接入",
@@ -856,7 +859,7 @@
     "fit-n1": "一台常开的机器都没有，也不想维护任何主机——云托管更合适",
     "fit-n2": "要求“扫码就能看、完全不用看文档”——扫码导入凭据已经能用（监控端出码、采集端扫一下就填好地址与凭据），但装 App、建通道、配网络仍要看一遍文档；出问题只想打电话等人上门，我们只提供文档、工单与远程协助",
     "fit-n3": "需要运营商级 SLA、7×24 值守——SLA 取决于你自己的机房；等保 / 公安备案需以你方主体办理，我们配合提供部署与配置说明",
-    "fit-n4": "You need cloud AI services today: text-to-image search, cross-camera ReID, LLM-written incident narratives — we ship on-device inference (person / vehicle / face) and rule-based event summaries (time · channel · type · count/identity); semantic search and multi-event narration sit on the roadmap",
+    "fit-n4": "现在就要云端 AI 服务：以文搜图、跨镜 ReID、大模型事件叙述——我们做的是设备侧本地推理（人形 / 车辆 / 人脸），事件摘要按规则生成（时间 · 通道 · 类型 · 数量 / 身份）；语义检索与多事件合并叙述在路线图内",
  "fit-n5": "要把手机录像整段搬进中心：端上录像只上报索引、不搬视频文件（省的是中心盘）；设备联网后索引自动补齐，回看时手机按 1x 实时回推，因此要求那台手机在线",
     "fit-foot": "两边都沾一点？别听我们下结论——用你自己的点位跑一遍更靠得住。",
  "cta-h2": "十分钟跑起来",
@@ -874,6 +877,9 @@
  "nav-security": "Security & privacy",
  "nav-ops": "Operability",
  "nav-start": "Get started",
+  "cta-explore": "Explore capabilities",
+  "m2v": "16 views",
+  "m3v": "25–50 ch.",
  "hero-badge": "Self-hosted · data stays in your intranet · no cloud dependency",
  "h1a": "Self-hosted video surveillance",
  "h1b": "NVR + AI, deployed on your own terms",
@@ -1003,7 +1009,7 @@
     "fit-n1": "You have no always-on machine and do not want to maintain a host — hosted cloud is the better answer",
     "fit-n2": "You expect “scan a code and watch” with no docs — QR credential import already works (the console shows a code and the capture app fills in address and token after scanning), but installing the app, creating a channel and sorting out the network still needs a read-through; and if you want a phone line with someone dispatched on site, we only offer docs, tickets and remote help",
     "fit-n3": "You need carrier-grade SLA or 24/7 staffing — SLA is decided by your own machine room; MLPS / police filing must be filed under your own entity, we provide the deployment and configuration notes to support it",
-    "fit-n4": "You need cloud AI services today: text-to-image search, cross-camera ReID, automatic incident summaries — we ship on-device inference (person / vehicle / face); semantic search and auto summaries are not available yet and sit on the roadmap",
+    "fit-n4": "You need cloud AI services today: text-to-image search, cross-camera ReID, LLM-written incident narratives — we ship on-device inference (person / vehicle / face), and event summaries are rule-based (time · channel · type · count/identity); semantic search and multi-event narration are on the roadmap",
  "fit-n5": "You want phone recordings moved into the center in full: on-device recordings report an index only and never the video file (that is what saves center disk); the index is reconciled once the device is back online, and playback streams back from the phone at 1x, so that phone must be online",
     "fit-foot": "Somewhere in between? Do not take our word for it — run it on your own cameras.",
  "cta-h2": "Up and running in ten minutes",
@@ -1045,6 +1051,6 @@
   applyTheme(localStorage.getItem('he-theme') || 'dark');
   applyLang(localStorage.getItem('he-lang') || 'zh');
 </script>
-<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.11 · 2026-12-27 11:57</span></div><!--HKY-VER-END-->
+<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.11 · 2026-12-27 15:32</span></div><!--HKY-VER-END-->
 </body>
 </html>
