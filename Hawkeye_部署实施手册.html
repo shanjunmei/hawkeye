@@ -55,8 +55,8 @@ nav.toc a { color: inherit; text-decoration: none; }
 <meta name="twitter:title" content="Hawkeye · 部署实施手册">
 <meta name="twitter:description" content="Hawkeye 部署实施手册：从零到上线：校验交付包、配好必改项、接流媒体、激活、常驻、接第一路摄像头，15 分钟走完。">
 <meta name="twitter:image" content="https://shanjunmei.github.io/hawkeye/promo/img/index.jpg">
-</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署实施手册_v1.11_2026-12-25.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 部署实施手册</h1>
-<blockquote><p><strong>对外发布版</strong> · v1.11 · 2026-12-25 适用：客户自有服务器实施、渠道实施方现场部署。 本文负责"从一台空白机器到能看画面"。验收口径见《部署验收标准》，上线后的备份／升级／排障见《运维与升级指南》，授权与换机见《激活与授权手册》。</p></blockquote>
+</head><body><nav><div class="nav-inner"><a class="logo" href="index.html#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Hawkeye</a><div class="nav-links"><a href="pdf/Hawkeye_部署实施手册_v1.13_2026-12-27.pdf">下载 PDF</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><details class="nav-more"><summary>更多</summary><div class="nav-more-menu"><a href="index.html#phone">手机变摄像头</a><a href="index.html#deploy">部署形态</a><a href="index.html#security">安全与隐私</a><a href="index.html#ops">可运维性</a><div class="sep"></div><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a></div></details><a class="nav-cta" href="contact.html">联系我们</a></div></div></nav><div class="paper"><h1>Hawkeye 部署实施手册</h1>
+<blockquote><p><strong>对外发布版</strong> · v1.13 · 2026-12-27 适用：客户自有服务器实施、渠道实施方现场部署。 本文负责"从一台空白机器到能看画面"。验收口径见《部署验收标准》，上线后的备份／升级／排障见《运维与升级指南》，授权与换机见《激活与授权手册》。</p></blockquote>
 <hr>
 <nav class="toc"><div class="toc-h">目录</div><ol><li><a href="#toc-1">一、部署前先回答两个问题</a></li><li class="sub"><a href="#toc-2">1. 装在哪</a></li><li class="sub"><a href="#toc-3">2. 一台机器能带多少路</a></li><li><a href="#toc-4">二、现场准备清单</a></li><li><a href="#toc-5">三、路径 A：交付包直装（Linux，推荐）</a></li><li class="sub"><a href="#toc-6">第 1 步 上传并校验</a></li><li class="sub"><a href="#toc-7">第 2 步 一键安装（推荐）</a></li><li class="sub"><a href="#toc-8">第 3 步 手工安装（不用脚本时）</a></li><li class="sub"><a href="#toc-9">第 4 步 首次登录</a></li><li class="sub"><a href="#toc-10">第 5 步 激活</a></li><li class="sub"><a href="#toc-11">第 6 步 接入第一路摄像头</a></li><li class="sub"><a href="#toc-12">国标（GB28181）通道的前置条件</a></li><li class="sub"><a href="#toc-13">第 7 步 手机端（Android App）：先放开三项系统权限</a></li><li class="sub"><a href="#toc-14">第 8 步 验收</a></li><li><a href="#toc-15">四、路径 B：Docker（NAS／服务器）</a></li><li><a href="#toc-16">五、路径 C：Windows（仅功能体验）</a></li><li><a href="#toc-17">六、端口与防火墙</a></li><li><a href="#toc-18">七、反向代理与 HTTPS（可选）</a></li><li><a href="#toc-19">八、排障速查</a></li><li><a href="#toc-20">九、部署完成后交接什么</a></li><li><a href="#toc-21">附：文档版本</a></li></ol></nav>
 <h3 id="toc-1">一、部署前先回答两个问题</h3>
@@ -129,6 +129,11 @@ cd /opt/hawkeye &amp;&amp; sudo cp config.yaml.example config.yaml
 
 # 2. 改配置（其余保持默认即可跑）</pre>
 <table><thead><tr><th>配置项</th><th>改成</th><th>为什么</th></tr></thead><tbody><tr><td><code>server.listen</code></td><td><code>":8080"</code> 或指定内网地址</td><td>对外端口</td></tr><tr><td><code>server.data_dir</code></td><td><code>/opt/hawkeye/data</code></td><td>数据库、事件快照、录像的落点</td></tr><tr><td><code>server.internal_token</code></td><td>32 位随机串</td><td>core↔node 内部调用令牌，默认值是公开的</td></tr><tr><td><code>server.default_password</code></td><td>换掉 <code>admin123</code></td><td>默认口令是公开的，脚本会生成 16 位随机串；<strong>只在首次建库时生效</strong>，建库后改它不会改账号口令（重置用 <code>-reset-password</code>）</td></tr><tr><td><code>zlm.api_secret</code></td><td>换掉 <code>hawkeye-dev</code></td><td>默认值会触发启动日志的「安全整改项」告警</td></tr><tr><td><code>zlm.media_host</code></td><td>客户端可达的本机 IP</td><td>客户端取流地址的来源</td></tr><tr><td><code>record.retention_days</code></td><td>按合同（如 7／30）</td><td>循环覆盖，超期自动清理</td></tr></tbody></table>
+<p><strong>数据库怎么选</strong>：默认 <code>database.driver: sqlite</code>（留空即 SQLite），索引库落在 <code>server.data_dir/hawkeye.db</code>，无需额外部署。需要多控制面实例共享、或客户已有托管 PostgreSQL 时，在 <code>config.yaml</code> 增加：</p>
+<pre>database:
+  driver: &quot;postgres&quot;
+  dsn: &quot;postgres://hawkeye:&lt;口令&gt;@&lt;主机&gt;:5432/hawkeye?sslmode=disable&quot;</pre>
+<p>首次启动会自动建表并做幂等迁移；切换到 PostgreSQL 后，<code>server.data_dir</code> 仍用于事件快照与录像索引文件。备份方式见《运维与升级指南》第二节。</p>
 <p><strong>流媒体怎么接</strong>：交付包<strong>自带</strong> ZLMediaKit（<code>third_party/zlmediakit/MediaServer</code>，按目标架构构建：x86_64 或 ARM64），默认 <code>zlm.managed: true</code> 由服务端自己拉起并生成 <code>&lt;data_dir&gt;/zlm.ini</code>，客户不需要手写 ZLM 配置。三种模式：</p>
 <pre># A. 用包内 ZLM（默认；每个包只带自己架构的二进制，架构不符会被部署脚本拒装）
 zlm:
@@ -222,17 +227,14 @@ enable_hls_fmp4=0</pre>
 <hr>
 <h3 id="toc-15">四、路径 B：Docker（NAS／服务器）</h3>
 <p><strong>现状须说清</strong>：Docker 镜像目前<strong>在现场用源码构建</strong>，我们不发布公共镜像仓库。因此这条路径要求部署机上有源码树（由我方或渠道提供）与构建工具链，或者由我方预先构建好镜像 tar 交付。</p>
-<pre># 1. 准备 AI 运行库与模型（一次性；x86_64）
-bash scripts/docker-prep.sh
-
-# 2. 用已对齐官方 ZLM 镜像的示例配置
+<pre># 1. 用已对齐官方 ZLM 镜像的示例配置
 cp server/config.docker.yaml.example server/config.yaml
 
-# 3. 构建并启动（ZLM + hawkeye，host 网络）
+# 2. 构建并启动（ZLM + hawkeye，host 网络）
 docker compose up -d --build
 docker compose logs -f hawkeye | head -40</pre>
 <p>要点：</p>
-<ul><li><code>host</code> 网络是刻意的：WebRTC 的 UDP 端口段（10000-10010）与 RTSP/RTMP 端口直通，容器内再做端口映射会破坏 ICE 候选。</li><li>容器内指纹取宿主机 DMI 与磁盘序列号，需要只读挂载 <code>/sys/class/dmi</code> 与 <code>/sys/block</code>；容器网卡（veth）、容器网桥、隧道一律不参与指纹，所以重建容器不会掉授权。挂不上时启动会明确报错，按提示加挂载即可。</li><li>升级：换镜像 tag → <code>docker compose up -d</code>；授权跟着二进制走，不随容器重建丢失（前提是同一个已授权二进制）。</li><li>无 NVIDIA/Intel 显卡直通时 AI 走 CPU；要核显加速需映射 <code>/dev/dri</code>。</li></ul>
+<ul><li>镜像构建阶段自动准备 OpenVINO 运行库、ONNX Runtime 与默认可商用模型，干净 clone 无需预先执行 AI 资源准备脚本；<code>server/models</code> 挂载为空时使用镜像内置资源，放入自有模型则优先覆盖。</li><li><code>host</code> 网络是刻意的：WebRTC 的 UDP 端口段（10000-10010）与 RTSP/RTMP 端口直通，容器内再做端口映射会破坏 ICE 候选。</li><li><code>docker-compose.yml</code> 已只读挂载 <code>/sys/class/dmi</code> 与 <code>/sys/block</code>：容器内指纹据此读取宿主机 DMI 与磁盘序列号，重建容器不会掉授权；容器网卡（veth）、容器网桥、隧道一律不参与指纹。</li><li>升级：换镜像 tag → <code>docker compose up -d</code>；授权跟着二进制走，不随容器重建丢失（前提是同一个已授权二进制）。</li><li>无 NVIDIA/Intel 显卡直通时 AI 走 CPU；要核显加速需映射 <code>/dev/dri</code>。</li></ul>
 <p>备份：容器内数据在 <code>server/data</code>（挂载卷）与数据库文件，备份方法同《运维与升级指南》第六节。</p>
 <hr>
 <h3 id="toc-16">五、路径 C：Windows（仅功能体验）</h3>
@@ -260,5 +262,5 @@ docker compose logs -f hawkeye | head -40</pre>
 <table class="keep"><thead><tr><th>交付物</th><th>内容</th></tr></thead><tbody><tr><td>交付单</td><td>版本号、证书指纹、12 位机器码、授权通道数、激活日期、服务器 IP 与端口</td></tr><tr><td>账号</td><td>管理员账号（已改密）与密码保管方式</td></tr><tr><td>文档</td><td>本手册、《使用手册》《运维与升级指南》《激活与授权手册》《部署验收标准》</td></tr><tr><td>备份约定</td><td>备份范围、频率、恢复演练时间</td></tr><tr><td>支持入口</td><td>邮箱与微信（见交付单），以及提问时要附的信息</td></tr></tbody></table>
 <hr>
 <h3 id="toc-21">附：文档版本</h3>
-<p>本手册随产品版本发布。文档清单与最新版本以交付包 <code>docs/</code> 目录和官网文档中心为准，包内只保留每份文档的最高版本。</p><div class='footer'>Hawkeye 部署实施手册 · 版本 v1.11 · 2026-12-25 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.11 · 2026-12-27 15:32</span></div><!--HKY-VER-END-->
+<p>本手册随产品版本发布。文档清单与最新版本以交付包 <code>docs/</code> 目录和官网文档中心为准，包内只保留每份文档的最高版本。</p><div class='footer'>Hawkeye 部署实施手册 · 版本 v1.13 · 2026-12-27 · 本文件为特定版本快照，价格与规格以最新发布版为准 · Hawkeye</div></div><div class="doclinks"><b>相关文档：</b><a href="Hawkeye_产品与服务定价.html">产品与服务定价</a><a href="Hawkeye_部署硬件要求.html">部署硬件要求</a><a href="Hawkeye_部署验收标准.html">部署验收标准</a><a href="Hawkeye_售后支持说明.html">售后支持说明</a><a href="Hawkeye_使用手册.html">使用手册</a><a href="Hawkeye_部署实施手册.html">部署实施手册</a><a href="Hawkeye_激活与授权手册.html">激活与授权手册</a><a href="Hawkeye_运维与升级指南.html">运维与升级指南</a><a href="Hawkeye_API参考.html">API 参考</a><a href="contracts/index.html">合同模板</a></div><div class="wrap"><div class="foot-links"><a href="promo/index.html">按需选型</a><a href="pricing.html">明码定价</a><a href="documents.html">文档中心</a><a href="contracts/index.html">合同模板</a><a href="contact.html">联系我们</a></div></div><!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.12 · 2026-12-27 19:05</span></div><!--HKY-VER-END-->
 </body></html>

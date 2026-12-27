@@ -615,7 +615,7 @@
           <li data-i18n="fit-n1">一台常开的机器都没有，也不想维护任何主机——云托管更合适</li>
           <li data-i18n="fit-n2">要求“扫码就能看、完全不用看文档”——扫码导入凭据已经能用（监控端出码、采集端扫一下就填好地址与凭据），但装 App、建通道、配网络仍要看一遍文档；出问题只想打电话等人上门，我们只提供文档、工单与远程协助</li>
           <li data-i18n="fit-n3">需要运营商级 SLA、7×24 值守——SLA 取决于你自己的机房；等保 / 公安备案需以你方主体办理，我们配合提供部署与配置说明</li>
-          <li data-i18n="fit-n4">现在就要云端 AI 服务：以文搜图、跨镜 ReID、大模型事件叙述——我们做的是设备侧本地推理（人形 / 车辆 / 人脸），事件摘要按规则生成（时间 · 通道 · 类型 · 数量 / 身份）；语义检索与多事件合并叙述在路线图内</li>
+          <li data-i18n="fit-n4">现在就要整套云端 AI 服务：以文搜图、跨镜 ReID、多事件合并叙述——我们做设备侧本地推理（人形 / 车辆 / 人脸），事件描述默认按规则生成；内网已有 OpenAI 兼容推理服务（vLLM / Ollama / 私有 MaaS）时可开启，把单条事件改写成一句话。语义检索与跨镜 ReID 仍在路线图内</li>
           <li data-i18n="fit-n5">要把手机录像整段搬进中心：端上录像只上报索引、不搬视频文件（省的是中心盘）；设备联网后索引自动补齐，回看时手机按 1x 实时回推，因此要求那台手机在线</li>
         </ul>
       </div>
@@ -859,7 +859,7 @@
     "fit-n1": "一台常开的机器都没有，也不想维护任何主机——云托管更合适",
     "fit-n2": "要求“扫码就能看、完全不用看文档”——扫码导入凭据已经能用（监控端出码、采集端扫一下就填好地址与凭据），但装 App、建通道、配网络仍要看一遍文档；出问题只想打电话等人上门，我们只提供文档、工单与远程协助",
     "fit-n3": "需要运营商级 SLA、7×24 值守——SLA 取决于你自己的机房；等保 / 公安备案需以你方主体办理，我们配合提供部署与配置说明",
-    "fit-n4": "现在就要云端 AI 服务：以文搜图、跨镜 ReID、大模型事件叙述——我们做的是设备侧本地推理（人形 / 车辆 / 人脸），事件摘要按规则生成（时间 · 通道 · 类型 · 数量 / 身份）；语义检索与多事件合并叙述在路线图内",
+    "fit-n4": "现在就要整套云端 AI 服务：以文搜图、跨镜 ReID、多事件合并叙述——我们做设备侧本地推理（人形 / 车辆 / 人脸），事件描述默认按规则生成；内网已有 OpenAI 兼容推理服务（vLLM / Ollama / 私有 MaaS）时可开启，把单条事件改写成一句话。语义检索与跨镜 ReID 仍在路线图内",
  "fit-n5": "要把手机录像整段搬进中心：端上录像只上报索引、不搬视频文件（省的是中心盘）；设备联网后索引自动补齐，回看时手机按 1x 实时回推，因此要求那台手机在线",
     "fit-foot": "两边都沾一点？别听我们下结论——用你自己的点位跑一遍更靠得住。",
  "cta-h2": "十分钟跑起来",
@@ -1009,7 +1009,7 @@
     "fit-n1": "You have no always-on machine and do not want to maintain a host — hosted cloud is the better answer",
     "fit-n2": "You expect “scan a code and watch” with no docs — QR credential import already works (the console shows a code and the capture app fills in address and token after scanning), but installing the app, creating a channel and sorting out the network still needs a read-through; and if you want a phone line with someone dispatched on site, we only offer docs, tickets and remote help",
     "fit-n3": "You need carrier-grade SLA or 24/7 staffing — SLA is decided by your own machine room; MLPS / police filing must be filed under your own entity, we provide the deployment and configuration notes to support it",
-    "fit-n4": "You need cloud AI services today: text-to-image search, cross-camera ReID, LLM-written incident narratives — we ship on-device inference (person / vehicle / face), and event summaries are rule-based (time · channel · type · count/identity); semantic search and multi-event narration are on the roadmap",
+    "fit-n4": "You need a full cloud AI suite today: text-to-image search, cross-camera ReID, multi-event narration — we ship on-device inference (person / vehicle / face) and rule-based event descriptions; if your intranet already runs an OpenAI-compatible inference service (vLLM / Ollama / private MaaS), you can turn on single-event narration. Semantic search and cross-camera ReID are still on the roadmap",
  "fit-n5": "You want phone recordings moved into the center in full: on-device recordings report an index only and never the video file (that is what saves center disk); the index is reconciled once the device is back online, and playback streams back from the phone at 1x, so that phone must be online",
     "fit-foot": "Somewhere in between? Do not take our word for it — run it on your own cameras.",
  "cta-h2": "Up and running in ten minutes",
@@ -1051,6 +1051,6 @@
   applyTheme(localStorage.getItem('he-theme') || 'dark');
   applyLang(localStorage.getItem('he-lang') || 'zh');
 </script>
-<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.11 · 2026-12-27 15:32</span></div><!--HKY-VER-END-->
+<!--HKY-VER-START--><div style="text-align:center;font-size:12px;line-height:1.7;opacity:.72;padding:12px 12px 16px;margin-top:20px;border-top:1px solid rgba(128,128,128,.2)"><span title="产品版本 · 站点构建时间">Hawkeye v0.5.0.12 · 2026-12-27 19:05</span></div><!--HKY-VER-END-->
 </body>
 </html>
